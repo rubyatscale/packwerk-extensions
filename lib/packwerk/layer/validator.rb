@@ -15,7 +15,7 @@ module Packwerk
 
         package_set.each do |package|
           config = package.config
-          f = Pathname.new(package.name).join('package.yml').to_s
+          f = Pathname.new(package.name).join("package.yml").to_s
           package = Package.from(package, layers)
 
           next if !config
@@ -49,7 +49,7 @@ module Packwerk
       # @override
       #: -> Array[String]
       def permitted_keys
-        [layer_config.enforce_key, 'layer']
+        [layer_config.enforce_key, "layer"]
       end
 
       #: (Package package, String config_file_path, Hash[untyped, untyped] config) -> Result
@@ -94,8 +94,8 @@ module Packwerk
 
       #: (String config_file_path, untyped setting) -> Result
       def check_enforce_layers_setting(config_file_path, setting)
-        activated_value = [true, 'strict'].include?(setting)
-        valid_value = [true, nil, false, 'strict'].include?(setting)
+        activated_value = [true, "strict"].include?(setting)
+        valid_value = [true, nil, false, "strict"].include?(setting)
         layers_set = layers.names.any?
         if !valid_value
           Result.new(

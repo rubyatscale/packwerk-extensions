@@ -1,10 +1,10 @@
 # typed: true
 # frozen_string_literal: true
 
-require 'test_helper'
+require "test_helper"
 
 # make sure PrivateThing.constantize succeeds to pass the privacy validity check
-require 'fixtures/skeleton/components/timeline/app/models/private_thing'
+require "fixtures/skeleton/components/timeline/app/models/private_thing"
 
 module Packwerk
   module Privacy
@@ -20,9 +20,9 @@ module Packwerk
         teardown_application_fixture
       end
 
-      test 'check_all returns an error for invalid enforce_privacy value' do
+      test "check_all returns an error for invalid enforce_privacy value" do
         use_template(:minimal)
-        merge_into_app_yaml_file('package.yml', { 'enforce_privacy' => 'yes, please.' })
+        merge_into_app_yaml_file("package.yml", { "enforce_privacy" => "yes, please." })
 
         result = Packwerk::Privacy::Validator.new.call(package_set, config)
 
@@ -30,24 +30,24 @@ module Packwerk
         assert_match(/Invalid 'enforce_privacy' option/, result.error_value)
       end
 
-      test 'check_all returns success for when enforce_privacy is set to strict' do
+      test "check_all returns success for when enforce_privacy is set to strict" do
         use_template(:minimal)
-        merge_into_app_yaml_file('package.yml', { 'enforce_privacy' => 'strict' })
+        merge_into_app_yaml_file("package.yml", { "enforce_privacy" => "strict" })
 
         result = Packwerk::Privacy::Validator.new.call(package_set, config)
 
         assert result.ok?
       end
 
-      test 'check_all returns an error when a privatized constant is declared and the constant is also declaring pack_public: true' do
+      test "check_all returns an error when a privatized constant is declared and the constant is also declaring pack_public: true" do
         use_template(:skeleton)
-        merge_into_app_yaml_file('/components/sales/package.yml', { 'private_constants' => ['::Order::Foo'] })
+        merge_into_app_yaml_file("/components/sales/package.yml", { "private_constants" => ["::Order::Foo"] })
         result = Packwerk::Privacy::Validator.new.call(package_set, config)
         refute result.ok?
         assert_match(/is an explicitly publicized constant declared in/, result.error_value)
       end
 
-      test 'check_all returns success when inflector defines acronym' do
+      test "check_all returns success when inflector defines acronym" do
         use_template(:skeleton)
 
         result = Packwerk::Privacy::Validator.new.call(package_set, config)
@@ -56,9 +56,9 @@ module Packwerk
         assert_nil result.error_value
       end
 
-      test 'check_all returns an error for invalid public_path value' do
+      test "check_all returns an error for invalid public_path value" do
         use_template(:minimal)
-        merge_into_app_yaml_file('package.yml', { 'public_path' => [] })
+        merge_into_app_yaml_file("package.yml", { "public_path" => [] })
 
         result = Packwerk::Privacy::Validator.new.call(package_set, config)
 
@@ -66,9 +66,9 @@ module Packwerk
         assert_match(/'public_path' option must be a string/, result.error_value)
       end
 
-      test 'check_package_manifests_for_privacy returns an error for unresolvable privatized constants' do
+      test "check_package_manifests_for_privacy returns an error for unresolvable privatized constants" do
         use_template(:skeleton)
-        ConstantResolver.expects(:new).returns(stub('resolver', resolve: nil))
+        ConstantResolver.expects(:new).returns(stub("resolver", resolve: nil))
 
         result = Packwerk::Privacy::Validator.new.call(package_set, config)
         refute result.ok?, result.error_value
@@ -82,11 +82,11 @@ module Packwerk
         )
       end
 
-      test 'check_package_manifests_for_privacy returns an error for privatized constants in other packages' do
+      test "check_package_manifests_for_privacy returns an error for privatized constants in other packages" do
         use_template(:skeleton)
-        context = ConstantResolver::ConstantContext.new('::PrivateThing', 'private_thing.rb')
+        context = ConstantResolver::ConstantContext.new("::PrivateThing", "private_thing.rb")
 
-        ConstantResolver.expects(:new).returns(stub('resolver', resolve: context))
+        ConstantResolver.expects(:new).returns(stub("resolver", resolve: context))
 
         result = Packwerk::Privacy::Validator.new.call(package_set, config)
 
@@ -101,9 +101,9 @@ module Packwerk
         )
       end
 
-      test 'check_package_manifests_for_privacy returns an error for constants without `::` prefix' do
+      test "check_package_manifests_for_privacy returns an error for constants without `::` prefix" do
         use_template(:minimal)
-        merge_into_app_yaml_file('package.yml', { 'private_constants' => ['::PrivateThing', 'OtherThing'] })
+        merge_into_app_yaml_file("package.yml", { "private_constants" => ["::PrivateThing", "OtherThing"] })
 
         result = Packwerk::Privacy::Validator.new.call(package_set, config)
 
@@ -118,9 +118,9 @@ module Packwerk
         )
       end
 
-      test 'does not create a validation error when using ignored_private_constants' do
+      test "does not create a validation error when using ignored_private_constants" do
         use_template(:minimal)
-        merge_into_app_yaml_file('package.yml', { 'ignored_private_constants' => ['packs/my_other_pack'] })
+        merge_into_app_yaml_file("package.yml", { "ignored_private_constants" => ["packs/my_other_pack"] })
         result = validator.call(package_set, config)
         assert result.ok?
       end

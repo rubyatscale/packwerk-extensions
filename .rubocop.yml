@@ -93,3 +93,10 @@ Lint/EmptyFile:
 
 Gemspec/DevelopmentDependencies:
   Enabled: false
+
+RSpec/NotToNot:
+  Enabled: true
+
+Style/StringLiterals:
+  Enabled: true
+  EnforcedStyle: double_quotes

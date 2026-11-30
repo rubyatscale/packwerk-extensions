@@ -1,10 +1,10 @@
 # typed: true
 # frozen_string_literal: true
 
-require 'test_helper'
+require "test_helper"
 
 # make sure PrivateThing.constantize succeeds to pass the privacy validity check
-require 'fixtures/skeleton/components/timeline/app/models/private_thing'
+require "fixtures/skeleton/components/timeline/app/models/private_thing"
 
 module Packwerk
   module FolderPrivacy
@@ -30,9 +30,9 @@ module Packwerk
       #   assert_match(/Invalid 'enforce_folder_privacy' option/, result.error_value)
       # end
 
-      test 'call returns success when enforce_folder_privacy is set to strict' do
+      test "call returns success when enforce_folder_privacy is set to strict" do
         use_template(:minimal)
-        merge_into_app_yaml_file('package.yml', { 'enforce_folder_privacy' => 'strict' })
+        merge_into_app_yaml_file("package.yml", { "enforce_folder_privacy" => "strict" })
 
         result = validator.call(package_set, config)
 

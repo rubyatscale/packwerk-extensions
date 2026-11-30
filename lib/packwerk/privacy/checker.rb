@@ -1,8 +1,8 @@
 # typed: strict
 # frozen_string_literal: true
 
-require 'packwerk/privacy/package'
-require 'packwerk/privacy/validator'
+require "packwerk/privacy/package"
+require "packwerk/privacy/validator"
 
 module Packwerk
   module Privacy
@@ -10,8 +10,8 @@ module Packwerk
     class Checker
       include Packwerk::Checker
 
-      VIOLATION_TYPE = 'privacy'
-      PUBLICIZED_SIGIL = 'pack_public: true'
+      VIOLATION_TYPE = "privacy"
+      PUBLICIZED_SIGIL = "pack_public: true"
       PUBLICIZED_SIGIL_REGEX = /pack_public:\s*true/
       @publicized_locations = {} #: Hash[String, bool]
 
@@ -40,7 +40,7 @@ module Packwerk
             # line's first `#`. Searching from there keeps the scan linear in the length of
             # the line, where matching `/#.*pack_public:\s*true/` would retry the `.*` scan
             # once per `#` in the line.
-            comment_start = l.index('#')
+            comment_start = l.index("#")
             !comment_start.nil? && PUBLICIZED_SIGIL_REGEX.match?(l, comment_start + 1)
           end
         end
@@ -74,9 +74,9 @@ module Packwerk
       def strict_mode_violation?(listed_offense)
         publishing_package = listed_offense.reference.constant.package
 
-        return false unless publishing_package.config['enforce_privacy'] == 'strict'
+        return false unless publishing_package.config["enforce_privacy"] == "strict"
         return false if exclude_from_strict?(
-          publishing_package.config['strict_privacy_ignored_patterns'] || [],
+          publishing_package.config["strict_privacy_ignored_patterns"] || [],
           Pathname.new(listed_offense.reference.relative_path).cleanpath
         )
 

@@ -1,7 +1,7 @@
 # typed: true
 # frozen_string_literal: true
 
-require 'test_helper'
+require "test_helper"
 
 module Packwerk
   module Layer
@@ -10,7 +10,7 @@ module Packwerk
       include RailsApplicationFixtureHelper
 
       def write_config
-        write_app_file('packwerk.yml', <<~YML)
+        write_app_file("packwerk.yml", <<~YML)
           layers:
             - orchestrator
             - business_domain
@@ -18,7 +18,7 @@ module Packwerk
       end
 
       def write_architecture_config
-        write_app_file('packwerk.yml', <<~YML)
+        write_app_file("packwerk.yml", <<~YML)
           architecture_layers:
             - orchestrator
             - business_domain
@@ -35,23 +35,23 @@ module Packwerk
         teardown_application_fixture
       end
 
-      test 'determines correct keys' do
+      test "determines correct keys" do
         assert config_instance.layers_key_configured?
-        assert_equal config_instance.layers_key, 'layers'
-        assert_equal config_instance.violation_key, 'layer'
-        assert_equal config_instance.enforce_key, 'enforce_layers'
+        assert_equal config_instance.layers_key, "layers"
+        assert_equal config_instance.violation_key, "layer"
+        assert_equal config_instance.enforce_key, "enforce_layers"
       end
 
-      test 'finds the layers' do
+      test "finds the layers" do
         assert_equal config_instance.layers_list, %w(orchestrator business_domain)
       end
 
-      test 'determines architecture keys' do
+      test "determines architecture keys" do
         write_architecture_config
         refute config_instance.layers_key_configured?
-        assert_equal config_instance.layers_key, 'architecture_layers'
-        assert_equal config_instance.violation_key, 'architecture'
-        assert_equal config_instance.enforce_key, 'enforce_architecture'
+        assert_equal config_instance.layers_key, "architecture_layers"
+        assert_equal config_instance.violation_key, "architecture"
+        assert_equal config_instance.enforce_key, "enforce_architecture"
         assert_equal config_instance.layers_list, %w(orchestrator business_domain)
       end
 

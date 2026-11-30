@@ -16,7 +16,7 @@ module Packwerk
         #: (::Packwerk::Package package) -> Package
         def from(package)
           Package.new(
-            enforce_folder_privacy: package.config['enforce_folder_privacy']
+            enforce_folder_privacy: package.config["enforce_folder_privacy"]
           )
         end
       end

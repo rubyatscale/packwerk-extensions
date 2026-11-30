@@ -3,7 +3,7 @@
 
 # @requires_ancestor: Minitest::Runnable
 module ApplicationFixtureHelper
-  TEMP_FIXTURE_DIR = ROOT.join('tmp', 'fixtures').to_s
+  TEMP_FIXTURE_DIR = ROOT.join("tmp", "fixtures").to_s
   DEFAULT_TEMPLATE = :minimal
 
   def setup_application_fixture
@@ -16,7 +16,7 @@ module ApplicationFixtureHelper
   end
 
   def use_template(template)
-    raise 'use_template may only be called once per test' if using_template?
+    raise "use_template may only be called once per test" if using_template?
 
     copy_dir("test/fixtures/#{template}")
     Dir.chdir(app_dir)
@@ -24,7 +24,7 @@ module ApplicationFixtureHelper
 
   def app_dir
     unless using_template?
-      raise 'You need to set up an application fixture by calling `use_template(:the_template)`.'
+      raise "You need to set up an application fixture by calling `use_template(:the_template)`."
     end
 
     @app_dir
@@ -55,7 +55,7 @@ module ApplicationFixtureHelper
     FileUtils.remove_entry(to_app_path(relative_path))
   end
 
-  def open_app_file(path, mode: 'w+', &block)
+  def open_app_file(path, mode: "w+", &block)
     expanded_path = to_app_path(File.join(path))
     File.open(expanded_path, mode, &block)
   end
@@ -64,7 +64,7 @@ module ApplicationFixtureHelper
   def write_app_file(path, content)
     expanded_path = to_app_path(File.join(*path))
     FileUtils.mkdir_p(Pathname.new(expanded_path).dirname)
-    File.open(expanded_path, 'w+') do |file|
+    File.open(expanded_path, "w+") do |file|
       file.write(content)
       file.flush
     end

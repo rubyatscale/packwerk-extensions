@@ -1,7 +1,7 @@
 # typed: false
 # frozen_string_literal: true
 
-require 'test_helper'
+require "test_helper"
 
 module Packwerk
   module FolderPrivacy
@@ -21,24 +21,24 @@ module Packwerk
 
       [
         # enforce, pack,             referencing pack  invalid?   note
-        [false, 'packs/a',         'packs/b/c/d/e/f', false, 'turned off'],
-        [true_, 'packs/a',         'packs/b',         false, 'siblings are ok'],
-        [true_, 'packs/a',         'packs/c',         false, 'siblings are ok'],
-        [true_, 'packs/a/packs/1', 'packs/a/packs/2', false, 'siblings are ok'],
-        [true_, 'packs/a/packs/1', 'packs/a/packs',   false, 'access from parent is ok'],
-        [true_, 'packs/a/packs/1', 'packs/a',         false, 'access from parent of parent is ok'],
-        [true_, 'packs/a/packs/1', 'packs',           false, 'access from parent of parent is ok'],
-        [true_, 'packs/a/packs/1', '.',               false, 'access from root pack is ok'],
+        [false, "packs/a",         "packs/b/c/d/e/f", false, "turned off"],
+        [true_, "packs/a",         "packs/b",         false, "siblings are ok"],
+        [true_, "packs/a",         "packs/c",         false, "siblings are ok"],
+        [true_, "packs/a/packs/1", "packs/a/packs/2", false, "siblings are ok"],
+        [true_, "packs/a/packs/1", "packs/a/packs",   false, "access from parent is ok"],
+        [true_, "packs/a/packs/1", "packs/a",         false, "access from parent of parent is ok"],
+        [true_, "packs/a/packs/1", "packs",           false, "access from parent of parent is ok"],
+        [true_, "packs/a/packs/1", ".",               false, "access from root pack is ok"],
 
-        [true_, 'packs/a',         'packs/b/c',       true_, 'not siblings or child'],
-        [true_, 'packs/a',         'packs/b/packs/c', true_, 'not siblings or child'],
-        [true_, 'packs/a/packs/1', 'packs/b/packs/1', true_, 'not siblings or child'],
-        [true_, 'packs/a',         'packs/a/packs/1', true_, 'access to parent not ok'],
-        [true_, 'packs/b',         'packs/a/packs/1', true_, 'not siblings or child'],
+        [true_, "packs/a",         "packs/b/c",       true_, "not siblings or child"],
+        [true_, "packs/a",         "packs/b/packs/c", true_, "not siblings or child"],
+        [true_, "packs/a/packs/1", "packs/b/packs/1", true_, "not siblings or child"],
+        [true_, "packs/a",         "packs/a/packs/1", true_, "access to parent not ok"],
+        [true_, "packs/b",         "packs/a/packs/1", true_, "not siblings or child"],
       ].each do |test|
         test "if #{test[1]} has enforce_folder_privacy: #{test[0]} than a reference from #{test[2]} is #{test[3] ? 'A VIOLATION' : 'OK'}" do
           source_package = Packwerk::Package.new(name: test[2])
-          destination_package = Packwerk::Package.new(name: test[1], config: { 'enforce_folder_privacy' => test[0] })
+          destination_package = Packwerk::Package.new(name: test[1], config: { "enforce_folder_privacy" => test[0] })
           reference = build_reference(
             source_package:,
             destination_package:
@@ -48,7 +48,7 @@ module Packwerk
         end
       end
 
-      test 'provides a useful message' do
+      test "provides a useful message" do
         assert_equal folder_privacy_checker.message(build_reference), <<~MSG.chomp
           Folder Privacy violation: '::SomeName' belongs to 'components/destination', which is private to 'components/source' as it is not a sibling pack or parent pack.
           Is there a different package to use instead, or should 'components/destination' also be visible to 'components/source'?

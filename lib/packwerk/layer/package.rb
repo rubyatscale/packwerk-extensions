@@ -22,7 +22,7 @@ module Packwerk
 
       #: -> bool
       def enforces?
-        enforcement_setting == true || enforcement_setting == 'strict'
+        enforcement_setting == true || enforcement_setting == "strict"
       end
 
       #: (Package other_package, layers: Layers) -> bool
@@ -43,9 +43,9 @@ module Packwerk
           config = package.config
 
           # This allows the layer to be inferred based on the package root
-          package_root = package.name.split('/').first
-          if config['layer']
-            layer = config['layer']
+          package_root = package.name.split("/").first
+          if config["layer"]
+            layer = config["layer"]
           elsif package_root && layers.names.include?(package_root)
             layer = package_root
           else

@@ -1,7 +1,7 @@
 # typed: true
 # frozen_string_literal: true
 
-require 'test_helper'
+require "test_helper"
 
 module Packwerk
   module Privacy
@@ -16,7 +16,7 @@ module Packwerk
         teardown_application_fixture
       end
 
-      test 'extension is properly loaded' do
+      test "extension is properly loaded" do
         use_template(:with_unrecognized_config)
         Packwerk::Checker.all
         assert_equal(Packwerk::Checker.all.count, 5)
