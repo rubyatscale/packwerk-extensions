@@ -1,7 +1,7 @@
 # typed: true
 # frozen_string_literal: true
 
-require 'test_helper'
+require "test_helper"
 
 module Packwerk
   module Layer
@@ -10,7 +10,7 @@ module Packwerk
       include RailsApplicationFixtureHelper
 
       def write_config
-        write_app_file('packwerk.yml', <<~YML)
+        write_app_file("packwerk.yml", <<~YML)
           layers:
             - orchestrator
             - business_domain
@@ -27,7 +27,7 @@ module Packwerk
         teardown_application_fixture
       end
 
-      test 'finds the configured layers' do
+      test "finds the configured layers" do
         assert_equal layers_class.names, Set.new(%w(orchestrator business_domain))
       end
 

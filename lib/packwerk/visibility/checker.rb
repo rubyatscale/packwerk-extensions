@@ -1,8 +1,8 @@
 # typed: strict
 # frozen_string_literal: true
 
-require 'packwerk/visibility/package'
-require 'packwerk/visibility/validator'
+require "packwerk/visibility/package"
+require "packwerk/visibility/validator"
 
 module Packwerk
   module Visibility
@@ -10,7 +10,7 @@ module Packwerk
     class Checker
       include Packwerk::Checker
 
-      VIOLATION_TYPE = 'visibility'
+      VIOLATION_TYPE = "visibility"
 
       # @override
       #: -> String
@@ -33,7 +33,7 @@ module Packwerk
       #: (Packwerk::ReferenceOffense listed_offense) -> bool
       def strict_mode_violation?(listed_offense)
         publishing_package = listed_offense.reference.constant.package
-        publishing_package.config['enforce_visibility'] == 'strict'
+        publishing_package.config["enforce_visibility"] == "strict"
       end
 
       # @override

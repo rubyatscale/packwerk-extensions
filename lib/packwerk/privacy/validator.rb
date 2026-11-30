@@ -11,7 +11,7 @@ module Packwerk
       # @override
       #: (PackageSet package_set, Configuration configuration) -> Result
       def call(package_set, configuration)
-        privacy_settings = package_manifests_settings_for(configuration, 'enforce_privacy')
+        privacy_settings = package_manifests_settings_for(configuration, "enforce_privacy")
 
         results = privacy_settings.map do |config_file_path, setting|
           check_enforce_privacy_setting(config_file_path, setting)
@@ -19,7 +19,7 @@ module Packwerk
 
         results += verify_private_constants_setting(package_set, configuration)
 
-        public_path_settings = package_manifests_settings_for(configuration, 'public_path')
+        public_path_settings = package_manifests_settings_for(configuration, "public_path")
         public_path_settings.each do |config_file_path, setting|
           results << check_public_path(config_file_path, setting)
         end
@@ -37,7 +37,7 @@ module Packwerk
 
       #: (PackageSet package_set, Configuration configuration) -> Array[Result]
       def verify_private_constants_setting(package_set, configuration)
-        private_constants_setting = package_manifests_settings_for(configuration, 'private_constants')
+        private_constants_setting = package_manifests_settings_for(configuration, "private_constants")
         results = [] #: Array[Result]
         resolver = ConstantResolver.new(
           root_path: configuration.root_path,
@@ -88,7 +88,7 @@ module Packwerk
 
       #: (String config_file_path, untyped setting) -> Result
       def check_enforce_privacy_setting(config_file_path, setting)
-        if [TrueClass, FalseClass, NilClass].include?(setting.class) || setting == 'strict'
+        if [TrueClass, FalseClass, NilClass].include?(setting.class) || setting == "strict"
           Result.new(ok: true)
         else
           Result.new(
@@ -128,7 +128,7 @@ module Packwerk
             error_value: "'#{name}' is an explicitly publicized constant declared in #{location} through usage of " \
                          "'#{sigil}'. However, the package '#{constant_package}' is also declaring it as a private " \
                          "constant. This conflict must be resolved. Either remove '#{sigil}' from #{location} or " \
-                         'remove this constant from the list of private constants in the config for ' \
+                         "remove this constant from the list of private constants in the config for " \
                          "'#{constant_package}'."
           )
         else
@@ -139,12 +139,12 @@ module Packwerk
       #: (untyped constants, String config_file_path) -> Array[Result]
       def assert_constants_can_be_loaded(constants, config_file_path)
         constants.map do |constant|
-          if constant.start_with?('::')
+          if constant.start_with?("::")
             constant.try(&:constantize) && Result.new(ok: true)
           else
             error_value = "'#{constant}', listed in the 'private_constants' option " \
                           "in #{config_file_path}, is invalid.\nPrivate constants need to be " \
-                          'prefixed with the top-level namespace operator `::`.'
+                          "prefixed with the top-level namespace operator `::`."
             Result.new(
               ok: false,
               error_value:

@@ -20,8 +20,8 @@ module Packwerk
         #: (::Packwerk::Package package) -> Package
         def from(package)
           Package.new(
-            visible_to: package.config['visible_to'] || [],
-            enforce_visibility: package.config['enforce_visibility']
+            visible_to: package.config["visible_to"] || [],
+            enforce_visibility: package.config["enforce_visibility"]
           )
         end
       end

@@ -1,7 +1,7 @@
 # typed: true
 # frozen_string_literal: true
 
-require 'test_helper'
+require "test_helper"
 
 module Packwerk
   module Layer
@@ -10,7 +10,7 @@ module Packwerk
       include RailsApplicationFixtureHelper
 
       def write_config
-        write_app_file('packwerk.yml', <<~YML)
+        write_app_file("packwerk.yml", <<~YML)
           architecture_layers:
             - orchestrator
             - business_domain
@@ -21,11 +21,11 @@ module Packwerk
       end
 
       def orchestrator_pack(enforce: false)
-        Packwerk::Package.new(name: 'packs/orchestrator', config: { 'enforce_layers' => enforce, 'layer' => 'orchestrator' })
+        Packwerk::Package.new(name: "packs/orchestrator", config: { "enforce_layers" => enforce, "layer" => "orchestrator" })
       end
 
       def utility_pack(enforce: false)
-        Packwerk::Package.new(name: 'packs/utility', config: { 'enforce_layers' => enforce, 'layer' => 'utility' })
+        Packwerk::Package.new(name: "packs/utility", config: { "enforce_layers" => enforce, "layer" => "utility" })
       end
 
       setup do
@@ -38,7 +38,7 @@ module Packwerk
         teardown_application_fixture
       end
 
-      test 'ignores if origin package is not enforcing' do
+      test "ignores if origin package is not enforcing" do
         checker = layer_checker
         reference = build_reference(
           source_package: utility_pack(enforce: false),
@@ -48,7 +48,7 @@ module Packwerk
         refute checker.invalid_reference?(reference)
       end
 
-      test 'is an invalid reference if destination pack is above source package' do
+      test "is an invalid reference if destination pack is above source package" do
         checker = layer_checker
         reference = build_reference(
           source_package: utility_pack(enforce: true),
@@ -58,35 +58,35 @@ module Packwerk
         assert checker.invalid_reference?(reference)
       end
 
-      test 'infers layer based on root directory' do
-        orchestrator_pack = Packwerk::Package.new(name: 'orchestrator/some_pack', config: { 'enforce_layers' => true })
-        utility_pack = Packwerk::Package.new(name: 'utility/some_other_pack', config: { 'enforce_layers' => true })
+      test "infers layer based on root directory" do
+        orchestrator_pack = Packwerk::Package.new(name: "orchestrator/some_pack", config: { "enforce_layers" => true })
+        utility_pack = Packwerk::Package.new(name: "utility/some_other_pack", config: { "enforce_layers" => true })
         checker = layer_checker
         reference = build_reference(
           source_package: utility_pack,
           destination_package: orchestrator_pack
         )
 
-        assert_equal Package.from(orchestrator_pack, Layers.new).layer, 'orchestrator'
-        assert_equal Package.from(utility_pack, Layers.new).layer, 'utility'
+        assert_equal Package.from(orchestrator_pack, Layers.new).layer, "orchestrator"
+        assert_equal Package.from(utility_pack, Layers.new).layer, "utility"
         assert checker.invalid_reference?(reference)
       end
 
-      test 'allows layer setting to override root directory location' do
-        orchestrator_pack = Packwerk::Package.new(name: 'orchestrator/some_pack', config: { 'layer' => 'specification', 'enforce_layers' => true })
-        utility_pack = Packwerk::Package.new(name: 'utility/some_other_pack', config: { 'enforce_layers' => true })
+      test "allows layer setting to override root directory location" do
+        orchestrator_pack = Packwerk::Package.new(name: "orchestrator/some_pack", config: { "layer" => "specification", "enforce_layers" => true })
+        utility_pack = Packwerk::Package.new(name: "utility/some_other_pack", config: { "enforce_layers" => true })
         checker = layer_checker
         reference = build_reference(
           source_package: utility_pack,
           destination_package: orchestrator_pack
         )
 
-        assert_equal Package.from(orchestrator_pack, Layers.new).layer, 'specification'
-        assert_equal Package.from(utility_pack, Layers.new).layer, 'utility'
+        assert_equal Package.from(orchestrator_pack, Layers.new).layer, "specification"
+        assert_equal Package.from(utility_pack, Layers.new).layer, "utility"
         refute checker.invalid_reference?(reference)
       end
 
-      test 'is not an invalid reference if destination pack is below source package' do
+      test "is not an invalid reference if destination pack is below source package" do
         checker = layer_checker
         reference = build_reference(
           source_package: orchestrator_pack(enforce: true),
@@ -96,7 +96,7 @@ module Packwerk
         refute checker.invalid_reference?(reference)
       end
 
-      test 'provides a useful message' do
+      test "provides a useful message" do
         reference = build_reference(
           source_package: utility_pack(enforce: true),
           destination_package: orchestrator_pack(enforce: false)

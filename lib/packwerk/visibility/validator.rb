@@ -11,15 +11,15 @@ module Packwerk
       # @override
       #: (PackageSet package_set, Configuration configuration) -> Result
       def call(package_set, configuration)
-        visible_settings = package_manifests_settings_for(configuration, 'visible_to')
+        visible_settings = package_manifests_settings_for(configuration, "visible_to")
         results = [] #: Array[Result]
 
         all_package_names = package_set.to_set(&:name)
 
-        package_manifests_settings_for(configuration, 'enforce_visibility').each do |config, setting|
+        package_manifests_settings_for(configuration, "enforce_visibility").each do |config, setting|
           next if setting.nil?
 
-          next if [TrueClass, FalseClass].include?(setting.class) || setting == 'strict'
+          next if [TrueClass, FalseClass].include?(setting.class) || setting == "strict"
 
           results << Result.new(
             ok: false,

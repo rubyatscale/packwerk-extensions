@@ -57,24 +57,24 @@ module Packwerk
           Package.new(
             public_path: public_path_for(package),
             user_defined_public_path: user_defined_public_path(package),
-            enforce_privacy: package.config['enforce_privacy'],
-            private_constants: package.config['private_constants'] || [],
-            ignored_private_constants: package.config['ignored_private_constants'] || [],
-            strict_privacy_ignored_patterns: package.config['strict_privacy_ignored_patterns'] || []
+            enforce_privacy: package.config["enforce_privacy"],
+            private_constants: package.config["private_constants"] || [],
+            ignored_private_constants: package.config["ignored_private_constants"] || [],
+            strict_privacy_ignored_patterns: package.config["strict_privacy_ignored_patterns"] || []
           )
         end
 
         #: (::Packwerk::Package package) -> String?
         def user_defined_public_path(package)
-          return unless package.config['public_path']
-          return package.config['public_path'] if package.config['public_path'].end_with?('/')
+          return unless package.config["public_path"]
+          return package.config["public_path"] if package.config["public_path"].end_with?("/")
 
           "#{package.config['public_path']}/"
         end
 
         #: (::Packwerk::Package package) -> String
         def public_path_for(package)
-          unprefixed_public_path = user_defined_public_path(package) || 'app/public/'
+          unprefixed_public_path = user_defined_public_path(package) || "app/public/"
 
           if package.root?
             unprefixed_public_path

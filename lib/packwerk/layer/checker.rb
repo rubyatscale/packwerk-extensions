@@ -1,10 +1,10 @@
 # typed: strict
 # frozen_string_literal: true
 
-require 'packwerk/layer/config'
-require 'packwerk/layer/layers'
-require 'packwerk/layer/package'
-require 'packwerk/layer/validator'
+require "packwerk/layer/config"
+require "packwerk/layer/layers"
+require "packwerk/layer/package"
+require "packwerk/layer/validator"
 
 module Packwerk
   module Layer
@@ -48,7 +48,7 @@ module Packwerk
       #: (Packwerk::ReferenceOffense listed_offense) -> bool
       def strict_mode_violation?(listed_offense)
         constant_package = listed_offense.reference.package
-        constant_package.config[layer_config.enforce_key] == 'strict'
+        constant_package.config[layer_config.enforce_key] == "strict"
       end
 
       # @override

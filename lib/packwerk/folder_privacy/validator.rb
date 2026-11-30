@@ -13,10 +13,10 @@ module Packwerk
       def call(package_set, configuration)
         results = [] #: Array[Result]
 
-        package_manifests_settings_for(configuration, 'enforce_folder_privacy').each do |config, setting|
+        package_manifests_settings_for(configuration, "enforce_folder_privacy").each do |config, setting|
           next if setting.nil?
 
-          next if [TrueClass, FalseClass].include?(setting.class) || setting == 'strict'
+          next if [TrueClass, FalseClass].include?(setting.class) || setting == "strict"
 
           results << Result.new(
             ok: false,

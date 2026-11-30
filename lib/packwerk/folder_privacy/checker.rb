@@ -1,15 +1,15 @@
 # typed: strict
 # frozen_string_literal: true
 
-require 'packwerk/folder_privacy/package'
-require 'packwerk/folder_privacy/validator'
+require "packwerk/folder_privacy/package"
+require "packwerk/folder_privacy/validator"
 
 module Packwerk
   module FolderPrivacy
     class Checker
       include Packwerk::Checker
 
-      VIOLATION_TYPE = 'folder_privacy'
+      VIOLATION_TYPE = "folder_privacy"
 
       # @override
       #: -> String
@@ -26,7 +26,7 @@ module Packwerk
         return false if enforcement_disabled?(Package.from(referenced_package).enforce_folder_privacy)
 
         # the root pack is parent folder of all packs, so we short-circuit this here
-        referencing_package_is_root_pack = referencing_package.name == '.'
+        referencing_package_is_root_pack = referencing_package.name == "."
         return false if referencing_package_is_root_pack
 
         packages_are_sibling_folders = Pathname.new(referenced_package.name).dirname == Pathname.new(referencing_package.name).dirname
@@ -42,7 +42,7 @@ module Packwerk
       #: (Packwerk::ReferenceOffense listed_offense) -> bool
       def strict_mode_violation?(listed_offense)
         publishing_package = listed_offense.reference.constant.package
-        publishing_package.config['enforce_folder_privacy'] == 'strict'
+        publishing_package.config["enforce_folder_privacy"] == "strict"
       end
 
       # @override
