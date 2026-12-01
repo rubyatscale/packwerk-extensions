@@ -773,6 +773,78 @@ RuboCop::Cop::Gusto::Graphql::ResolverIgnoresObject::RESOLVER_METHOD = T.let(T.u
 # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/graphql/resolver_ignores_object.rb:56
 RuboCop::Cop::Gusto::Graphql::ResolverIgnoresObject::SCOPE_BOUNDARY = T.let(T.unsafe(nil), Array)
 
+# Flags a GraphQL resolver that takes its target from the request context rather than from
+# its arguments or its parent `object`. The one sanctioned fallback is gusto-graphql's
+# `default_from_context:`, which defaults an omitted argument with no context read to flag.
+# A context read inside a hand-written `prepare:` is flagged, because it cannot be told apart
+# from an override that ignores the client's value.
+#
+# Flags nothing until `ResourceAccessors` lists the context methods that name a resource. A listed
+# name also covers its bang form (`company_id!`), which returns the same target, but not its
+# predicate form (`company_id?`), which returns a boolean.
+#
+# @example ResourceAccessors: [company_uuid]
+#   # bad
+#   def resolve
+#     Company.find_by!(uuid: context.company_uuid)
+#   end
+#
+#   # good
+#   argument :company_id, ID, as: :company_uuid
+#
+#   def resolve(company_uuid:)
+#     Company.find_by!(uuid: company_uuid)
+#   end
+#
+#   # good, for an existing field whose clients omit the argument
+#   argument :company_id, ID, required: false, as: :company_uuid, default_from_context: :company_uuid
+#
+# pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/graphql/resource_from_context.rb:32
+class RuboCop::Cop::Gusto::Graphql::ResourceFromContext < ::RuboCop::Cop::Base
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/graphql/resource_from_context.rb:43
+  def context_method_call?(param0 = T.unsafe(nil), param1); end
+
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/graphql/resource_from_context.rb:40
+  def context_reference?(param0 = T.unsafe(nil)); end
+
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/graphql/resource_from_context.rb:63
+  def on_csend(read); end
+
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/graphql/resource_from_context.rb:48
+  def on_new_investigation; end
+
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/graphql/resource_from_context.rb:57
+  def on_send(read); end
+
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/graphql/resource_from_context.rb:46
+  def sorbet_wrapped(param0 = T.unsafe(nil)); end
+
+  private
+
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/graphql/resource_from_context.rb:86
+  def aliases; end
+
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/graphql/resource_from_context.rb:90
+  def configured_names(key); end
+
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/graphql/resource_from_context.rb:67
+  def context?(node); end
+
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/graphql/resource_from_context.rb:74
+  def context_alias?(node); end
+
+  # A local is visible in the method or block that assigns it and in blocks nested inside it.
+  #
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/graphql/resource_from_context.rb:81
+  def visible_from?(assignment, read); end
+end
+
+# pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/graphql/resource_from_context.rb:37
+RuboCop::Cop::Gusto::Graphql::ResourceFromContext::LOCAL_SCOPES = T.let(T.unsafe(nil), Array)
+
+# pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/graphql/resource_from_context.rb:33
+RuboCop::Cop::Gusto::Graphql::ResourceFromContext::MSG = T.let(T.unsafe(nil), String)
+
 # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/graphql/type_variables.rb:7
 class RuboCop::Cop::Gusto::Graphql::TypeVariables < ::RuboCop::Cop::Base
   # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/graphql/type_variables.rb:15
@@ -1149,6 +1221,210 @@ RuboCop::Cop::Gusto::HardcodedId::MSG = T.let(T.unsafe(nil), String)
 
 # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/hardcoded_id.rb:60
 RuboCop::Cop::Gusto::HardcodedId::RESTRICT_ON_SEND = T.let(T.unsafe(nil), Array)
+
+# pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/logging/log_call_concerns.rb:6
+module RuboCop::Cop::Gusto::Logging; end
+
+# Log-call detection and argument traversal shared by the `Gusto/Logging` cops.
+#
+# pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/logging/log_call_concerns.rb:8
+module RuboCop::Cop::Gusto::Logging::LogCallConcerns
+  extend ::RuboCop::AST::NodePattern::Macros
+
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/logging/log_call_concerns.rb:24
+  def bare_logger?(param0 = T.unsafe(nil)); end
+
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/logging/log_call_concerns.rb:14
+  def rails_logger?(param0 = T.unsafe(nil)); end
+
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/logging/log_call_concerns.rb:29
+  def raw_params?(param0 = T.unsafe(nil)); end
+
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/logging/log_call_concerns.rb:19
+  def sidekiq_logger?(param0 = T.unsafe(nil)); end
+
+  private
+
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/logging/log_call_concerns.rb:55
+  def each_send_in_log(log_node, &callback); end
+
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/logging/log_call_concerns.rb:35
+  def logger_call?(node); end
+
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/logging/log_call_concerns.rb:50
+  def pii_method?(method_name); end
+
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/logging/log_call_concerns.rb:46
+  def pii_methods; end
+
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/logging/log_call_concerns.rb:39
+  def supported_logger?(node); end
+
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/logging/log_call_concerns.rb:67
+  def yield_sends_from(node, &callback); end
+end
+
+# pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/logging/log_call_concerns.rb:11
+RuboCop::Cop::Gusto::Logging::LogCallConcerns::LOG_METHODS = T.let(T.unsafe(nil), Array)
+
+# Flags PII accessor methods, such as `.email` or `.ssn`, in log calls.
+#
+# Only calls with a receiver count (`user.email`, not a bare `email`). A predicate on the
+# accessor (`user.email.present?`) is allowed because it logs a boolean, not the value.
+# `PiiMethods` comes from the `Gusto/Logging` department. Each entry also
+# matches as an underscore suffix, so `tax_id` covers `client_tax_id`.
+#
+# @example
+#   # bad
+#   Rails.logger.info("User: #{user.email}")
+#   logger.warn("Failed for #{employee.ssn}")
+#   Rails.logger.info("Tax ID: #{input.client_tax_id}")
+#
+#   # good
+#   Rails.logger.info("User: #{user.id}")
+#   Rails.logger.info("Has email: #{user.email.present?}")
+#
+# pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/logging/pii_accessor.rb:26
+class RuboCop::Cop::Gusto::Logging::PiiAccessor < ::RuboCop::Cop::Base
+  include ::RuboCop::Cop::Gusto::Logging::LogCallConcerns
+
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/logging/pii_accessor.rb:44
+  def on_csend(node); end
+
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/logging/pii_accessor.rb:32
+  def on_send(node); end
+
+  private
+
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/logging/pii_accessor.rb:48
+  def predicate_receiver?(node); end
+end
+
+# pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/logging/pii_accessor.rb:29
+RuboCop::Cop::Gusto::Logging::PiiAccessor::MSG = T.let(T.unsafe(nil), String)
+
+# pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/logging/pii_accessor.rb:30
+RuboCop::Cop::Gusto::Logging::PiiAccessor::RESTRICT_ON_SEND = T.let(T.unsafe(nil), Array)
+
+# Flags logging raw `params`, which may contain PII.
+#
+# `slice`, `permit`, `fetch`, `dig`, and `[]` are allowed; single-key access may still return a nested hash.
+# `params.require(:key)` alone is flagged because it returns the whole nested hash.
+#
+# @example
+#   # bad
+#   Rails.logger.info(params)
+#   logger.info(params.inspect)
+#   Rails.logger.info(params.require(:user))
+#
+#   # good
+#   Rails.logger.info(params.slice(:id, :status))
+#   Rails.logger.info(params.require(:user).permit(:id))
+#
+# pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/logging/raw_params.rb:24
+class RuboCop::Cop::Gusto::Logging::RawParams < ::RuboCop::Cop::Base
+  include ::RuboCop::Cop::Gusto::Logging::LogCallConcerns
+
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/logging/raw_params.rb:56
+  def on_csend(node); end
+
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/logging/raw_params.rb:48
+  def on_send(node); end
+
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/logging/raw_params.rb:34
+  def params_serialization?(param0 = T.unsafe(nil)); end
+
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/logging/raw_params.rb:39
+  def required_params?(param0 = T.unsafe(nil)); end
+
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/logging/raw_params.rb:44
+  def safe_params?(param0 = T.unsafe(nil)); end
+
+  private
+
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/logging/raw_params.rb:60
+  def exposed_params?(node); end
+
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/logging/raw_params.rb:64
+  def params_with_method_call?(params_node); end
+end
+
+# pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/logging/raw_params.rb:27
+RuboCop::Cop::Gusto::Logging::RawParams::MSG = T.let(T.unsafe(nil), String)
+
+# pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/logging/raw_params.rb:31
+RuboCop::Cop::Gusto::Logging::RawParams::RESTRICT_ON_SEND = T.let(T.unsafe(nil), Array)
+
+# Detects HTTP response headers with uppercase characters.
+# HTTP response header keys should be lowercase for compatibility
+# with HTTP/2 and modern web standards.
+#
+# HTTP/2 (RFC 9113) requires all header field names to be lowercase.
+# Using lowercase keys ensures compatibility across HTTP versions
+# and Rack implementations.
+#
+# @example
+#   # bad
+#   headers['Content-Type'] = 'application/json'
+#   response.headers['Location'] = '/redirect'
+#   response.set_header('X-Custom', 'value')
+#   response.headers['Content-Security-Policy'] += policy
+#
+#   # good
+#   headers['content-type'] = 'application/json'
+#   response.headers['location'] = '/redirect'
+#   response.set_header('x-custom', 'value')
+#   response.headers['content-security-policy'] += policy
+#
+# pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/lowercase_headers.rb:27
+class RuboCop::Cop::Gusto::LowercaseHeaders < ::RuboCop::Cop::Base
+  extend ::RuboCop::Cop::AutoCorrector
+
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/lowercase_headers.rb:54
+  def on_csend(node); end
+
+  # Handle compound assignment: headers['Key'] += val
+  # Ruby parses this as an op_asgn node, not a []= send
+  #
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/lowercase_headers.rb:58
+  def on_op_asgn(node); end
+
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/lowercase_headers.rb:47
+  def on_send(node); end
+
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/lowercase_headers.rb:34
+  def response_header_method?(param0 = T.unsafe(nil)); end
+
+  private
+
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/lowercase_headers.rb:123
+  def add_offense_for_header(node, key_value); end
+
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/lowercase_headers.rb:73
+  def check_bracket_access(node); end
+
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/lowercase_headers.rb:83
+  def check_header_method(node); end
+
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/lowercase_headers.rb:88
+  def check_key(key_node); end
+
+  # Matches headers receivers that are response-related:
+  #   headers (bare method call in controller)
+  #   response.headers
+  #   self.headers
+  # Does NOT match:
+  #   conn.headers, request.headers, client.headers, etc.
+  #
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/lowercase_headers.rb:102
+  def response_headers_receiver?(receiver); end
+end
+
+# pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/lowercase_headers.rb:30
+RuboCop::Cop::Gusto::LowercaseHeaders::MSG = T.let(T.unsafe(nil), String)
+
+# pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/lowercase_headers.rb:31
+RuboCop::Cop::Gusto::LowercaseHeaders::RESTRICT_ON_SEND = T.let(T.unsafe(nil), Array)
 
 # Checks for the use of `min` or `max` with a proc. Corrects to `min_by` or `max_by`.
 #
@@ -1832,6 +2108,81 @@ RuboCop::Cop::Gusto::RspecDateTimeMock::MSG = T.let(T.unsafe(nil), String)
 # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/rspec_date_time_mock.rb:34
 RuboCop::Cop::Gusto::RspecDateTimeMock::RESTRICT_ON_SEND = T.let(T.unsafe(nil), Array)
 
+# pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/sidekiq/perform_async_stub.rb:6
+module RuboCop::Cop::Gusto::Sidekiq; end
+
+# Checks that `perform_async` calls to enqueue Sidekiq jobs are not stubbed
+#
+# @example
+#   # bad
+#   allow(Foo).to receive(:perform_async)
+#   expect(Foo).to receive(:perform_async)
+#   expect(Foo).not_to receive(:perform_async)
+#
+#   # bad - the stub it verifies is itself the offense, and it may have been
+#   # set up in a shared context this cop cannot see
+#   expect(Foo).to have_received(:perform_async)
+#
+#   # good (still invokes the real method)
+#   allow(Foo).to receive(:perform_async).and_call_original
+#   expect(Foo).to receive(:perform_async).with(arg).and_call_original
+#   allow(Foo).to receive(:perform_async).and_wrap_original { |m, *args| m.call(*args) }
+#
+#   # good (checking enqueued jobs)
+#   expect { subject }.to change(Foo.jobs, :count).by(n)
+#   expect { subject }.not_to change(Foo.jobs, :count)
+#   expect(Foo.jobs.count).to eq(n)
+#
+#   # good - there is no other way to make an enqueue fail. Sidekiq's testing API
+#   # pushes onto Foo.jobs and offers no failure injection, so a spec covering the
+#   # rescue around an enqueue has to raise from the stub.
+#   allow(Foo).to receive(:perform_async).and_raise(StandardError, "redis down")
+#
+# @safety
+#   Autocorrect is unsafe: it appends `.and_call_original` on positive `receive` only, which runs
+#   the real `perform_async` during the example (may enqueue jobs, hit external code, or
+#   change expectations vs a pure stub). There is no autocorrect for `not_to` / `to_not receive`,
+#   since `.and_call_original` would not apply to a negative expectation, nor for
+#   `have_received`, whose stub lives elsewhere. Autocorrect is also suppressed when the
+#   expectation uses a block, since appending `.and_call_original` would rebind the block to
+#   the wrong method.
+#
+# pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/sidekiq/perform_async_stub.rb:42
+class RuboCop::Cop::Gusto::Sidekiq::PerformAsyncStub < ::RuboCop::Cop::Base
+  extend ::RuboCop::Cop::AutoCorrector
+
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/sidekiq/perform_async_stub.rb:89
+  def on_csend(node); end
+
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/sidekiq/perform_async_stub.rb:60
+  def on_send(node); end
+
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/sidekiq/perform_async_stub.rb:56
+  def stub_perform_async?(param0 = T.unsafe(nil)); end
+
+  private
+
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/sidekiq/perform_async_stub.rb:93
+  def message_expectation_chain_tail(node); end
+end
+
+# Chain modifiers that leave the real `perform_async` reachable, so the example is not
+# replacing the enqueue with a canned result. `and_raise` belongs here even though it
+# never calls the original: simulating a failed enqueue is the one thing Sidekiq's
+# testing API cannot express, so a spec covering the rescue has no other route.
+#
+# pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/sidekiq/perform_async_stub.rb:53
+RuboCop::Cop::Gusto::Sidekiq::PerformAsyncStub::ALLOWED_CHAIN = T.let(T.unsafe(nil), Array)
+
+# pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/sidekiq/perform_async_stub.rb:45
+RuboCop::Cop::Gusto::Sidekiq::PerformAsyncStub::MSG = T.let(T.unsafe(nil), String)
+
+# pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/sidekiq/perform_async_stub.rb:46
+RuboCop::Cop::Gusto::Sidekiq::PerformAsyncStub::MSG_RECEIVE = T.let(T.unsafe(nil), String)
+
+# pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/sidekiq/perform_async_stub.rb:47
+RuboCop::Cop::Gusto::Sidekiq::PerformAsyncStub::RESTRICT_ON_SEND = T.let(T.unsafe(nil), Array)
+
 # Disallow keyword arguments on Sidekiq `perform` methods. Sidekiq
 # serializes job arguments as JSON and replays them positionally, so
 # keyword arguments are not preserved.
@@ -2046,6 +2397,68 @@ RuboCop::Cop::Gusto::Sorbet::PredicateBooleanReturn::NEGATION_PREFIX = T.let(T.u
 
 # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/sorbet/predicate_boolean_return.rb:62
 RuboCop::Cop::Gusto::Sorbet::PredicateBooleanReturn::TYPED_SIGIL = T.let(T.unsafe(nil), Regexp)
+
+# Flags `const` / `prop` declarations whose `default:` reads the clock or a random source.
+#
+# `T::Struct` evaluates `default:` once, when the class body runs, so every instance built
+# without the field shares the value from when the class loaded: the process's boot time,
+# or a single uuid. `factory:` runs for each instance.
+#
+# Calls inside a block or lambda passed as the default are left alone, since they run
+# when the block is called rather than when the class loads.
+#
+# @safety
+#   This cop's autocorrect is unsafe because it changes the value a field defaults to:
+#   each instance gets a fresh value instead of the one computed at load time.
+#   That is almost always the intent, but it is a behavior change.
+#
+# @example
+#   # bad
+#   const :started_at, Time, default: Time.zone.now
+#   const :uuid, String, default: SecureRandom.uuid
+#
+#   # good
+#   const :started_at, Time, factory: -> { Time.zone.now }
+#   const :uuid, String, factory: -> { SecureRandom.uuid }
+#
+#   # good - deterministic defaults are safe to evaluate once
+#   const :amount, BigDecimal, default: BigDecimal("0")
+#   const :timeout, ActiveSupport::Duration, default: 1.day
+#
+# pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/sorbet/struct_default_evaluated_once.rb:33
+class RuboCop::Cop::Gusto::Sorbet::StructDefaultEvaluatedOnce < ::RuboCop::Cop::Base
+  extend ::RuboCop::Cop::AutoCorrector
+
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/sorbet/struct_default_evaluated_once.rb:44
+  def clock_or_random_call?(param0 = T.unsafe(nil)); end
+
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/sorbet/struct_default_evaluated_once.rb:69
+  def on_csend(node); end
+
+  # Only receiverless `const`/`prop` calls are struct field declarations.
+  #
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/sorbet/struct_default_evaluated_once.rb:55
+  def on_send(node); end
+
+  private
+
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/sorbet/struct_default_evaluated_once.rb:73
+  def evaluated_per_call?(node); end
+
+  # `1.day.ago` reads the clock; `1.day.ago(some_time)` does not.
+  #
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/sorbet/struct_default_evaluated_once.rb:81
+  def relative_to_now?(node); end
+end
+
+# pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/sorbet/struct_default_evaluated_once.rb:36
+RuboCop::Cop::Gusto::Sorbet::StructDefaultEvaluatedOnce::MSG = T.let(T.unsafe(nil), String)
+
+# pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/sorbet/struct_default_evaluated_once.rb:41
+RuboCop::Cop::Gusto::Sorbet::StructDefaultEvaluatedOnce::RELATIVE_TO_NOW_METHODS = T.let(T.unsafe(nil), Array)
+
+# pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/sorbet/struct_default_evaluated_once.rb:39
+RuboCop::Cop::Gusto::Sorbet::StructDefaultEvaluatedOnce::RESTRICT_ON_SEND = T.let(T.unsafe(nil), Array)
 
 # Detects Rails association definitions called on other classes from outside their class bodies.
 # This kind of sudden monkey-patching can lead to unexpected behavior.
@@ -2919,25 +3332,26 @@ RuboCop::Cop::InternalAffairs::AssignmentFirst::MSG = T.let(T.unsafe(nil), Strin
 #     end
 #   end
 #
-# NOTE: This works for us because we do not write cops that investigate every send node.
+# NOTE: `RESTRICT_ON_SEND` is the default here. A cop that must see every send node (for example, because its
+# method names come from config) is excluded in `.rubocop.yml` with its reason.
 # Upstream Rubocop chose not to implement this as there are many cops in Core that investigate every node.
 #
-# pkg:gem/rubocop-gusto#lib/rubocop/cop/internal_affairs/require_restrict_on_send.rb:26
+# pkg:gem/rubocop-gusto#lib/rubocop/cop/internal_affairs/require_restrict_on_send.rb:27
 class RuboCop::Cop::InternalAffairs::RequireRestrictOnSend < ::RuboCop::Cop::Base
-  # pkg:gem/rubocop-gusto#lib/rubocop/cop/internal_affairs/require_restrict_on_send.rb:45
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/internal_affairs/require_restrict_on_send.rb:46
   def cop_class_def(param0 = T.unsafe(nil)); end
 
-  # pkg:gem/rubocop-gusto#lib/rubocop/cop/internal_affairs/require_restrict_on_send.rb:30
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/internal_affairs/require_restrict_on_send.rb:31
   def defined_send_callback?(param0); end
 
-  # pkg:gem/rubocop-gusto#lib/rubocop/cop/internal_affairs/require_restrict_on_send.rb:51
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/internal_affairs/require_restrict_on_send.rb:52
   def on_class(node); end
 
-  # pkg:gem/rubocop-gusto#lib/rubocop/cop/internal_affairs/require_restrict_on_send.rb:39
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/internal_affairs/require_restrict_on_send.rb:40
   def restrict_on_send?(param0); end
 end
 
-# pkg:gem/rubocop-gusto#lib/rubocop/cop/internal_affairs/require_restrict_on_send.rb:27
+# pkg:gem/rubocop-gusto#lib/rubocop/cop/internal_affairs/require_restrict_on_send.rb:28
 RuboCop::Cop::InternalAffairs::RequireRestrictOnSend::MSG = T.let(T.unsafe(nil), String)
 
 # pkg:gem/rubocop-gusto#lib/rubocop/cop/rspec/scattered_let.rb:7
@@ -3014,155 +3428,6 @@ class RuboCop::Cop::RSpec::ScatteredLet::LetUnit < ::Struct
     def new(*_arg0); end
   end
 end
-
-# pkg:gem/rubocop-gusto#lib/rubocop/cop/rack/lowercase_header_keys.rb:5
-module RuboCop::Cop::Rack; end
-
-# Detects HTTP response headers with uppercase characters.
-# HTTP response header keys should be lowercase for compatibility
-# with HTTP/2 and modern web standards.
-#
-# HTTP/2 (RFC 9113) requires all header field names to be lowercase.
-# Using lowercase keys ensures compatibility across HTTP versions
-# and Rack implementations.
-#
-# @example
-#   # bad
-#   headers['Content-Type'] = 'application/json'
-#   response.headers['Location'] = '/redirect'
-#   response.set_header('X-Custom', 'value')
-#   response.headers['Content-Security-Policy'] += policy
-#
-#   # good
-#   headers['content-type'] = 'application/json'
-#   response.headers['location'] = '/redirect'
-#   response.set_header('x-custom', 'value')
-#   response.headers['content-security-policy'] += policy
-#
-# pkg:gem/rubocop-gusto#lib/rubocop/cop/rack/lowercase_header_keys.rb:27
-class RuboCop::Cop::Rack::LowercaseHeaderKeys < ::RuboCop::Cop::Base
-  extend ::RuboCop::Cop::AutoCorrector
-
-  # pkg:gem/rubocop-gusto#lib/rubocop/cop/rack/lowercase_header_keys.rb:54
-  def on_csend(node); end
-
-  # Handle compound assignment: headers['Key'] += val
-  # Ruby parses this as an op_asgn node, not a []= send
-  #
-  # pkg:gem/rubocop-gusto#lib/rubocop/cop/rack/lowercase_header_keys.rb:58
-  def on_op_asgn(node); end
-
-  # pkg:gem/rubocop-gusto#lib/rubocop/cop/rack/lowercase_header_keys.rb:47
-  def on_send(node); end
-
-  # pkg:gem/rubocop-gusto#lib/rubocop/cop/rack/lowercase_header_keys.rb:34
-  def response_header_method?(param0 = T.unsafe(nil)); end
-
-  private
-
-  # pkg:gem/rubocop-gusto#lib/rubocop/cop/rack/lowercase_header_keys.rb:123
-  def add_offense_for_header(node, key_value); end
-
-  # pkg:gem/rubocop-gusto#lib/rubocop/cop/rack/lowercase_header_keys.rb:73
-  def check_bracket_access(node); end
-
-  # pkg:gem/rubocop-gusto#lib/rubocop/cop/rack/lowercase_header_keys.rb:83
-  def check_header_method(node); end
-
-  # pkg:gem/rubocop-gusto#lib/rubocop/cop/rack/lowercase_header_keys.rb:88
-  def check_key(key_node); end
-
-  # Matches headers receivers that are response-related:
-  #   headers (bare method call in controller)
-  #   response.headers
-  #   self.headers
-  # Does NOT match:
-  #   conn.headers, request.headers, client.headers, etc.
-  #
-  # pkg:gem/rubocop-gusto#lib/rubocop/cop/rack/lowercase_header_keys.rb:102
-  def response_headers_receiver?(receiver); end
-end
-
-# pkg:gem/rubocop-gusto#lib/rubocop/cop/rack/lowercase_header_keys.rb:30
-RuboCop::Cop::Rack::LowercaseHeaderKeys::MSG = T.let(T.unsafe(nil), String)
-
-# pkg:gem/rubocop-gusto#lib/rubocop/cop/rack/lowercase_header_keys.rb:31
-RuboCop::Cop::Rack::LowercaseHeaderKeys::RESTRICT_ON_SEND = T.let(T.unsafe(nil), Array)
-
-# pkg:gem/rubocop-gusto#lib/rubocop/cop/sidekiq/perform_async_stub.rb:5
-module RuboCop::Cop::Sidekiq; end
-
-# Checks that `perform_async` calls to enqueue Sidekiq jobs are not stubbed
-#
-# @example
-#   # bad
-#   allow(Foo).to receive(:perform_async)
-#   expect(Foo).to receive(:perform_async)
-#   expect(Foo).not_to receive(:perform_async)
-#
-#   # bad - the stub it verifies is itself the offense, and it may have been
-#   # set up in a shared context this cop cannot see
-#   expect(Foo).to have_received(:perform_async)
-#
-#   # good (still invokes the real method)
-#   allow(Foo).to receive(:perform_async).and_call_original
-#   expect(Foo).to receive(:perform_async).with(arg).and_call_original
-#   allow(Foo).to receive(:perform_async).and_wrap_original { |m, *args| m.call(*args) }
-#
-#   # good (checking enqueued jobs)
-#   expect { subject }.to change(Foo.jobs, :count).by(n)
-#   expect { subject }.not_to change(Foo.jobs, :count)
-#   expect(Foo.jobs.count).to eq(n)
-#
-#   # good - there is no other way to make an enqueue fail. Sidekiq's testing API
-#   # pushes onto Foo.jobs and offers no failure injection, so a spec covering the
-#   # rescue around an enqueue has to raise from the stub.
-#   allow(Foo).to receive(:perform_async).and_raise(StandardError, "redis down")
-#
-# @safety
-#   Autocorrect is unsafe: it appends `.and_call_original` on positive `receive` only, which runs
-#   the real `perform_async` during the example (may enqueue jobs, hit external code, or
-#   change expectations vs a pure stub). There is no autocorrect for `not_to` / `to_not receive`,
-#   since `.and_call_original` would not apply to a negative expectation, nor for
-#   `have_received`, whose stub lives elsewhere. Autocorrect is also suppressed when the
-#   expectation uses a block, since appending `.and_call_original` would rebind the block to
-#   the wrong method.
-#
-# pkg:gem/rubocop-gusto#lib/rubocop/cop/sidekiq/perform_async_stub.rb:41
-class RuboCop::Cop::Sidekiq::PerformAsyncStub < ::RuboCop::Cop::Base
-  extend ::RuboCop::Cop::AutoCorrector
-
-  # pkg:gem/rubocop-gusto#lib/rubocop/cop/sidekiq/perform_async_stub.rb:88
-  def on_csend(node); end
-
-  # pkg:gem/rubocop-gusto#lib/rubocop/cop/sidekiq/perform_async_stub.rb:59
-  def on_send(node); end
-
-  # pkg:gem/rubocop-gusto#lib/rubocop/cop/sidekiq/perform_async_stub.rb:55
-  def stub_perform_async?(param0 = T.unsafe(nil)); end
-
-  private
-
-  # pkg:gem/rubocop-gusto#lib/rubocop/cop/sidekiq/perform_async_stub.rb:92
-  def message_expectation_chain_tail(node); end
-end
-
-# Chain modifiers that leave the real `perform_async` reachable, so the example is not
-# replacing the enqueue with a canned result. `and_raise` belongs here even though it
-# never calls the original: simulating a failed enqueue is the one thing Sidekiq's
-# testing API cannot express, so a spec covering the rescue has no other route.
-#
-# pkg:gem/rubocop-gusto#lib/rubocop/cop/sidekiq/perform_async_stub.rb:52
-RuboCop::Cop::Sidekiq::PerformAsyncStub::ALLOWED_CHAIN = T.let(T.unsafe(nil), Array)
-
-# pkg:gem/rubocop-gusto#lib/rubocop/cop/sidekiq/perform_async_stub.rb:44
-RuboCop::Cop::Sidekiq::PerformAsyncStub::MSG = T.let(T.unsafe(nil), String)
-
-# pkg:gem/rubocop-gusto#lib/rubocop/cop/sidekiq/perform_async_stub.rb:45
-RuboCop::Cop::Sidekiq::PerformAsyncStub::MSG_RECEIVE = T.let(T.unsafe(nil), String)
-
-# pkg:gem/rubocop-gusto#lib/rubocop/cop/sidekiq/perform_async_stub.rb:46
-RuboCop::Cop::Sidekiq::PerformAsyncStub::RESTRICT_ON_SEND = T.let(T.unsafe(nil), Array)
 
 # RuboCop Gusto project namespace.
 #
