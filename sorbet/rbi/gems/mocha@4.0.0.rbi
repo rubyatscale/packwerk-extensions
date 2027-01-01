@@ -262,14 +262,11 @@ end
 class Mocha::AnyInstanceMethod < ::Mocha::StubbedMethod
   private
 
-  # pkg:gem/mocha#lib/mocha/any_instance_method.rb:17
+  # pkg:gem/mocha#lib/mocha/any_instance_method.rb:13
   def original_method_owner; end
 
   # pkg:gem/mocha#lib/mocha/any_instance_method.rb:9
   def stubbee; end
-
-  # pkg:gem/mocha#lib/mocha/any_instance_method.rb:13
-  def stubbee_method(method_name); end
 end
 
 # pkg:gem/mocha#lib/mocha/any_instance_receiver.rb:4
@@ -438,10 +435,10 @@ class Mocha::Central::Null < ::Mocha::Central
   def initialize(&block); end
 
   # pkg:gem/mocha#lib/mocha/central.rb:11
-  def stub(*_arg0); end
+  def stub(*); end
 
   # pkg:gem/mocha#lib/mocha/central.rb:15
-  def unstub(*_arg0); end
+  def unstub(*); end
 end
 
 # pkg:gem/mocha#lib/mocha/change_state_side_effect.rb:4
@@ -460,12 +457,12 @@ end
 #
 # pkg:gem/mocha#lib/mocha/class_methods.rb:8
 module Mocha::ClassMethods
-  # pkg:gem/mocha#lib/mocha/class_methods.rb:65
+  # pkg:gem/mocha#lib/mocha/class_methods.rb:61
   def __method_exists__?(method, include_public_methods: T.unsafe(nil)); end
 
   # @private
   #
-  # pkg:gem/mocha#lib/mocha/class_methods.rb:56
+  # pkg:gem/mocha#lib/mocha/class_methods.rb:52
   def __method_visibility__(method, include_public_methods: T.unsafe(nil)); end
 
   # @return [Mock] a mock object which will detect calls to any instance of this class.
@@ -478,7 +475,7 @@ module Mocha::ClassMethods
   #   product_2 = Product.new
   #   assert_equal false, product_2.save
   #
-  # pkg:gem/mocha#lib/mocha/class_methods.rb:47
+  # pkg:gem/mocha#lib/mocha/class_methods.rb:43
   def any_instance; end
 end
 
@@ -490,18 +487,18 @@ class Mocha::ClassMethods::AnyInstance
   def initialize(klass); end
 
   # pkg:gem/mocha#lib/mocha/class_methods.rb:15
-  def mocha(instantiate: T.unsafe(nil)); end
-
-  # pkg:gem/mocha#lib/mocha/class_methods.rb:27
-  def stubba_class; end
+  def mocha; end
 
   # pkg:gem/mocha#lib/mocha/class_methods.rb:23
+  def stubba_class; end
+
+  # pkg:gem/mocha#lib/mocha/class_methods.rb:19
   def stubba_method; end
 
-  # pkg:gem/mocha#lib/mocha/class_methods.rb:35
+  # pkg:gem/mocha#lib/mocha/class_methods.rb:31
   def stubba_object; end
 
-  # pkg:gem/mocha#lib/mocha/class_methods.rb:31
+  # pkg:gem/mocha#lib/mocha/class_methods.rb:27
   def stubba_respond_to?(symbol); end
 end
 
@@ -519,7 +516,7 @@ end
 class Mocha::Configuration
   # @private
   #
-  # pkg:gem/mocha#lib/mocha/configuration.rb:55
+  # pkg:gem/mocha#lib/mocha/configuration.rb:54
   def initialize(options = T.unsafe(nil)); end
 
   # Display matching invocations alongside expectations on Mocha-related test failure.
@@ -548,72 +545,22 @@ class Mocha::Configuration
   #     - #<Mock:foo>.baz(3, 4) # => raised RuntimeError
   #     - #<Mock:foo>.baz(5, 6) # => threw (:tag, "value")
   #
-  # pkg:gem/mocha#lib/mocha/configuration.rb:223
+  # pkg:gem/mocha#lib/mocha/configuration.rb:222
   def display_matching_invocations_on_failure=(value); end
 
   # @private
   #
-  # pkg:gem/mocha#lib/mocha/configuration.rb:228
+  # pkg:gem/mocha#lib/mocha/configuration.rb:227
   def display_matching_invocations_on_failure?; end
 
   # @private
   #
-  # pkg:gem/mocha#lib/mocha/configuration.rb:65
+  # pkg:gem/mocha#lib/mocha/configuration.rb:64
   def merge(other); end
 
-  # Perform strict keyword argument comparison. Only supported in Ruby >= v2.7.
-  #
-  # When this option is set to +false+ a positional +Hash+ and a set of keyword arguments are treated the same during comparison, which can lead to misleading passing tests in Ruby >= v3.0 (see examples below). However, a deprecation warning will be displayed if a positional +Hash+ matches a set of keyword arguments or vice versa.
-  #
-  # For more details on keyword arguments in Ruby v3, refer to {https://www.ruby-lang.org/en/news/2019/12/12/separation-of-positional-and-keyword-arguments-in-ruby-3-0 this article}.
-  #
-  # Note that +Hash+-related matchers such as {ParameterMatchers::Methods#has_value} or {ParameterMatchers::Methods#has_key} will still treat a positional +Hash+ and a set of keyword arguments the same, so misleading passing tests are still possible when they are used.
-  #
-  # This configuration option is +false+ by default in Ruby v2.7 to enable gradual adoption, but +true+ by default in Ruby >= v3.0.
-  #
-  # @param [Boolean] value +true+ to enable strict keyword argument matching.
-  #
-  # @example Loose keyword argument matching (default in Ruby v2.7)
-  #
-  #   Mocha.configure do |c|
-  #     c.strict_keyword_argument_matching = false
-  #   end
-  #
-  #   class Example
-  #     def foo(a, bar:); end
-  #   end
-  #
-  #   example = Example.new
-  #   example.expects(:foo).with('a', bar: 'b')
-  #   example.foo('a', { bar: 'b' })
-  #   # This passes the test, but would result in an ArgumentError in practice
-  #
-  # @example Strict keyword argument matching (default in Ruby >= v3.0)
-  #
-  #   Mocha.configure do |c|
-  #     c.strict_keyword_argument_matching = true
-  #   end
-  #
-  #   class Example
-  #     def foo(a, bar:); end
-  #   end
-  #
-  #   example = Example.new
-  #   example.expects(:foo).with('a', bar: 'b')
-  #   example.foo('a', { bar: 'b' })
-  #   # This now fails as expected
-  #
-  # pkg:gem/mocha#lib/mocha/configuration.rb:273
-  def strict_keyword_argument_matching=(value); end
-
   # @private
   #
-  # pkg:gem/mocha#lib/mocha/configuration.rb:280
-  def strict_keyword_argument_matching?; end
-
-  # @private
-  #
-  # pkg:gem/mocha#lib/mocha/configuration.rb:127
+  # pkg:gem/mocha#lib/mocha/configuration.rb:126
   def stubbing_method_on_non_mock_object; end
 
   # Configure whether stubbing methods on non-mock objects is allowed.
@@ -640,12 +587,12 @@ class Mocha::Configuration
   #   # => Mocha::StubbingError: stubbing method on non-mock object:
   #   # =>   #<Example:0x593620>.example_method
   #
-  # pkg:gem/mocha#lib/mocha/configuration.rb:122
+  # pkg:gem/mocha#lib/mocha/configuration.rb:121
   def stubbing_method_on_non_mock_object=(value); end
 
   # @private
   #
-  # pkg:gem/mocha#lib/mocha/configuration.rb:94
+  # pkg:gem/mocha#lib/mocha/configuration.rb:93
   def stubbing_method_unnecessarily; end
 
   # Configure whether stubbing methods unnecessarily is allowed.
@@ -668,12 +615,12 @@ class Mocha::Configuration
   #   # => Mocha::StubbingError: stubbing method unnecessarily:
   #   # =>   #<Mock:example>.unused_stub(any_parameters)
   #
-  # pkg:gem/mocha#lib/mocha/configuration.rb:89
+  # pkg:gem/mocha#lib/mocha/configuration.rb:88
   def stubbing_method_unnecessarily=(value); end
 
   # @private
   #
-  # pkg:gem/mocha#lib/mocha/configuration.rb:160
+  # pkg:gem/mocha#lib/mocha/configuration.rb:159
   def stubbing_non_existent_method; end
 
   # Configure whether stubbing of non-existent methods is allowed.
@@ -700,12 +647,12 @@ class Mocha::Configuration
   #   # => Mocha::StubbingError: stubbing non-existent method:
   #   # =>   #<Example:0x593760>.method_that_doesnt_exist
   #
-  # pkg:gem/mocha#lib/mocha/configuration.rb:155
+  # pkg:gem/mocha#lib/mocha/configuration.rb:154
   def stubbing_non_existent_method=(value); end
 
   # @private
   #
-  # pkg:gem/mocha#lib/mocha/configuration.rb:194
+  # pkg:gem/mocha#lib/mocha/configuration.rb:193
   def stubbing_non_public_method; end
 
   # Configure whether stubbing of non-public methods is allowed.
@@ -733,25 +680,25 @@ class Mocha::Configuration
   #   # => Mocha::StubbingError: stubbing non-public method:
   #   # =>   #<Example:0x593530>.internal_method
   #
-  # pkg:gem/mocha#lib/mocha/configuration.rb:189
+  # pkg:gem/mocha#lib/mocha/configuration.rb:188
   def stubbing_non_public_method=(value); end
 
   protected
 
-  # pkg:gem/mocha#lib/mocha/configuration.rb:51
+  # pkg:gem/mocha#lib/mocha/configuration.rb:50
   def options; end
 
   private
 
   # @private
   #
-  # pkg:gem/mocha#lib/mocha/configuration.rb:60
+  # pkg:gem/mocha#lib/mocha/configuration.rb:59
   def initialize_copy(other); end
 
   class << self
     # @private
     #
-    # pkg:gem/mocha#lib/mocha/configuration.rb:311
+    # pkg:gem/mocha#lib/mocha/configuration.rb:258
     def configuration; end
 
     # Temporarily modify {Configuration} options.
@@ -767,24 +714,24 @@ class Mocha::Configuration
     #     123.stubs(:to_s).returns('456')
     #   end
     #
-    # pkg:gem/mocha#lib/mocha/configuration.rb:302
+    # pkg:gem/mocha#lib/mocha/configuration.rb:249
     def override(temporary_options); end
 
     # @private
     #
-    # pkg:gem/mocha#lib/mocha/configuration.rb:286
+    # pkg:gem/mocha#lib/mocha/configuration.rb:233
     def reset_configuration; end
 
     private
 
     # @private
     #
-    # pkg:gem/mocha#lib/mocha/configuration.rb:318
+    # pkg:gem/mocha#lib/mocha/configuration.rb:265
     def change_config(action, new_value, &block); end
 
     # @private
     #
-    # pkg:gem/mocha#lib/mocha/configuration.rb:327
+    # pkg:gem/mocha#lib/mocha/configuration.rb:274
     def temporarily_change_config(action, new_value); end
   end
 end
@@ -855,26 +802,26 @@ end
 
 # Methods on expectations returned from {Mock#expects}, {Mock#stubs}, {ObjectMethods#expects} and {ObjectMethods#stubs}.
 #
-# pkg:gem/mocha#lib/mocha/expectation.rb:20
+# pkg:gem/mocha#lib/mocha/expectation.rb:19
 class Mocha::Expectation
   # @private
   #
-  # pkg:gem/mocha#lib/mocha/expectation.rb:652
+  # pkg:gem/mocha#lib/mocha/expectation.rb:624
   def initialize(mock, expected_method_name, backtrace_locations = T.unsafe(nil)); end
 
   # @private
   #
-  # pkg:gem/mocha#lib/mocha/expectation.rb:671
+  # pkg:gem/mocha#lib/mocha/expectation.rb:643
   def add_in_sequence_ordering_constraint(sequence); end
 
   # @private
   #
-  # pkg:gem/mocha#lib/mocha/expectation.rb:666
+  # pkg:gem/mocha#lib/mocha/expectation.rb:638
   def add_ordering_constraint(ordering_constraint); end
 
   # @private
   #
-  # pkg:gem/mocha#lib/mocha/expectation.rb:676
+  # pkg:gem/mocha#lib/mocha/expectation.rb:648
   def add_side_effect(side_effect); end
 
   # Modifies expectation so that the expected method must be called at least a +minimum_number_of_times+.
@@ -893,7 +840,7 @@ class Mocha::Expectation
   #   object.expected_method
   #   # => verify fails
   #
-  # pkg:gem/mocha#lib/mocha/expectation.rb:164
+  # pkg:gem/mocha#lib/mocha/expectation.rb:163
   def at_least(minimum_number_of_times); end
 
   # Modifies expectation so that the expected method must be called at least once. This is equivalent to calling {#at_least} with an argument of +1+.
@@ -910,7 +857,7 @@ class Mocha::Expectation
   #   object.expects(:expected_method).at_least_once
   #   # => verify fails
   #
-  # pkg:gem/mocha#lib/mocha/expectation.rb:182
+  # pkg:gem/mocha#lib/mocha/expectation.rb:181
   def at_least_once; end
 
   # Modifies expectation so that the expected method must be called at most a +maximum_number_of_times+.
@@ -928,7 +875,7 @@ class Mocha::Expectation
   #   object.expects(:expected_method).at_most(2)
   #   3.times { object.expected_method } # => unexpected invocation
   #
-  # pkg:gem/mocha#lib/mocha/expectation.rb:200
+  # pkg:gem/mocha#lib/mocha/expectation.rb:199
   def at_most(maximum_number_of_times); end
 
   # Modifies expectation so that the expected method must be called at most once. This is equivalent to calling {#at_most} with an argument of +1+.
@@ -945,27 +892,27 @@ class Mocha::Expectation
   #   object.expects(:expected_method).at_most_once
   #   2.times { object.expected_method } # => unexpected invocation
   #
-  # pkg:gem/mocha#lib/mocha/expectation.rb:218
+  # pkg:gem/mocha#lib/mocha/expectation.rb:217
   def at_most_once; end
 
   # @private
   #
-  # pkg:gem/mocha#lib/mocha/expectation.rb:764
+  # pkg:gem/mocha#lib/mocha/expectation.rb:736
   def backtrace; end
 
   # @private
   #
-  # pkg:gem/mocha#lib/mocha/expectation.rb:649
+  # pkg:gem/mocha#lib/mocha/expectation.rb:621
   def backtrace_locations; end
 
   # @private
   #
-  # pkg:gem/mocha#lib/mocha/expectation.rb:769
+  # pkg:gem/mocha#lib/mocha/expectation.rb:741
   def definition_location; end
 
   # @private
   #
-  # pkg:gem/mocha#lib/mocha/expectation.rb:686
+  # pkg:gem/mocha#lib/mocha/expectation.rb:658
   def in_correct_order?; end
 
   # Constrains the expectation so that it must be invoked at the current point in the +sequence+.
@@ -992,47 +939,47 @@ class Mocha::Expectation
   #   egg.expects(:fry).in_sequence(breakfast)
   #   egg.expects(:eat).in_sequence(breakfast)
   #
-  # pkg:gem/mocha#lib/mocha/expectation.rb:643
+  # pkg:gem/mocha#lib/mocha/expectation.rb:615
   def in_sequence(sequence, *sequences); end
 
   # @private
   #
-  # pkg:gem/mocha#lib/mocha/expectation.rb:740
+  # pkg:gem/mocha#lib/mocha/expectation.rb:712
   def inspect; end
 
   # @private
   #
-  # pkg:gem/mocha#lib/mocha/expectation.rb:707
+  # pkg:gem/mocha#lib/mocha/expectation.rb:679
   def invocations_allowed?; end
 
   # @private
   #
-  # pkg:gem/mocha#lib/mocha/expectation.rb:712
+  # pkg:gem/mocha#lib/mocha/expectation.rb:684
   def invocations_never_allowed?; end
 
   # @private
   #
-  # pkg:gem/mocha#lib/mocha/expectation.rb:722
+  # pkg:gem/mocha#lib/mocha/expectation.rb:694
   def invoke(invocation); end
 
   # @private
   #
-  # pkg:gem/mocha#lib/mocha/expectation.rb:701
+  # pkg:gem/mocha#lib/mocha/expectation.rb:673
   def match?(invocation, ignoring_order: T.unsafe(nil)); end
 
   # @private
   #
-  # pkg:gem/mocha#lib/mocha/expectation.rb:696
+  # pkg:gem/mocha#lib/mocha/expectation.rb:668
   def matches_method?(method_name); end
 
   # @private
   #
-  # pkg:gem/mocha#lib/mocha/expectation.rb:757
+  # pkg:gem/mocha#lib/mocha/expectation.rb:729
   def method_signature; end
 
   # @private
   #
-  # pkg:gem/mocha#lib/mocha/expectation.rb:747
+  # pkg:gem/mocha#lib/mocha/expectation.rb:719
   def mocha_inspect; end
 
   # Modifies expectation so that when the expected method is called, it yields multiple times per invocation with the specified +parameter_groups+.
@@ -1060,7 +1007,7 @@ class Mocha::Expectation
   #   rows_from_first_invocation # => [['old_row1_col1', 'old_row1_col2'], ['old_row2_col1', '']]
   #   rows_from_second_invocation # => [['new_row1_col1', ''], ['new_row2_col1', 'new_row2_col2']]
   #
-  # pkg:gem/mocha#lib/mocha/expectation.rb:430
+  # pkg:gem/mocha#lib/mocha/expectation.rb:402
   def multiple_yields(*parameter_groups); end
 
   # Modifies expectation so that the expected method must never be called.
@@ -1076,7 +1023,7 @@ class Mocha::Expectation
   #   object.expects(:expected_method).never
   #   # => verify succeeds
   #
-  # pkg:gem/mocha#lib/mocha/expectation.rb:144
+  # pkg:gem/mocha#lib/mocha/expectation.rb:143
   def never; end
 
   # Modifies expectation so that the expected method must be called exactly once. This is equivalent to calling {#times} with an argument of +1+.
@@ -1100,17 +1047,17 @@ class Mocha::Expectation
   #   object.expects(:expected_method).once
   #   # => verify fails
   #
-  # pkg:gem/mocha#lib/mocha/expectation.rb:127
+  # pkg:gem/mocha#lib/mocha/expectation.rb:126
   def once; end
 
   # @private
   #
-  # pkg:gem/mocha#lib/mocha/expectation.rb:691
+  # pkg:gem/mocha#lib/mocha/expectation.rb:663
   def ordering_constraints_not_allowing_invocation_now; end
 
   # @private
   #
-  # pkg:gem/mocha#lib/mocha/expectation.rb:681
+  # pkg:gem/mocha#lib/mocha/expectation.rb:653
   def perform_side_effects; end
 
   # Modifies expectation so that when the expected method is called, it raises the specified +exception+ with the specified +message+ i.e. calls +Kernel#raise(exception, message)+.
@@ -1149,7 +1096,7 @@ class Mocha::Expectation
   #   object.expected_method # => 2
   #   object.expected_method # => 3
   #
-  # pkg:gem/mocha#lib/mocha/expectation.rb:517
+  # pkg:gem/mocha#lib/mocha/expectation.rb:489
   def raises(exception = T.unsafe(nil), message = T.unsafe(nil)); end
 
   # Modifies expectation so that when the expected method is called, it returns the specified +value+.
@@ -1195,12 +1142,12 @@ class Mocha::Expectation
   #   x # => 1
   #   y # => 2
   #
-  # pkg:gem/mocha#lib/mocha/expectation.rb:477
+  # pkg:gem/mocha#lib/mocha/expectation.rb:449
   def returns(*values); end
 
   # @private
   #
-  # pkg:gem/mocha#lib/mocha/expectation.rb:717
+  # pkg:gem/mocha#lib/mocha/expectation.rb:689
   def satisfied?; end
 
   # @overload def then
@@ -1234,7 +1181,7 @@ class Mocha::Expectation
   #   radio.expects(:adjust_volume).with(-5).when(power.is('on'))
   #   radio.expects(:switch_off).then(power.is('off'))
   #
-  # pkg:gem/mocha#lib/mocha/expectation.rb:591
+  # pkg:gem/mocha#lib/mocha/expectation.rb:563
   def then(state = T.unsafe(nil)); end
 
   # Modifies expectation so that the expected method must be called exactly three times. This is equivalent to calling {#times} with an argument of +3+.
@@ -1262,7 +1209,7 @@ class Mocha::Expectation
   #   object.expected_method
   #   # => verify fails
   #
-  # pkg:gem/mocha#lib/mocha/expectation.rb:76
+  # pkg:gem/mocha#lib/mocha/expectation.rb:75
   def thrice; end
 
   # Modifies expectation so that when the expected method is called, it throws the specified +tag+ with the specific return value +object+ i.e. calls +Kernel#throw(tag, object)+.
@@ -1300,7 +1247,7 @@ class Mocha::Expectation
   #   object.expected_method # => 2
   #   object.expected_method # => 3
   #
-  # pkg:gem/mocha#lib/mocha/expectation.rb:556
+  # pkg:gem/mocha#lib/mocha/expectation.rb:528
   def throws(tag, object = T.unsafe(nil)); end
 
   # Modifies expectation so that the number of invocations of the expected method must be within a specified range or exactly equal to a specified number.
@@ -1330,7 +1277,7 @@ class Mocha::Expectation
   #   object.expected_method
   #   # => verify fails
   #
-  # pkg:gem/mocha#lib/mocha/expectation.rb:47
+  # pkg:gem/mocha#lib/mocha/expectation.rb:46
   def times(range_or_number); end
 
   # Modifies expectation so that the expected method must be called exactly twice. This is equivalent to calling {#times} with an argument of +2+.
@@ -1355,17 +1302,17 @@ class Mocha::Expectation
   #   object.expected_method
   #   # => verify fails
   #
-  # pkg:gem/mocha#lib/mocha/expectation.rb:102
+  # pkg:gem/mocha#lib/mocha/expectation.rb:101
   def twice; end
 
   # @private
   #
-  # pkg:gem/mocha#lib/mocha/expectation.rb:735
+  # pkg:gem/mocha#lib/mocha/expectation.rb:707
   def used?; end
 
   # @private
   #
-  # pkg:gem/mocha#lib/mocha/expectation.rb:729
+  # pkg:gem/mocha#lib/mocha/expectation.rb:701
   def verified?(assertion_counter = T.unsafe(nil)); end
 
   # Constrains the expectation to occur only when the +state_machine+ is in the state specified by +state_predicate+.
@@ -1388,7 +1335,7 @@ class Mocha::Expectation
   #   radio.expects(:adjust_volume).with(-5).when(power.is('on'))
   #   radio.expects(:switch_off).then(power.is('off'))
   #
-  # pkg:gem/mocha#lib/mocha/expectation.rb:615
+  # pkg:gem/mocha#lib/mocha/expectation.rb:587
   def when(state_predicate); end
 
   # Modifies expectation so that the expected method must be called with +expected_parameters_or_matchers+.
@@ -1400,14 +1347,7 @@ class Mocha::Expectation
   #
   # Note that if {#with} is called multiple times on the same expectation, the last call takes precedence; other calls are ignored.
   #
-  # Positional arguments were separated from keyword arguments in Ruby v3 (see {https://www.ruby-lang.org/en/news/2019/12/12/separation-of-positional-and-keyword-arguments-in-ruby-3-0 this article}). In relation to this a new configuration option ({Configuration#strict_keyword_argument_matching=}) is available in Ruby >= 2.7.
-  #
-  # When {Configuration#strict_keyword_argument_matching=} is set to +false+ (which is the default in Ruby v2.7), a positional +Hash+ and a set of keyword arguments passed to {#with} are treated the same for the purposes of parameter matching. However, a deprecation warning will be displayed if a positional +Hash+ matches a set of keyword arguments or vice versa.
-  #
-  # When {Configuration#strict_keyword_argument_matching=} is set to +true+ (which is the default in Ruby >= v3.0), an actual positional +Hash+ will not match an expected set of keyword arguments; and vice versa, an actual set of keyword arguments will not match an expected positional +Hash+, i.e. the parameter matching is stricter.
-  #
   # @see ParameterMatchers
-  # @see Configuration#strict_keyword_argument_matching=
   #
   # @param [Array<Object,ParameterMatchers::BaseMethods>] expected_parameters_or_matchers expected parameter values or parameter matchers.
   # @yield optional block specifying custom matching.
@@ -1437,12 +1377,7 @@ class Mocha::Expectation
   #   object.expected_method(['string1'], 'any-old-value')
   #   # => verify fails
   #
-  # @example Loose keyword argument matching (default in Ruby v2.7).
-  #
-  #   Mocha.configure do |c|
-  #     c.strict_keyword_argument_matching = false
-  #   end
-  #
+  # @example Strict keyword argument matching.
   #   class Example
   #     def foo(a, bar:); end
   #   end
@@ -1450,22 +1385,7 @@ class Mocha::Expectation
   #   example = Example.new
   #   example.expects(:foo).with('a', bar: 'b')
   #   example.foo('a', { bar: 'b' })
-  #   # This passes the test, but would result in an ArgumentError in practice
-  #
-  # @example Strict keyword argument matching (default in Ruby >= 3.0).
-  #
-  #   Mocha.configure do |c|
-  #     c.strict_keyword_argument_matching = true
-  #   end
-  #
-  #   class Example
-  #     def foo(a, bar:); end
-  #   end
-  #
-  #   example = Example.new
-  #   example.expects(:foo).with('a', bar: 'b')
-  #   example.foo('a', { bar: 'b' })
-  #   # This now fails as expected
+  #   # This fails as expected
   #
   # @example Using a block argument to expect the method to be called with a value divisible by 4.
   #   object = mock()
@@ -1494,8 +1414,8 @@ class Mocha::Expectation
   #     end
   #   end
   #
-  # pkg:gem/mocha#lib/mocha/expectation.rb:324
-  def with(*expected_parameters_or_matchers, **_arg1, &matching_block); end
+  # pkg:gem/mocha#lib/mocha/expectation.rb:296
+  def with(*expected_parameters_or_matchers, **, &matching_block); end
 
   # Modifies expectation so that the expected method must be called with a block.
   #
@@ -1512,7 +1432,7 @@ class Mocha::Expectation
   #   object.expected_method
   #   # => verify fails
   #
-  # pkg:gem/mocha#lib/mocha/expectation.rb:344
+  # pkg:gem/mocha#lib/mocha/expectation.rb:316
   def with_block_given; end
 
   # Modifies expectation so that the expected method must be called without a block.
@@ -1530,7 +1450,7 @@ class Mocha::Expectation
   #   object.expected_method { 1 + 1 }
   #   # => verify fails
   #
-  # pkg:gem/mocha#lib/mocha/expectation.rb:363
+  # pkg:gem/mocha#lib/mocha/expectation.rb:335
   def with_no_block_given; end
 
   # Modifies expectation so that when the expected method is called, it yields to the block with the specified +parameters+.
@@ -1568,7 +1488,7 @@ class Mocha::Expectation
   #   fibonacci.next_pair { |first, second| sum = first + second }
   #   sum # => 2
   #
-  # pkg:gem/mocha#lib/mocha/expectation.rb:402
+  # pkg:gem/mocha#lib/mocha/expectation.rb:374
   def yields(*parameters); end
 end
 
@@ -1725,14 +1645,6 @@ class Mocha::Hooks::NullAssertionCounter
   def increment; end
 end
 
-# @private
-#
-# pkg:gem/mocha#lib/mocha/ignoring_warning.rb:3
-module Mocha::IgnoringWarning
-  # pkg:gem/mocha#lib/mocha/ignoring_warning.rb:4
-  def ignoring_warning(pattern, if_: T.unsafe(nil)); end
-end
-
 # pkg:gem/mocha#lib/mocha/impersonating_any_instance_name.rb:4
 class Mocha::ImpersonatingAnyInstanceName
   # pkg:gem/mocha#lib/mocha/impersonating_any_instance_name.rb:5
@@ -1800,14 +1712,11 @@ end
 class Mocha::InstanceMethod < ::Mocha::StubbedMethod
   private
 
-  # pkg:gem/mocha#lib/mocha/instance_method.rb:17
+  # pkg:gem/mocha#lib/mocha/instance_method.rb:13
   def original_method_owner; end
 
   # pkg:gem/mocha#lib/mocha/instance_method.rb:9
   def stubbee; end
-
-  # pkg:gem/mocha#lib/mocha/instance_method.rb:13
-  def stubbee_method(method_name); end
 end
 
 # Contains adapters that provide built-in support for +Minitest+ and +Test::Unit+.
@@ -2024,55 +1933,55 @@ end
 # different mock objects, use the {Expectation#in_sequence} method to
 # explicitly define a total or partial ordering of invocations.
 #
-# pkg:gem/mocha#lib/mocha/mock.rb:81
+# pkg:gem/mocha#lib/mocha/mock.rb:80
 class Mocha::Mock
   # @private
   #
-  # pkg:gem/mocha#lib/mocha/mock.rb:279
+  # pkg:gem/mocha#lib/mocha/mock.rb:278
   def initialize(mockery, assertion_counter, name = T.unsafe(nil), receiver = T.unsafe(nil)); end
 
   # @private
   #
-  # pkg:gem/mocha#lib/mocha/mock.rb:304
+  # pkg:gem/mocha#lib/mocha/mock.rb:303
   def __expectations__; end
 
-  # pkg:gem/mocha#lib/mocha/mock.rb:294
-  def __expects__(method_name_or_hash, backtrace = T.unsafe(nil)); end
+  # pkg:gem/mocha#lib/mocha/mock.rb:293
+  def __expects__(method_name_or_hash, backtrace_locations = T.unsafe(nil)); end
 
   # @private
   #
-  # pkg:gem/mocha#lib/mocha/mock.rb:364
+  # pkg:gem/mocha#lib/mocha/mock.rb:363
   def __expire__(origin); end
 
-  # pkg:gem/mocha#lib/mocha/mock.rb:298
+  # pkg:gem/mocha#lib/mocha/mock.rb:297
   def __singleton_class__; end
 
-  # pkg:gem/mocha#lib/mocha/mock.rb:296
-  def __stubs__(method_name_or_hash, backtrace = T.unsafe(nil)); end
+  # pkg:gem/mocha#lib/mocha/mock.rb:295
+  def __stubs__(method_name_or_hash, backtrace_locations = T.unsafe(nil)); end
 
   # @private
   #
-  # pkg:gem/mocha#lib/mocha/mock.rb:359
+  # pkg:gem/mocha#lib/mocha/mock.rb:358
   def __verified__?; end
 
   # @private
   #
-  # pkg:gem/mocha#lib/mocha/mock.rb:314
+  # pkg:gem/mocha#lib/mocha/mock.rb:313
   def all_expectations; end
 
   # @private
   #
-  # pkg:gem/mocha#lib/mocha/mock.rb:384
+  # pkg:gem/mocha#lib/mocha/mock.rb:383
   def any_expectations?; end
 
   # @private
   #
-  # pkg:gem/mocha#lib/mocha/mock.rb:379
+  # pkg:gem/mocha#lib/mocha/mock.rb:378
   def ensure_method_not_already_defined(method_name); end
 
   # @private
   #
-  # pkg:gem/mocha#lib/mocha/mock.rb:292
+  # pkg:gem/mocha#lib/mocha/mock.rb:291
   def everything_stubbed; end
 
   # Adds an expectation that the specified method must be called exactly once with any parameters.
@@ -2110,33 +2019,33 @@ class Mocha::Mock
   #   object.expects(:expected_method_one).returns(:result_one)
   #   object.expects(:expected_method_two).returns(:result_two)
   #
-  # pkg:gem/mocha#lib/mocha/mock.rb:116
-  def expects(method_name_or_hash, backtrace = T.unsafe(nil)); end
+  # pkg:gem/mocha#lib/mocha/mock.rb:115
+  def expects(method_name_or_hash, backtrace_locations = T.unsafe(nil)); end
 
   # @private
   #
-  # pkg:gem/mocha#lib/mocha/mock.rb:325
+  # pkg:gem/mocha#lib/mocha/mock.rb:324
   def handle_method_call(symbol, arguments, block); end
 
   # @private
   #
-  # pkg:gem/mocha#lib/mocha/mock.rb:374
+  # pkg:gem/mocha#lib/mocha/mock.rb:373
   def inspect; end
 
   # @private
   #
-  # pkg:gem/mocha#lib/mocha/mock.rb:319
-  def method_missing(symbol, *arguments, **_arg2, &block); end
+  # pkg:gem/mocha#lib/mocha/mock.rb:318
+  def method_missing(symbol, *arguments, **, &block); end
 
   # @private
   #
-  # pkg:gem/mocha#lib/mocha/mock.rb:369
+  # pkg:gem/mocha#lib/mocha/mock.rb:368
   def mocha_inspect; end
 
-  # pkg:gem/mocha#lib/mocha/mock.rb:300
+  # pkg:gem/mocha#lib/mocha/mock.rb:299
   def quacks_like(responder); end
 
-  # pkg:gem/mocha#lib/mocha/mock.rb:301
+  # pkg:gem/mocha#lib/mocha/mock.rb:300
   def quacks_like_instance_of(responder_class); end
 
   # Constrains the {Mock} instance so that it can only expect or stub methods to which +responder+ responds publicly. The constraint is only applied at method invocation time.
@@ -2189,7 +2098,7 @@ class Mocha::Mock
   #   sheep_class.number_of_legs # => 4
   #   sheep_class.foo # => raises NoMethodError exception
   #
-  # pkg:gem/mocha#lib/mocha/mock.rb:241
+  # pkg:gem/mocha#lib/mocha/mock.rb:240
   def responds_like(responder); end
 
   # Constrains the {Mock} instance so that it can only expect or stub methods to which an instance of the +responder_class+ responds publicly. The constraint is only applied at method invocation time. Note that the responder instance is instantiated using +Class#allocate+.
@@ -2221,12 +2130,12 @@ class Mocha::Mock
   #   sheep.chew
   #   sheep.foo # => raises NoMethodError exception
   #
-  # pkg:gem/mocha#lib/mocha/mock.rb:274
+  # pkg:gem/mocha#lib/mocha/mock.rb:273
   def responds_like_instance_of(responder_class); end
 
   # @private
   #
-  # pkg:gem/mocha#lib/mocha/mock.rb:309
+  # pkg:gem/mocha#lib/mocha/mock.rb:308
   def stub_everything; end
 
   # Adds an expectation that the specified method may be called any number of times with any parameters.
@@ -2255,8 +2164,8 @@ class Mocha::Mock
   #   object.stubs(:stubbed_method_one).returns(:result_one)
   #   object.stubs(:stubbed_method_two).returns(:result_two)
   #
-  # pkg:gem/mocha#lib/mocha/mock.rb:154
-  def stubs(method_name_or_hash, backtrace = T.unsafe(nil)); end
+  # pkg:gem/mocha#lib/mocha/mock.rb:153
+  def stubs(method_name_or_hash, backtrace_locations = T.unsafe(nil)); end
 
   # Removes the specified stubbed methods (added by calls to {#expects} or {#stubs}) and all expectations associated with them.
   #
@@ -2277,23 +2186,23 @@ class Mocha::Mock
   #   multiplier.unstub(:double)
   #   multiplier.unstub(:triple)
   #
-  # pkg:gem/mocha#lib/mocha/mock.rb:186
+  # pkg:gem/mocha#lib/mocha/mock.rb:185
   def unstub(*method_names); end
 
   private
 
-  # pkg:gem/mocha#lib/mocha/mock.rb:414
+  # pkg:gem/mocha#lib/mocha/mock.rb:413
   def check_expiry; end
 
-  # pkg:gem/mocha#lib/mocha/mock.rb:408
+  # pkg:gem/mocha#lib/mocha/mock.rb:407
   def check_responder_responds_to(symbol); end
 
-  # pkg:gem/mocha#lib/mocha/mock.rb:390
+  # pkg:gem/mocha#lib/mocha/mock.rb:389
   def raise_unexpected_invocation_error(invocation, matching_expectation); end
 
   # @private
   #
-  # pkg:gem/mocha#lib/mocha/mock.rb:350
+  # pkg:gem/mocha#lib/mocha/mock.rb:349
   def respond_to_missing?(symbol, _include_all); end
 end
 
@@ -2302,7 +2211,7 @@ class Mocha::Mockery
   # pkg:gem/mocha#lib/mocha/mockery.rb:70
   def initialize(assertion_counter); end
 
-  # pkg:gem/mocha#lib/mocha/mockery.rb:132
+  # pkg:gem/mocha#lib/mocha/mockery.rb:136
   def mocha_inspect; end
 
   # pkg:gem/mocha#lib/mocha/mockery.rb:82
@@ -2311,57 +2220,63 @@ class Mocha::Mockery
   # pkg:gem/mocha#lib/mocha/mockery.rb:86
   def mock_impersonating_any_instance_of(klass); end
 
-  # pkg:gem/mocha#lib/mocha/mockery.rb:120
+  # pkg:gem/mocha#lib/mocha/mockery.rb:124
   def mocks; end
 
   # pkg:gem/mocha#lib/mocha/mockery.rb:74
   def named_mock(name); end
 
-  # pkg:gem/mocha#lib/mocha/mockery.rb:90
+  # pkg:gem/mocha#lib/mocha/mockery.rb:94
   def new_state_machine(name); end
 
-  # pkg:gem/mocha#lib/mocha/mockery.rb:140
+  # pkg:gem/mocha#lib/mocha/mockery.rb:144
   def on_stubbing(object, method); end
 
-  # pkg:gem/mocha#lib/mocha/mockery.rb:128
+  # pkg:gem/mocha#lib/mocha/mockery.rb:90
+  def remove_mock_for(object); end
+
+  # pkg:gem/mocha#lib/mocha/mockery.rb:132
   def sequences; end
 
-  # pkg:gem/mocha#lib/mocha/mockery.rb:124
+  # pkg:gem/mocha#lib/mocha/mockery.rb:128
   def state_machines; end
 
-  # pkg:gem/mocha#lib/mocha/mockery.rb:116
+  # pkg:gem/mocha#lib/mocha/mockery.rb:120
   def stubba; end
 
-  # pkg:gem/mocha#lib/mocha/mockery.rb:110
+  # pkg:gem/mocha#lib/mocha/mockery.rb:114
   def teardown(origin = T.unsafe(nil)); end
 
   # pkg:gem/mocha#lib/mocha/mockery.rb:78
   def unnamed_mock; end
 
-  # pkg:gem/mocha#lib/mocha/mockery.rb:94
+  # pkg:gem/mocha#lib/mocha/mockery.rb:98
   def verify; end
 
   private
 
-  # pkg:gem/mocha#lib/mocha/mockery.rb:176
-  def add_mock(mock); end
+  # pkg:gem/mocha#lib/mocha/mockery.rb:184
+  def add_mock(mock, key: T.unsafe(nil)); end
 
-  # pkg:gem/mocha#lib/mocha/mockery.rb:181
+  # pkg:gem/mocha#lib/mocha/mockery.rb:188
   def add_state_machine(state_machine); end
 
-  # pkg:gem/mocha#lib/mocha/mockery.rb:153
+  # pkg:gem/mocha#lib/mocha/mockery.rb:161
   def check(action, description, signature_proc, backtrace = T.unsafe(nil)); end
 
-  # pkg:gem/mocha#lib/mocha/mockery.rb:164
+  # pkg:gem/mocha#lib/mocha/mockery.rb:172
   def expectations; end
 
-  # pkg:gem/mocha#lib/mocha/mockery.rb:186
+  # pkg:gem/mocha#lib/mocha/mockery.rb:157
+  def objects_vs_mocks; end
+
+  # pkg:gem/mocha#lib/mocha/mockery.rb:193
   def reset; end
 
-  # pkg:gem/mocha#lib/mocha/mockery.rb:172
+  # pkg:gem/mocha#lib/mocha/mockery.rb:180
   def satisfied_expectations; end
 
-  # pkg:gem/mocha#lib/mocha/mockery.rb:168
+  # pkg:gem/mocha#lib/mocha/mockery.rb:176
   def unsatisfied_expectations; end
 
   class << self
@@ -2382,10 +2297,10 @@ end
 # pkg:gem/mocha#lib/mocha/mockery.rb:19
 class Mocha::Mockery::Null < ::Mocha::Mockery
   # pkg:gem/mocha#lib/mocha/mockery.rb:24
-  def add_mock(*_arg0); end
+  def add_mock(*); end
 
   # pkg:gem/mocha#lib/mocha/mockery.rb:28
-  def add_state_machine(*_arg0); end
+  def add_state_machine(*); end
 
   # pkg:gem/mocha#lib/mocha/mockery.rb:32
   def stubba; end
@@ -2420,13 +2335,8 @@ class Mocha::NotInitializedError < ::Mocha::ErrorWithFilteredBacktrace; end
 #
 # Both {#expects} and {#stubs} return an {Expectation} which can be further modified by methods on {Expectation}.
 #
-# pkg:gem/mocha#lib/mocha/object_methods.rb:13
+# pkg:gem/mocha#lib/mocha/object_methods.rb:12
 module Mocha::ObjectMethods
-  extend ::Mocha::IgnoringWarning
-
-  # pkg:gem/mocha#lib/mocha/object_methods.rb:20
-  def _method(_arg0); end
-
   # Adds an expectation that the specified method must be called exactly once with any parameters.
   #
   # The original implementation of the method is replaced during the test and then restored at the end of the test. The temporary replacement method has the same visibility as the original method.
@@ -2456,37 +2366,37 @@ module Mocha::ObjectMethods
   #
   # @see Mock#expects
   #
-  # pkg:gem/mocha#lib/mocha/object_methods.rb:85
+  # pkg:gem/mocha#lib/mocha/object_methods.rb:71
   def expects(expected_methods_vs_return_values); end
 
   # @private
   #
-  # pkg:gem/mocha#lib/mocha/object_methods.rb:24
-  def mocha(instantiate: T.unsafe(nil)); end
+  # pkg:gem/mocha#lib/mocha/object_methods.rb:14
+  def mocha; end
 
   # @private
   #
-  # pkg:gem/mocha#lib/mocha/object_methods.rb:33
+  # pkg:gem/mocha#lib/mocha/object_methods.rb:19
   def reset_mocha; end
 
   # @private
   #
-  # pkg:gem/mocha#lib/mocha/object_methods.rb:48
+  # pkg:gem/mocha#lib/mocha/object_methods.rb:34
   def stubba_class; end
 
   # @private
   #
-  # pkg:gem/mocha#lib/mocha/object_methods.rb:38
+  # pkg:gem/mocha#lib/mocha/object_methods.rb:24
   def stubba_method; end
 
   # @private
   #
-  # pkg:gem/mocha#lib/mocha/object_methods.rb:43
+  # pkg:gem/mocha#lib/mocha/object_methods.rb:29
   def stubba_object; end
 
   # @private
   #
-  # pkg:gem/mocha#lib/mocha/object_methods.rb:53
+  # pkg:gem/mocha#lib/mocha/object_methods.rb:39
   def stubba_respond_to?(symbol); end
 
   # Adds an expectation that the specified method may be called any number of times with any parameters.
@@ -2518,7 +2428,7 @@ module Mocha::ObjectMethods
   #
   # @see Mock#stubs
   #
-  # pkg:gem/mocha#lib/mocha/object_methods.rb:134
+  # pkg:gem/mocha#lib/mocha/object_methods.rb:120
   def stubs(stubbed_methods_vs_return_values); end
 
   # Removes the specified stubbed methods (added by calls to {#expects} or {#stubs}) and all expectations associated with them.
@@ -2545,14 +2455,9 @@ module Mocha::ObjectMethods
   #   multiplier.unstub(:double)
   #   multiplier.unstub(:triple)
   #
-  # pkg:gem/mocha#lib/mocha/object_methods.rb:175
+  # pkg:gem/mocha#lib/mocha/object_methods.rb:161
   def unstub(*method_names); end
 end
-
-# @private
-#
-# pkg:gem/mocha#lib/mocha/object_methods.rb:17
-Mocha::ObjectMethods::JRUBY_ALIAS_SPECIAL_METHODS_WARNING = T.let(T.unsafe(nil), Regexp)
 
 # pkg:gem/mocha#lib/mocha/object_receiver.rb:4
 class Mocha::ObjectReceiver
@@ -2967,7 +2872,7 @@ class Mocha::ParameterMatchers::KindOf
 
   # @private
   #
-  # pkg:gem/mocha#lib/mocha/parameter_matchers/kind_of.rb:50
+  # pkg:gem/mocha#lib/mocha/parameter_matchers/kind_of.rb:49
   def mocha_inspect; end
 end
 
@@ -3563,19 +3468,10 @@ class Mocha::ParameterMatchers::PositionalOrKeywordHash
 
   private
 
-  # pkg:gem/mocha#lib/mocha/parameter_matchers/positional_or_keyword_hash.rb:68
-  def deprecation_warning(actual, expected); end
-
-  # pkg:gem/mocha#lib/mocha/parameter_matchers/positional_or_keyword_hash.rb:84
-  def expectation_definition; end
-
-  # pkg:gem/mocha#lib/mocha/parameter_matchers/positional_or_keyword_hash.rb:60
+  # pkg:gem/mocha#lib/mocha/parameter_matchers/positional_or_keyword_hash.rb:51
   def extract_actual_value(actual_values); end
 
-  # pkg:gem/mocha#lib/mocha/parameter_matchers/positional_or_keyword_hash.rb:76
-  def hash_type(hash); end
-
-  # pkg:gem/mocha#lib/mocha/parameter_matchers/positional_or_keyword_hash.rb:56
+  # pkg:gem/mocha#lib/mocha/parameter_matchers/positional_or_keyword_hash.rb:47
   def last_expected_value_is_positional_hash?; end
 
   # pkg:gem/mocha#lib/mocha/parameter_matchers/positional_or_keyword_hash.rb:39
@@ -3584,10 +3480,10 @@ class Mocha::ParameterMatchers::PositionalOrKeywordHash
   # pkg:gem/mocha#lib/mocha/parameter_matchers/positional_or_keyword_hash.rb:43
   def matches_last_actual_value?(actual_value); end
 
-  # pkg:gem/mocha#lib/mocha/parameter_matchers/positional_or_keyword_hash.rb:80
+  # pkg:gem/mocha#lib/mocha/parameter_matchers/positional_or_keyword_hash.rb:59
   def ruby2_keywords_hash?(hash); end
 
-  # pkg:gem/mocha#lib/mocha/parameter_matchers/positional_or_keyword_hash.rb:64
+  # pkg:gem/mocha#lib/mocha/parameter_matchers/positional_or_keyword_hash.rb:55
   def same_type_of_hash?(actual, expected); end
 end
 
@@ -3653,7 +3549,7 @@ class Mocha::ParameterMatchers::YamlEquivalent
 
   # @private
   #
-  # pkg:gem/mocha#lib/mocha/parameter_matchers/yaml_equivalent.rb:50
+  # pkg:gem/mocha#lib/mocha/parameter_matchers/yaml_equivalent.rb:49
   def mocha_inspect; end
 end
 
@@ -3676,12 +3572,6 @@ class Mocha::ParametersMatcher
 end
 
 # pkg:gem/mocha#lib/mocha/ruby_version.rb:4
-Mocha::RUBY_V27_PLUS = T.let(T.unsafe(nil), TrueClass)
-
-# pkg:gem/mocha#lib/mocha/ruby_version.rb:5
-Mocha::RUBY_V30_PLUS = T.let(T.unsafe(nil), TrueClass)
-
-# pkg:gem/mocha#lib/mocha/ruby_version.rb:6
 Mocha::RUBY_V34_PLUS = T.let(T.unsafe(nil), TrueClass)
 
 # pkg:gem/mocha#lib/mocha/raised_exception.rb:4
@@ -3869,63 +3759,63 @@ class Mocha::StateMachine::StatePredicate
   def mocha_inspect; end
 end
 
-# pkg:gem/mocha#lib/mocha/stubbed_method.rb:7
+# pkg:gem/mocha#lib/mocha/stubbed_method.rb:6
 class Mocha::StubbedMethod
-  # pkg:gem/mocha#lib/mocha/stubbed_method.rb:13
+  # pkg:gem/mocha#lib/mocha/stubbed_method.rb:12
   def initialize(stubba_object, method_name); end
 
-  # pkg:gem/mocha#lib/mocha/stubbed_method.rb:69
+  # pkg:gem/mocha#lib/mocha/stubbed_method.rb:68
   def ==(_arg0); end
 
-  # pkg:gem/mocha#lib/mocha/stubbed_method.rb:48
+  # pkg:gem/mocha#lib/mocha/stubbed_method.rb:47
   def define_new_method; end
 
-  # pkg:gem/mocha#lib/mocha/stubbed_method.rb:41
+  # pkg:gem/mocha#lib/mocha/stubbed_method.rb:40
   def hide_original_method; end
 
-  # pkg:gem/mocha#lib/mocha/stubbed_method.rb:62
+  # pkg:gem/mocha#lib/mocha/stubbed_method.rb:61
   def matches?(other); end
 
-  # pkg:gem/mocha#lib/mocha/stubbed_method.rb:11
+  # pkg:gem/mocha#lib/mocha/stubbed_method.rb:10
   def method_name; end
 
-  # pkg:gem/mocha#lib/mocha/stubbed_method.rb:33
+  # pkg:gem/mocha#lib/mocha/stubbed_method.rb:32
   def mock; end
 
-  # pkg:gem/mocha#lib/mocha/stubbed_method.rb:58
+  # pkg:gem/mocha#lib/mocha/stubbed_method.rb:57
   def remove_new_method; end
 
-  # pkg:gem/mocha#lib/mocha/stubbed_method.rb:37
+  # pkg:gem/mocha#lib/mocha/stubbed_method.rb:36
   def reset_mocha; end
 
-  # pkg:gem/mocha#lib/mocha/stubbed_method.rb:20
+  # pkg:gem/mocha#lib/mocha/stubbed_method.rb:19
   def stub; end
 
-  # pkg:gem/mocha#lib/mocha/stubbed_method.rb:11
+  # pkg:gem/mocha#lib/mocha/stubbed_method.rb:10
   def stubba_object; end
 
-  # pkg:gem/mocha#lib/mocha/stubbed_method.rb:71
+  # pkg:gem/mocha#lib/mocha/stubbed_method.rb:70
   def to_s; end
 
-  # pkg:gem/mocha#lib/mocha/stubbed_method.rb:25
+  # pkg:gem/mocha#lib/mocha/stubbed_method.rb:24
   def unstub; end
 
   private
 
-  # pkg:gem/mocha#lib/mocha/stubbed_method.rb:77
+  # pkg:gem/mocha#lib/mocha/stubbed_method.rb:76
   def retain_original_visibility(method_owner); end
 
-  # pkg:gem/mocha#lib/mocha/stubbed_method.rb:83
+  # pkg:gem/mocha#lib/mocha/stubbed_method.rb:82
   def store_original_method_visibility; end
 
-  # pkg:gem/mocha#lib/mocha/stubbed_method.rb:92
+  # pkg:gem/mocha#lib/mocha/stubbed_method.rb:91
   def stub_method_owner; end
 
-  # pkg:gem/mocha#lib/mocha/stubbed_method.rb:87
+  # pkg:gem/mocha#lib/mocha/stubbed_method.rb:86
   def use_prepended_module_for_stub_method; end
 end
 
-# pkg:gem/mocha#lib/mocha/stubbed_method.rb:8
+# pkg:gem/mocha#lib/mocha/stubbed_method.rb:7
 class Mocha::StubbedMethod::PrependedModule < ::Module; end
 
 # Exception raised when stubbing a particular method is not allowed.

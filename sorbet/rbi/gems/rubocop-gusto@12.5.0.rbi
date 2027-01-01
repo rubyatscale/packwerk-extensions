@@ -8,11 +8,65 @@
 # pkg:gem/rubocop-gusto#lib/rubocop/gusto/version.rb:3
 module RuboCop; end
 
-# pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/bootsnap_load_file.rb:4
+# pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/be_within_time.rb:5
 module RuboCop::Cop; end
 
-# pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/bootsnap_load_file.rb:5
+# pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/be_within_time.rb:6
 module RuboCop::Cop::Gusto; end
+
+# Flags `be_within(...).of(...)` against a read of the current clock. A tolerance around
+# `Time.current` hides which instant the code under test should produce, and fails
+# intermittently whenever the example runs slower than the tolerance. Freeze time and compare
+# with `eq` instead.
+#
+# Comparisons against a fixed instant, such as `Time.zone.local(2024, 1, 1)`, are allowed:
+# a tolerance there usually absorbs precision lost in storage, which freezing time does not fix.
+#
+# @example
+#   # bad
+#   expect(record.verified_at).to be_within(1.second).of(Time.current)
+#   expect(record.verified_at).to be_within(1.second).of(Time.zone.now)
+#
+#   # good
+#   freeze_time do
+#     record.verify!
+#     expect(record.verified_at).to eq(Time.current)
+#   end
+#
+# pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/be_within_time.rb:25
+class RuboCop::Cop::Gusto::BeWithinTime < ::RuboCop::Cop::Base
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/be_within_time.rb:32
+  def be_within_of(param0 = T.unsafe(nil)); end
+
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/be_within_time.rb:41
+  def on_csend(node); end
+
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/be_within_time.rb:36
+  def on_send(node); end
+
+  private
+
+  # True for a call chain rooted in a top-level Time or DateTime that reads the clock somewhere
+  # along the way: `Time.current`, `Time.zone.now`, `::DateTime.now.utc`.
+  #
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/be_within_time.rb:47
+  def clock_read?(node); end
+
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/be_within_time.rb:57
+  def top_level_time_class?(node); end
+end
+
+# pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/be_within_time.rb:29
+RuboCop::Cop::Gusto::BeWithinTime::CLOCK_READS = T.let(T.unsafe(nil), Set)
+
+# pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/be_within_time.rb:26
+RuboCop::Cop::Gusto::BeWithinTime::MSG = T.let(T.unsafe(nil), String)
+
+# pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/be_within_time.rb:27
+RuboCop::Cop::Gusto::BeWithinTime::RESTRICT_ON_SEND = T.let(T.unsafe(nil), Array)
+
+# pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/be_within_time.rb:28
+RuboCop::Cop::Gusto::BeWithinTime::TIME_CLASSES = T.let(T.unsafe(nil), Set)
 
 # Prefer `YAML.load_file`/`JSON.load_file` over reading a file and then
 # parsing its contents. Bootsnap caches the parsed result of `load_file`,
@@ -958,69 +1012,69 @@ class RuboCop::Cop::Gusto::HardcodedAbsentRecordId < ::RuboCop::Cop::RSpec::Base
 
   private
 
-  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/hardcoded_absent_record_id.rb:215
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/hardcoded_absent_record_id.rb:218
   def absent_context?(group); end
 
-  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/hardcoded_absent_record_id.rb:144
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/hardcoded_absent_record_id.rb:143
   def allowed_names; end
 
-  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/hardcoded_absent_record_id.rb:219
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/hardcoded_absent_record_id.rb:222
   def built_with?(group, name, value); end
 
   # A cassette keys its recorded interactions off the request URI, so an id in the path is
   # what tells two same-route requests apart. Rewriting it makes the example miss the
   # recording rather than assert absence, and `record: :none` then fails it outright.
   #
-  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/hardcoded_absent_record_id.rb:234
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/hardcoded_absent_record_id.rb:237
   def cassette_controlled?(node); end
 
-  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/hardcoded_absent_record_id.rb:157
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/hardcoded_absent_record_id.rb:158
   def check_id_list(node, name, array); end
 
-  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/hardcoded_absent_record_id.rb:148
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/hardcoded_absent_record_id.rb:147
   def check_id_literal(node, name, literal); end
 
   # A string id reaches the same column as an integer one, so both count; only the sign
   # and the magnitude matter.
   #
-  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/hardcoded_absent_record_id.rb:199
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/hardcoded_absent_record_id.rb:202
   def collidable_id(node); end
 
-  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/hardcoded_absent_record_id.rb:211
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/hardcoded_absent_record_id.rb:214
   def enclosing_example_group(node); end
 
   # `['story', 'story-', '123', '']` lists the shapes an id parser has to reject, so its
   # numeric member is a format, not a primary key.
   #
-  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/hardcoded_absent_record_id.rb:179
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/hardcoded_absent_record_id.rb:182
   def format_fixture?(array); end
 
   # A third-party identifier stored in a `*_id` field is not a primary key the
   # auto-increment counter can reach, so a name listed in `AllowedNames` is skipped
   # outright -- a named exception in config beats a file-path exclude or a disable.
   #
-  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/hardcoded_absent_record_id.rb:140
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/hardcoded_absent_record_id.rb:139
   def id_name?(name); end
 
-  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/hardcoded_absent_record_id.rb:227
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/hardcoded_absent_record_id.rb:230
   def inspect_group(group); end
 
-  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/hardcoded_absent_record_id.rb:185
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/hardcoded_absent_record_id.rb:188
   def list_qualifies?(array, group); end
 
-  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/hardcoded_absent_record_id.rb:207
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/hardcoded_absent_record_id.rb:210
   def max_id; end
 
-  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/hardcoded_absent_record_id.rb:223
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/hardcoded_absent_record_id.rb:226
   def paired_ids?(group); end
 
-  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/hardcoded_absent_record_id.rb:191
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/hardcoded_absent_record_id.rb:194
   def register(literal, replacement = T.unsafe(nil)); end
 
   # Each literal gets its own negative: a duplicated id collapses on lookup, which would
   # change the count the example asserts.
   #
-  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/hardcoded_absent_record_id.rb:169
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/hardcoded_absent_record_id.rb:172
   def register_list(literals, group, name); end
 end
 
@@ -1036,33 +1090,33 @@ RuboCop::Cop::Gusto::HardcodedAbsentRecordId::DEFAULT_MAX_ID = T.let(T.unsafe(ni
 # Answers the group-level questions: does this group say the record is absent, does it
 # build the record, and does it pin two ids that are meant to differ?
 #
-# pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/hardcoded_absent_record_id.rb:242
+# pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/hardcoded_absent_record_id.rb:245
 class RuboCop::Cop::Gusto::HardcodedAbsentRecordId::GroupInspector
   include ::RuboCop::RSpec::Language
   extend ::RuboCop::AST::NodePattern::Macros
 
-  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/hardcoded_absent_record_id.rb:257
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/hardcoded_absent_record_id.rb:260
   def initialize(group, max_id); end
 
-  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/hardcoded_absent_record_id.rb:262
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/hardcoded_absent_record_id.rb:265
   def absent?; end
 
-  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/hardcoded_absent_record_id.rb:252
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/hardcoded_absent_record_id.rb:255
   def builder_calls(param0); end
 
   # A group that builds a record carrying this id means the row is meant to exist, so
   # the absence the group describes is about something else.
   #
-  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/hardcoded_absent_record_id.rb:268
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/hardcoded_absent_record_id.rb:271
   def builds?(name, value); end
 
-  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/hardcoded_absent_record_id.rb:247
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/hardcoded_absent_record_id.rb:250
   def let_definition(param0 = T.unsafe(nil)); end
 
   # Two ids pinned in one group are usually pinned to differ from each other -- a record
   # and the "other company" it must not match. One shared replacement collapses that.
   #
-  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/hardcoded_absent_record_id.rb:279
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/hardcoded_absent_record_id.rb:282
   def paired_ids?; end
 
   private
@@ -1070,35 +1124,35 @@ class RuboCop::Cop::Gusto::HardcodedAbsentRecordId::GroupInspector
   # Matched against the source rather than the value so an interpolated description
   # ("when #{model} does not exist") still reads as one.
   #
-  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/hardcoded_absent_record_id.rb:289
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/hardcoded_absent_record_id.rb:292
   def absent_description?; end
 
-  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/hardcoded_absent_record_id.rb:326
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/hardcoded_absent_record_id.rb:329
   def collidable_id(node); end
 
   # `expect { record.reload }.to raise_error(ActiveRecord::RecordNotFound)` asserts that
   # a row the example already holds was deleted by the code under test. That is about
   # the object, not about the literal -- which is usually what selected it for deletion.
   #
-  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/hardcoded_absent_record_id.rb:319
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/hardcoded_absent_record_id.rb:322
   def deleted_record_assertion?(node); end
 
-  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/hardcoded_absent_record_id.rb:338
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/hardcoded_absent_record_id.rb:341
   def factory_name(call); end
 
-  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/hardcoded_absent_record_id.rb:285
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/hardcoded_absent_record_id.rb:288
   def group; end
 
-  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/hardcoded_absent_record_id.rb:285
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/hardcoded_absent_record_id.rb:288
   def max_id; end
 
   # Scoped to this group: the walk stops at a nested example group, whose assertions
   # belong to whatever that group redefines rather than to this `let`.
   #
-  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/hardcoded_absent_record_id.rb:298
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/hardcoded_absent_record_id.rb:301
   def not_found_assertion?(node); end
 
-  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/hardcoded_absent_record_id.rb:305
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/hardcoded_absent_record_id.rb:308
   def not_found_matcher?(node); end
 
   # The built record carries the id when the key is its own primary key, or when the
@@ -1107,13 +1161,13 @@ class RuboCop::Cop::Gusto::HardcodedAbsentRecordId::GroupInspector
   # the companies row the example says is absent rather than creating it, so it is not
   # treated as building it.
   #
-  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/hardcoded_absent_record_id.rb:348
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/hardcoded_absent_record_id.rb:351
   def own_attribute?(node, factory, value); end
 
-  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/hardcoded_absent_record_id.rb:357
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/hardcoded_absent_record_id.rb:360
   def own_lets(node, found = T.unsafe(nil)); end
 
-  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/hardcoded_absent_record_id.rb:334
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/hardcoded_absent_record_id.rb:337
   def references?(node, name); end
 end
 
@@ -1189,30 +1243,33 @@ RuboCop::Cop::Gusto::HardcodedAbsentRecordId::RESTRICT_ON_SEND = T.let(T.unsafe(
 #
 # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/hardcoded_id.rb:58
 class RuboCop::Cop::Gusto::HardcodedId < ::RuboCop::Cop::Base
-  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/hardcoded_id.rb:73
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/hardcoded_id.rb:63
+  def id_key?(param0 = T.unsafe(nil)); end
+
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/hardcoded_id.rb:78
   def on_csend(node); end
 
-  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/hardcoded_id.rb:62
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/hardcoded_id.rb:67
   def on_send(node); end
 
   private
 
-  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/hardcoded_id.rb:104
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/hardcoded_id.rb:106
   def allowed_factories; end
 
-  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/hardcoded_id.rb:93
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/hardcoded_id.rb:95
   def allowed_factory?(node); end
 
   # `::Foo::Bar` and `Foo::Bar` name the same constant, so compare without the leading
   # scope operator.
   #
-  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/hardcoded_id.rb:86
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/hardcoded_id.rb:88
   def allowed_receiver?(node); end
 
-  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/hardcoded_id.rb:100
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/hardcoded_id.rb:102
   def allowed_receivers; end
 
-  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/hardcoded_id.rb:77
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/hardcoded_id.rb:82
   def hardcoded_id?(pair); end
 end
 
@@ -1225,52 +1282,101 @@ RuboCop::Cop::Gusto::HardcodedId::RESTRICT_ON_SEND = T.let(T.unsafe(nil), Array)
 # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/logging/log_call_concerns.rb:6
 module RuboCop::Cop::Gusto::Logging; end
 
+# Flags logging the rescued exception's message (`e.message`, `e.to_s`, or `e.inspect`)
+# inside a rescue block. Messages can carry PII from the failing input.
+#
+# Disabled by default because it's noisy.
+#
+# @example
+#   # bad
+#   rescue => e
+#     logger.error("Failed: #{e.message}")
+#     logger.error("Failed: #{e.inspect}")
+#
+#   # good
+#   rescue => e
+#     logger.error("Failed: #{e.class.name}")
+#
+# pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/logging/exception_message.rb:24
+class RuboCop::Cop::Gusto::Logging::ExceptionMessage < ::RuboCop::Cop::Base
+  include ::RuboCop::Cop::Gusto::Logging::LogCallConcerns
+
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/logging/exception_message.rb:45
+  def on_csend(node); end
+
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/logging/exception_message.rb:33
+  def on_send(node); end
+end
+
+# pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/logging/exception_message.rb:31
+RuboCop::Cop::Gusto::Logging::ExceptionMessage::MESSAGE_METHODS = T.let(T.unsafe(nil), Array)
+
+# pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/logging/exception_message.rb:27
+RuboCop::Cop::Gusto::Logging::ExceptionMessage::MSG = T.let(T.unsafe(nil), String)
+
+# pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/logging/exception_message.rb:29
+RuboCop::Cop::Gusto::Logging::ExceptionMessage::RESTRICT_ON_SEND = T.let(T.unsafe(nil), Array)
+
 # Log-call detection and argument traversal shared by the `Gusto/Logging` cops.
 #
 # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/logging/log_call_concerns.rb:8
 module RuboCop::Cop::Gusto::Logging::LogCallConcerns
   extend ::RuboCop::AST::NodePattern::Macros
 
-  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/logging/log_call_concerns.rb:24
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/logging/log_call_concerns.rb:25
   def bare_logger?(param0 = T.unsafe(nil)); end
 
-  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/logging/log_call_concerns.rb:14
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/logging/log_call_concerns.rb:15
   def rails_logger?(param0 = T.unsafe(nil)); end
 
-  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/logging/log_call_concerns.rb:29
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/logging/log_call_concerns.rb:30
   def raw_params?(param0 = T.unsafe(nil)); end
 
-  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/logging/log_call_concerns.rb:19
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/logging/log_call_concerns.rb:20
   def sidekiq_logger?(param0 = T.unsafe(nil)); end
 
   private
 
-  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/logging/log_call_concerns.rb:55
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/logging/log_call_concerns.rb:69
   def each_send_in_log(log_node, &callback); end
 
-  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/logging/log_call_concerns.rb:35
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/logging/log_call_concerns.rb:36
   def logger_call?(node); end
 
-  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/logging/log_call_concerns.rb:50
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/logging/log_call_concerns.rb:47
+  def params_expression?(node); end
+
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/logging/log_call_concerns.rb:58
   def pii_method?(method_name); end
 
-  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/logging/log_call_concerns.rb:46
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/logging/log_call_concerns.rb:54
   def pii_methods; end
 
-  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/logging/log_call_concerns.rb:39
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/logging/log_call_concerns.rb:88
+  def rescued_exception?(node); end
+
+  # Predicate and size names stand in for summaries; runtime return types are unknown.
+  #
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/logging/log_call_concerns.rb:64
+  def summarized_by_parent?(node); end
+
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/logging/log_call_concerns.rb:40
   def supported_logger?(node); end
 
-  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/logging/log_call_concerns.rb:67
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/logging/log_call_concerns.rb:81
   def yield_sends_from(node, &callback); end
 end
 
 # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/logging/log_call_concerns.rb:11
 RuboCop::Cop::Gusto::Logging::LogCallConcerns::LOG_METHODS = T.let(T.unsafe(nil), Array)
 
+# pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/logging/log_call_concerns.rb:12
+RuboCop::Cop::Gusto::Logging::LogCallConcerns::SIZE_METHODS = T.let(T.unsafe(nil), Array)
+
 # Flags PII accessor methods, such as `.email` or `.ssn`, in log calls.
 #
-# Only calls with a receiver count (`user.email`, not a bare `email`). A predicate on the
-# accessor (`user.email.present?`) is allowed because it logs a boolean, not the value.
+# Only calls with a receiver count (`user.email`, not a bare `email`). A predicate or size on
+# the accessor (`user.email.empty?`, `user.email.length`) is treated as a summary.
 # `PiiMethods` comes from the `Gusto/Logging` department. Each entry also
 # matches as an underscore suffix, so `tax_id` covers `client_tax_id`.
 #
@@ -1293,11 +1399,6 @@ class RuboCop::Cop::Gusto::Logging::PiiAccessor < ::RuboCop::Cop::Base
 
   # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/logging/pii_accessor.rb:32
   def on_send(node); end
-
-  private
-
-  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/logging/pii_accessor.rb:48
-  def predicate_receiver?(node); end
 end
 
 # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/logging/pii_accessor.rb:29
@@ -1310,6 +1411,8 @@ RuboCop::Cop::Gusto::Logging::PiiAccessor::RESTRICT_ON_SEND = T.let(T.unsafe(nil
 #
 # `slice`, `permit`, `fetch`, `dig`, and `[]` are allowed; single-key access may still return a nested hash.
 # `params.require(:key)` alone is flagged because it returns the whole nested hash.
+# A predicate or size call on params, including after a receiver chain
+# (`params.require(:user).to_json.bytesize`), is treated as a summary by name only.
 #
 # @example
 #   # bad
@@ -1321,39 +1424,154 @@ RuboCop::Cop::Gusto::Logging::PiiAccessor::RESTRICT_ON_SEND = T.let(T.unsafe(nil
 #   Rails.logger.info(params.slice(:id, :status))
 #   Rails.logger.info(params.require(:user).permit(:id))
 #
-# pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/logging/raw_params.rb:24
+# pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/logging/raw_params.rb:26
 class RuboCop::Cop::Gusto::Logging::RawParams < ::RuboCop::Cop::Base
   include ::RuboCop::Cop::Gusto::Logging::LogCallConcerns
 
-  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/logging/raw_params.rb:56
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/logging/raw_params.rb:58
   def on_csend(node); end
 
-  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/logging/raw_params.rb:48
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/logging/raw_params.rb:50
   def on_send(node); end
 
-  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/logging/raw_params.rb:34
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/logging/raw_params.rb:36
   def params_serialization?(param0 = T.unsafe(nil)); end
 
-  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/logging/raw_params.rb:39
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/logging/raw_params.rb:41
   def required_params?(param0 = T.unsafe(nil)); end
 
-  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/logging/raw_params.rb:44
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/logging/raw_params.rb:46
   def safe_params?(param0 = T.unsafe(nil)); end
 
   private
 
-  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/logging/raw_params.rb:60
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/logging/raw_params.rb:62
   def exposed_params?(node); end
 
-  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/logging/raw_params.rb:64
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/logging/raw_params.rb:73
   def params_with_method_call?(params_node); end
+
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/logging/raw_params.rb:66
+  def summarized_params?(node); end
 end
 
-# pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/logging/raw_params.rb:27
+# pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/logging/raw_params.rb:29
 RuboCop::Cop::Gusto::Logging::RawParams::MSG = T.let(T.unsafe(nil), String)
 
-# pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/logging/raw_params.rb:31
+# pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/logging/raw_params.rb:33
 RuboCop::Cop::Gusto::Logging::RawParams::RESTRICT_ON_SEND = T.let(T.unsafe(nil), Array)
+
+# Flags logging HTTP response bodies, which may contain PII.
+#
+# The receiver is matched by name: `response`, `resp`, `res`, `http_response`,
+# `api_response`, or anything ending in `_response`, including instance variables.
+#
+# @example
+#   # bad
+#   logger.info("Response: #{response.body}")
+#
+#   # good
+#   logger.info("Request failed")
+#
+# pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/logging/response_body.rb:21
+class RuboCop::Cop::Gusto::Logging::ResponseBody < ::RuboCop::Cop::Base
+  include ::RuboCop::Cop::Gusto::Logging::LogCallConcerns
+
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/logging/response_body.rb:38
+  def on_csend(node); end
+
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/logging/response_body.rb:30
+  def on_send(node); end
+
+  private
+
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/logging/response_body.rb:54
+  def receiver_name(receiver); end
+
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/logging/response_body.rb:42
+  def response_body_call?(send_node); end
+
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/logging/response_body.rb:62
+  def response_like_name?(name); end
+end
+
+# pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/logging/response_body.rb:24
+RuboCop::Cop::Gusto::Logging::ResponseBody::MSG = T.let(T.unsafe(nil), String)
+
+# pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/logging/response_body.rb:28
+RuboCop::Cop::Gusto::Logging::ResponseBody::RESPONSE_NAMES = T.let(T.unsafe(nil), Set)
+
+# pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/logging/response_body.rb:26
+RuboCop::Cop::Gusto::Logging::ResponseBody::RESTRICT_ON_SEND = T.let(T.unsafe(nil), Array)
+
+# Flags serializing objects in log calls with `.to_json`, `.as_json`, `.to_yaml`, or
+# `.attributes`, which may dump every field of a record. `.inspect` is checked only when
+# `CheckInspect` is on to limit noise.
+#
+# Literals and constants are skipped. So are receivers named like identifiers, per
+# `AllowedReceiverNames` (exact) and `AllowedReceiverSuffixes`, unless the name is in
+# `PiiMethods` from the `Gusto/Logging` department. Expressions rooted in `params` and
+# `e.inspect` are left to `RawParams` and `ExceptionMessage`.
+#
+# @example
+#   # bad
+#   logger.info(employee.to_json)
+#   logger.info(user.attributes)
+#
+#   # good
+#   logger.info({ id: user.id }.to_json)
+#   logger.info(DEFAULT_OPTIONS.to_json)
+#   logger.info("Companies: #{company_uuids.to_json}")
+#
+# @example CheckInspect: true
+#   # bad
+#   logger.info(user.inspect)
+#
+#   # good
+#   logger.info("Status: #{status.inspect}")
+#
+# pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/logging/serialized_object.rb:35
+class RuboCop::Cop::Gusto::Logging::SerializedObject < ::RuboCop::Cop::Base
+  include ::RuboCop::Cop::Gusto::Logging::LogCallConcerns
+
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/logging/serialized_object.rb:56
+  def on_csend(node); end
+
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/logging/serialized_object.rb:44
+  def on_send(node); end
+
+  private
+
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/logging/serialized_object.rb:73
+  def allowed_receiver?(receiver); end
+
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/logging/serialized_object.rb:80
+  def allowed_receiver_names; end
+
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/logging/serialized_object.rb:84
+  def allowed_receiver_suffixes; end
+
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/logging/serialized_object.rb:60
+  def checked_method?(node); end
+
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/logging/serialized_object.rb:95
+  def literal_key(node); end
+
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/logging/serialized_object.rb:64
+  def object_serialization?(node); end
+
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/logging/serialized_object.rb:88
+  def value_name(node); end
+end
+
+# pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/logging/serialized_object.rb:38
+RuboCop::Cop::Gusto::Logging::SerializedObject::MSG = T.let(T.unsafe(nil), String)
+
+# pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/logging/serialized_object.rb:40
+RuboCop::Cop::Gusto::Logging::SerializedObject::RESTRICT_ON_SEND = T.let(T.unsafe(nil), Array)
+
+# pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/logging/serialized_object.rb:42
+RuboCop::Cop::Gusto::Logging::SerializedObject::SERIALIZATION_METHODS = T.let(T.unsafe(nil), Array)
 
 # Detects HTTP response headers with uppercase characters.
 # HTTP response header keys should be lowercase for compatibility
@@ -1627,6 +1845,51 @@ RuboCop::Cop::Gusto::NoSend::MSG = T.let(T.unsafe(nil), String)
 
 # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/no_send.rb:18
 RuboCop::Cop::Gusto::NoSend::RESTRICT_ON_SEND = T.let(T.unsafe(nil), Array)
+
+# Requires Notion links to use the `app.notion.com` domain with a page-title slug.
+#
+# Links of the form `https://www.notion.so/<id>` and `https://app.notion.com/p/<id>`
+# carry no hint of what they point at. `https://app.notion.com/p/<Page-Title>-<id>`
+# is readable in code review, and Notion resolves by the trailing id, so a slightly
+# stale slug still opens the right page.
+#
+# The slug is the page title with each run of non-alphanumeric characters replaced by `-`.
+# This cop has no autocorrection because the title can only be read from Notion.
+#
+# When linking to a section of a page, keep the block anchor (`#<block-id>`) that
+# Notion's "Copy link to block" produces.
+#
+# @example
+#
+#   # bad
+#   # See https://www.notion.so/931ad673c6c283f8a17a811b1b97e8c9
+#   # See https://app.notion.com/p/931ad673c6c283f8a17a811b1b97e8c9
+#
+#   # good
+#   # See https://app.notion.com/p/Writing-a-Ruby-Test-Dockerfile-for-Buildkite-931ad673c6c283f8a17a811b1b97e8c9
+#
+# pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/notion_link_format.rb:28
+class RuboCop::Cop::Gusto::NotionLinkFormat < ::RuboCop::Cop::Base
+  include ::RuboCop::Cop::RangeHelp
+
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/notion_link_format.rb:38
+  def on_new_investigation; end
+end
+
+# pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/notion_link_format.rb:35
+RuboCop::Cop::Gusto::NotionLinkFormat::LEGACY_DOMAIN_MSG = T.let(T.unsafe(nil), String)
+
+# pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/notion_link_format.rb:31
+RuboCop::Cop::Gusto::NotionLinkFormat::LEGACY_DOMAIN_URL = T.let(T.unsafe(nil), Regexp)
+
+# pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/notion_link_format.rb:33
+RuboCop::Cop::Gusto::NotionLinkFormat::NOTION_URL = T.let(T.unsafe(nil), Regexp)
+
+# pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/notion_link_format.rb:36
+RuboCop::Cop::Gusto::NotionLinkFormat::SLUGLESS_MSG = T.let(T.unsafe(nil), String)
+
+# pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/notion_link_format.rb:32
+RuboCop::Cop::Gusto::NotionLinkFormat::SLUGLESS_URL = T.let(T.unsafe(nil), Regexp)
 
 # Disallow new Paperclip / Attachable attachments. New attachments should
 # use ActiveStorage instead.
@@ -2006,6 +2269,39 @@ RuboCop::Cop::Gusto::RedundantSpecHelperRequire::MSG = T.let(T.unsafe(nil), Stri
 # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/redundant_spec_helper_require.rb:41
 RuboCop::Cop::Gusto::RedundantSpecHelperRequire::RESTRICT_ON_SEND = T.let(T.unsafe(nil), Array)
 
+# Flags `travel_back` in a per-example `after` hook. rspec-rails already restores the clock
+# after every example in groups that use its Minitest lifecycle adapter, which is every group
+# once ActiveRecord is loaded. A project without that should restore it once, in its spec
+# bootstrap, with `config.after { travel_back }`; this cop does not flag that form.
+#
+# `after(:all)` and `after(:context)` are allowed, because pairing them with a
+# `before(:all) { travel_to(...) }` is the one case the automatic restore does not cover.
+#
+# @example
+#   # bad
+#   after { travel_back }
+#
+#   # good
+#   it "expires the token" do
+#     travel_to(1.day.from_now)
+#     expect(token).to be_expired
+#   end
+#
+# pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/redundant_travel_back.rb:24
+class RuboCop::Cop::Gusto::RedundantTravelBack < ::RuboCop::Cop::Base
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/redundant_travel_back.rb:34
+  def on_send(node); end
+
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/redundant_travel_back.rb:30
+  def per_example_after_hook?(param0 = T.unsafe(nil)); end
+end
+
+# pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/redundant_travel_back.rb:25
+RuboCop::Cop::Gusto::RedundantTravelBack::MSG = T.let(T.unsafe(nil), String)
+
+# pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/redundant_travel_back.rb:26
+RuboCop::Cop::Gusto::RedundantTravelBack::RESTRICT_ON_SEND = T.let(T.unsafe(nil), Array)
+
 # Ensures that regular expressions use `\A` and `\z` anchors instead
 # of `^` and `$` when matching the start or end of a string. This is
 # critical for security validations as `^` and `$` will match the start/end
@@ -2237,8 +2533,78 @@ end
 # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/smart_todo_team.rb:26
 RuboCop::Cop::Gusto::SmartTodoTeam::TEAM_HELP = T.let(T.unsafe(nil), String)
 
-# pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/sorbet/predicate_boolean_return.rb:6
+# pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/sorbet/forbid_untyped_assertion.rb:6
 module RuboCop::Cop::Gusto::Sorbet; end
+
+# Forbids asserting a value is `T.untyped`, in sorbet-runtime form and in RBS comment form.
+#
+# `T.cast(foo, T.untyped)` and `T.let(foo, T.untyped)` are `T.unsafe(foo)` by another name,
+# so forbidding `T.unsafe` (`Sorbet/ForbidTUnsafe`) leaves trivial ways around it. The RBS
+# comments `#: as untyped` and `#: untyped` are the same assertions as comments.
+#
+# `T.let(foo, T.untyped)` is allowed where it is the only way to declare a variable: as the
+# value of an instance variable, class variable, global variable or constant assignment
+# rejects `T.unsafe` (errors 7043 and 7027). Anywhere else, `T.let` to `T.untyped` is
+# flagged.
+#
+# This cop has no autocorrect: the replacement is a specific type, which only the author
+# knows.
+#
+# TODO: Remove this cop once https://github.com/Shopify/rubocop-sorbet/pull/440 is accepted
+# in some form. That change makes `Sorbet/ForbidTUnsafe` flag these assertions.
+#
+# @example
+#   # bad
+#   T.cast(foo, T.untyped)
+#   T.let(foo, T.untyped)
+#   foo #: as untyped
+#   bar = foo #: untyped
+#
+#   # good
+#   T.cast(foo, String)
+#   T.let(foo, String)
+#   foo #: as String
+#   bar = foo #: String
+#
+#   @bar = T.let(foo, T.untyped)
+#   @bar = foo #: untyped
+#
+# pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/sorbet/forbid_untyped_assertion.rb:41
+class RuboCop::Cop::Gusto::Sorbet::ForbidUntypedAssertion < ::RuboCop::Cop::Base
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/sorbet/forbid_untyped_assertion.rb:57
+  def declaration?(param0 = T.unsafe(nil)); end
+
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/sorbet/forbid_untyped_assertion.rb:74
+  def on_new_investigation; end
+
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/sorbet/forbid_untyped_assertion.rb:64
+  def on_send(node); end
+
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/sorbet/forbid_untyped_assertion.rb:51
+  def t_untyped_assertion?(param0 = T.unsafe(nil)); end
+
+  private
+
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/sorbet/forbid_untyped_assertion.rb:97
+  def assignment_ending_before(comment); end
+
+  # `#: untyped` is a `T.let`, so it only means something at the end of an assignment.
+  #
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/sorbet/forbid_untyped_assertion.rb:92
+  def flagged_let_comment?(comment); end
+end
+
+# pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/sorbet/forbid_untyped_assertion.rb:42
+RuboCop::Cop::Gusto::Sorbet::ForbidUntypedAssertion::MSG_CAST = T.let(T.unsafe(nil), String)
+
+# pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/sorbet/forbid_untyped_assertion.rb:43
+RuboCop::Cop::Gusto::Sorbet::ForbidUntypedAssertion::MSG_LET = T.let(T.unsafe(nil), String)
+
+# pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/sorbet/forbid_untyped_assertion.rb:48
+RuboCop::Cop::Gusto::Sorbet::ForbidUntypedAssertion::RBS_UNTYPED_COMMENT = T.let(T.unsafe(nil), Regexp)
+
+# pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/sorbet/forbid_untyped_assertion.rb:46
+RuboCop::Cop::Gusto::Sorbet::ForbidUntypedAssertion::RESTRICT_ON_SEND = T.let(T.unsafe(nil), Array)
 
 # Checks that predicate methods (methods ending with ?) in Sorbet-typed files
 # return boolean values (T::Boolean or true/false literals).
@@ -2497,6 +2863,42 @@ RuboCop::Cop::Gusto::SuddenAssociations::MSG = T.let(T.unsafe(nil), String)
 # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/sudden_associations.rb:26
 RuboCop::Cop::Gusto::SuddenAssociations::RESTRICT_ON_SEND = T.let(T.unsafe(nil), Array)
 
+# Flags including or extending `ActiveSupport::Testing::TimeHelpers` outside the spec
+# bootstrap. Enable it in projects whose bootstrap already includes the helpers in every
+# example group, and exclude the one file that does so; a second include is redundant, and
+# scattering them hides where the clock is managed.
+#
+# @example
+#   # bad
+#   RSpec.describe Invoice do
+#     include ActiveSupport::Testing::TimeHelpers
+#   end
+#
+#   # good: the helpers are already available
+#   RSpec.describe Invoice do
+#     it "is due in 30 days" do
+#       travel_to(Time.zone.local(2024, 1, 1))
+#     end
+#   end
+#
+# pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/time_helpers_include.rb:24
+class RuboCop::Cop::Gusto::TimeHelpersInclude < ::RuboCop::Cop::Base
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/time_helpers_include.rb:38
+  def on_csend(node); end
+
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/time_helpers_include.rb:33
+  def on_send(node); end
+
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/time_helpers_include.rb:29
+  def time_helpers?(param0 = T.unsafe(nil)); end
+end
+
+# pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/time_helpers_include.rb:25
+RuboCop::Cop::Gusto::TimeHelpersInclude::MSG = T.let(T.unsafe(nil), String)
+
+# pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/time_helpers_include.rb:26
+RuboCop::Cop::Gusto::TimeHelpersInclude::RESTRICT_ON_SEND = T.let(T.unsafe(nil), Array)
+
 # Flags calls to `Timeout.timeout`.
 #
 # `Timeout.timeout` stops its block by calling `Thread#raise` from a
@@ -2650,45 +3052,42 @@ class RuboCop::Cop::Gusto::UnreferencedLet < ::RuboCop::Cop::RSpec::Base
   include ::RuboCop::Cop::RangeHelp
   extend ::RuboCop::Cop::AutoCorrector
 
-  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:140
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:142
   def definition_name(param0 = T.unsafe(nil)); end
 
-  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:155
-  def eager_let_name(param0 = T.unsafe(nil)); end
-
-  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:145
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:147
   def lazy_let?(param0 = T.unsafe(nil)); end
 
-  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:529
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:526
   def on_send(node); end
 
-  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:150
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:152
   def subject_name(param0 = T.unsafe(nil)); end
 
   private
 
-  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:812
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:847
   def absorbable_comment?(source_line); end
 
-  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:817
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:756
+  def add_reference(index, name, node); end
+
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:852
   def blank_line?(source_line); end
 
-  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:777
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:812
   def block_parameter?(lvar); end
 
-  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:559
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:556
   def cascade?; end
 
-  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:567
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:564
   def dead_lets; end
 
-  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:862
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:888
   def definition_name_argument?(sym_node); end
 
-  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:855
-  def definitions_by_name; end
-
-  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:704
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:703
   def dispatch_reads(read); end
 
   # True when the file reflectively dispatches through a name we cannot resolve statically --
@@ -2696,114 +3095,129 @@ class RuboCop::Cop::Gusto::UnreferencedLet < ::RuboCop::Cop::RSpec::Base
   # first argument (most commonly an interpolated string, `send("expected_#{type}")`). In
   # that case any `let` in the file could be the dispatch target, so none are deleted.
   #
-  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:845
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:880
   def dynamic_dispatch?; end
 
-  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:783
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:762
+  def each_reference_name(node, &); end
+
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:818
   def enclosing_lazy_let(node); end
 
   # A call reaches a `let` when it has no receiver, or, per example group, when its receiver may be
   # the example itself: `self`, or a block parameter (`->(example) { example.payroll }`).
   #
-  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:770
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:805
   def example_receiver?(receiver); end
 
-  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:548
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:545
   def exempt_from_deletion?(name, block); end
 
   # By file, a name also defined as a `let`/`subject` under `spec/support/**` likely overrides a
   # contract some harness reads. Per example group, the harnesses that metadata in the lineage
   # pulls in are resolved and only their reads count.
   #
-  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:614
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:611
   def exposed_to_harness?(name, scope); end
 
-  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:594
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:591
   def exposed_to_reader?(name, scope); end
 
-  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:577
+  # The lazy lets, definition counts, references, reader sites and dynamic dispatch of the file,
+  # gathered in a single walk of its AST rather than one walk each.
+  #
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:772
+  def file_index; end
+
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:574
   def find_dead(dead); end
 
-  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:696
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:695
   def group_reader_site(node); end
 
-  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:581
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:578
   def identity_set; end
 
-  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:711
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:710
   def included_reads(node); end
+
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:794
+  def index_definition(index, node); end
+
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:783
+  def index_node(index, node); end
 
   # Hash keys and factory, stub and lookup arguments, by name and scope: not references, but a
   # reader that dispatches to names its inputs carry could be handed one.
   #
-  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:603
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:600
   def inert_references; end
 
-  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:634
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:631
   def inferred_type; end
 
-  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:675
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:672
   def lazy_lets; end
 
-  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:821
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:856
   def let_or_subject_line?(source_line); end
 
   # Two scopes share a lineage when one encloses the other: a reference in an enclosing group runs
   # in every nested example, and a reference in a nested group resolves outward to the definition.
   # `nil` is file-wide and shares a lineage with everything.
   #
-  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:653
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:650
   def lineage?(scope, other); end
 
-  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:585
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:582
   def live?(let, dead); end
 
-  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:563
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:560
   def local_context_includes; end
 
   # A local-context include evaluates a sibling `context.rb`, or `<name>_context.rb` when named.
   #
-  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:725
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:724
   def local_context_reads(node); end
 
-  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:733
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:732
   def local_shared_groups; end
 
-  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:739
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:738
   def metadata_scopes; end
 
-  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:671
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:668
   def nesting_include?(block); end
 
-  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:851
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:884
   def overridden?(name); end
 
-  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:555
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:552
   def per_example_group?; end
 
-  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:825
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:860
   def preceding_sig(node); end
 
   # The metadata examples in the lineage of `scope` carry: written on its groups, plus the
   # `type` rspec-rails infers from the file's directory. A bare `:key` reads as `key: true`.
   #
-  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:623
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:620
   def provided_metadata(scope); end
+
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:687
+  def reader_site(node); end
 
   # Every place code could read a let other than by naming it, as `[scope, Reads]` (`nil` when
   # unbounded): shared-group includes and, per example group, calls to helper methods defined
   # under `spec/support/**` and reflective calls that build the name they dispatch to.
   #
-  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:686
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:683
   def reader_sites; end
 
-  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:638
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:635
   def redefined?(name); end
 
-  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:759
-  def reference_names(node); end
-
-  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:642
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:639
   def referenced_in_lineage?(name, let, scope, dead); end
 
   # Every reference to a name, keyed by name, as `[scope, enclosing lazy let]` pairs. A name is
@@ -2815,7 +3229,7 @@ class RuboCop::Cop::Gusto::UnreferencedLet < ::RuboCop::Cop::RSpec::Base
   # otherwise follow. A `let!` references its own name from its own scope, since its eager
   # hook calls it before every example there.
   #
-  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:753
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:752
   def references; end
 
   # Delete the `let` block, plus:
@@ -2825,41 +3239,41 @@ class RuboCop::Cop::Gusto::UnreferencedLet < ::RuboCop::Cop::RSpec::Base
   #   blank -- unless the line above is a `let`/`subject`, where that blank is the required
   #   separator after the now-final let and must stay.
   #
-  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:793
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:828
   def removal_range(node); end
 
   # The innermost example group (or block passed to an include such as `it_behaves_like`)
   # enclosing the node, or `nil` for file-wide: outside any group, inside a shared-group
   # definition (its body runs wherever it is included), or when scoping per group is off.
   #
-  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:662
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:659
   def scope_of(node); end
 
-  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:679
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:676
   def subject_names; end
 
   # Per example group, a shared group nested in an example group is only visible to this file, so
   # its `let`s are judged file-wide like any other; a top-level one may be included elsewhere.
   #
-  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:835
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:870
   def within_shared_definition?(node); end
 
   class << self
     # A condition with no value asks only for its key; a provided value we cannot know meets any.
     #
-    # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:252
+    # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:249
     def condition_met?(condition, provided); end
 
-    # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:378
+    # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:375
     def config_call?(send_node); end
 
     # Whether a `define_derived_metadata` filter matches this file: a literal `file_path:` regexp is
     # tested, a metadata filter checked against `provided`; anything else is assumed to match.
     #
-    # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:242
+    # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:239
     def derived_applies?(filter, provided, path); end
 
-    # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:349
+    # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:346
     def derived_filter(args); end
 
     # What a reflective call that can reach a `let` (no receiver, or `self`) reads beyond its
@@ -2868,123 +3282,123 @@ class RuboCop::Cop::Gusto::UnreferencedLet < ::RuboCop::Cop::RSpec::Base
     # supply the name; a pattern when it interpolates around literal text; `:unbounded`
     # otherwise.
     #
-    # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:477
+    # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:474
     def dispatch_read(node); end
 
-    # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:465
+    # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:462
     def dynamic_target?(node); end
 
-    # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:301
+    # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:298
     def empty_index; end
 
-    # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:192
+    # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:189
     def extract_let_names(source, names); end
 
     # Names defined as `let`/`subject` anywhere under `spec/support/**`. Computed once per
     # process (lazily, after boot) and shared across every file the cop inspects.
     #
-    # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:162
+    # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:159
     def framework_let_names; end
 
     # Everything the harnesses whose conditions `provided` metadata meets could read: shared
     # groups, modules and `config` hooks registered for that metadata. `provided` holds
     # `[key, value]` pairs, a `nil` value standing for one we cannot know.
     #
-    # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:224
+    # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:221
     def harness_reads(provided, processed_source); end
 
     # A module no support file defines comes from a gem, which cannot read spec `let`s.
     #
-    # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:258
+    # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:255
     def harness_target_reads(target, index, processed_source); end
 
     # A method a spec could call bare: defined at the top level, in a block, or in a module that
     # can be mixed into example groups -- not an instance method of some class.
     #
-    # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:444
+    # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:441
     def helper_method?(def_node); end
 
-    # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:448
+    # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:445
     def include_method?(method_name); end
 
     # What including a module runs on its own: its `included`/`extended` hooks. Its other methods
     # only read what they read when called, and calls are followed as helpers.
     #
-    # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:402
+    # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:399
     def inclusion_hooks(module_node); end
 
-    # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:326
+    # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:323
     def index_block(block, index); end
 
     # Indexes each shared group, helper method and module by name, scanned on its own, and each
     # harness `config` registers by the metadata keys that pull it in.
     #
-    # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:311
+    # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:308
     def index_definitions(ast, index); end
 
     # The metadata a `define_derived_metadata` block assigns (`metadata[:key] = value`), which can
     # be present without the spec writing it.
     #
-    # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:342
+    # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:339
     def index_derived(block, index); end
 
-    # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:365
+    # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:362
     def index_registration(node, index); end
 
     # The support files plus the `spec/*_helper.rb` files beside each `spec/support` directory,
     # which define helpers the same way.
     #
-    # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:179
+    # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:176
     def indexed_files; end
 
     # A symbol or string that cannot name a `let`: a hash key, or a factory, trait, stubbed method
     # or hash lookup name.
     #
-    # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:458
+    # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:455
     def inert_symbol?(node); end
 
-    # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:498
+    # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:495
     def interpolation_pattern(node); end
 
     # `(?:a|b)` for an interpolated block parameter bound by iterating a literal array or hash.
     #
-    # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:506
+    # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:503
     def literal_alternatives(part); end
 
-    # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:515
+    # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:512
     def literal_collection(node); end
 
-    # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:452
+    # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:449
     def literal_name(node); end
 
-    # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:359
+    # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:356
     def literal_regexp(node); end
 
-    # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:394
+    # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:391
     def literal_value(node); end
 
-    # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:487
+    # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:484
     def literal_valued?(node); end
 
-    # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:267
+    # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:264
     def local_context_reads(path, processed_source); end
 
     # `[key, value]` metadata pairs written as arguments: `:key` asks for the key, `key: value` for
     # the value (`nil` when it is not a literal).
     #
-    # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:384
+    # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:381
     def metadata_conditions(args); end
 
-    # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:305
+    # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:302
     def parse(source, path, processed_source); end
 
-    # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:197
+    # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:194
     def read_source(path); end
 
-    # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:275
+    # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:272
     def reads_from(chunks, index); end
 
-    # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:372
+    # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:369
     def registration_target(node); end
 
     # What code under `root` reads: its symbols (except factory/stub ones and hash keys), bare
@@ -2992,38 +3406,38 @@ class RuboCop::Cop::Gusto::UnreferencedLet < ::RuboCop::Cop::RSpec::Base
     # patterns of names it builds for dynamic dispatch, or `opaque` when it builds them some
     # other way.
     #
-    # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:410
+    # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:407
     def scan(root); end
 
-    # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:424
+    # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:421
     def scan_call(node, chunk); end
 
-    # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:186
+    # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:183
     def scan_framework_let_names(paths); end
 
-    # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:437
+    # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:434
     def scan_include(node, chunk); end
 
     # A string with invalid encoding (e.g. a deliberate bad-UTF-8 test fixture) cannot contain
     # an identifier-shaped reference and would raise on `scan`, so it yields none.
     #
-    # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:524
+    # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:521
     def string_tokens(node); end
 
     # Enumerate `spec/support/**/*.rb`. No git dependency: some environments (e.g. a build
     # step's working directory) are not a git work tree at all, and shelling out to `git`
     # there is unreliable and noisy.
     #
-    # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:169
+    # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:166
     def support_file_paths; end
 
-    # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:173
+    # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:170
     def support_files; end
 
-    # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:217
+    # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:214
     def support_helper?(name, processed_source); end
 
-    # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:294
+    # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:291
     def support_index(processed_source); end
 
     # Every name the code behind a shared group (`kind` `:groups`), a helper method (`:defs`) or a
@@ -3032,7 +3446,7 @@ class RuboCop::Cop::Gusto::UnreferencedLet < ::RuboCop::Cop::RSpec::Base
     # Unbounded when a group is not defined there, or the code dispatches through a name it
     # computes, or includes a group by a name we cannot resolve.
     #
-    # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:208
+    # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:205
     def support_reads(kind, name, processed_source); end
   end
 end
@@ -3084,7 +3498,7 @@ RuboCop::Cop::Gusto::UnreferencedLet::INERT_SYMBOL_METHODS = T.let(T.unsafe(nil)
 
 # The `type` rspec-rails infers from a spec's directory (`infer_spec_type_from_file_location!`).
 #
-# pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:110
+# pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:112
 RuboCop::Cop::Gusto::UnreferencedLet::INFERRED_TYPES = T.let(T.unsafe(nil), Hash)
 
 # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:96
@@ -3109,49 +3523,49 @@ RuboCop::Cop::Gusto::UnreferencedLet::RESTRICT_ON_SEND = T.let(T.unsafe(nil), Ar
 # interpolation (`try("#{prefix}_include")`), and whether it dispatches to names its inputs
 # carry (`hash.each_key { |key| send(key) }`), which hash keys and the like can supply.
 #
-# pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:119
+# pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:121
 class RuboCop::Cop::Gusto::UnreferencedLet::Reads < ::Struct
-  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:124
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:126
   def include?(name); end
 
-  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:119
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:121
   def inputs; end
 
-  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:119
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:121
   def inputs=(_); end
 
-  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:128
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:130
   def merge!(other); end
 
-  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:119
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:121
   def names; end
 
-  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:119
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:121
   def names=(_); end
 
-  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:119
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:121
   def patterns; end
 
-  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:119
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:121
   def patterns=(_); end
 
   class << self
-    # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:119
+    # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:121
     def [](*_arg0); end
 
-    # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:120
+    # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:122
     def empty; end
 
-    # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:119
+    # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:121
     def inspect; end
 
-    # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:119
+    # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:121
     def keyword_init?; end
 
-    # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:119
+    # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:121
     def members; end
 
-    # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:119
+    # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:121
     def new(*_arg0); end
   end
 end
@@ -3166,6 +3580,11 @@ RuboCop::Cop::Gusto::UnreferencedLet::SUPPORT_FILES_GLOB = T.let(T.unsafe(nil), 
 #
 # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:108
 RuboCop::Cop::Gusto::UnreferencedLet::UNCONDITIONAL = T.let(T.unsafe(nil), Array)
+
+# A reference with no scope and no enclosing lazy let, shared instead of allocated per reference.
+#
+# pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/unreferenced_let.rb:110
+RuboCop::Cop::Gusto::UnreferencedLet::UNSCOPED_REFERENCE = T.let(T.unsafe(nil), Array)
 
 # Requires the use of the `paint` gem for terminal color methods on strings
 #
@@ -3274,18 +3693,95 @@ class RuboCop::Cop::Gusto::VcrRecordings < ::RuboCop::Cop::Base
 
   private
 
-  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/vcr_recordings.rb:43
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/vcr_recordings.rb:44
   def recording_enabled?(option, value); end
 
-  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/vcr_recordings.rb:39
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/vcr_recordings.rb:40
   def vcr_setting?(node); end
 end
 
 # pkg:gem/rubocop-gusto#lib/rubocop/cop/gusto/vcr_recordings.rb:20
 RuboCop::Cop::Gusto::VcrRecordings::MSG = T.let(T.unsafe(nil), String)
 
-# pkg:gem/rubocop-gusto#lib/rubocop/cop/internal_affairs/assignment_first.rb:5
+# pkg:gem/rubocop-gusto#lib/rubocop/cop/internal_affairs/allocation_first.rb:5
 module RuboCop::Cop::InternalAffairs; end
+
+# Checks that a hook for a common node type does not open with a check that allocates.
+#
+# `on_const`, `on_sym`, `on_str` and similar hooks run on every node of their type, and
+# `RESTRICT_ON_SEND` cannot narrow them. Nearly every call returns early, so the first check
+# decides what the hook costs. Two common first checks allocate on every node:
+#
+# * `const_name` builds a new string for every constant.
+# * `#match` on a `RuboCop::AST::NodePattern.new` constant allocates its arguments on every call.
+#
+# Check a cheap attribute first, such as `short_name`, `value` or `namespace`, and keep the
+# allocating check behind it. A matcher defined with `def_node_matcher` compiles to a plain
+# method and is not flagged. Hooks that `RESTRICT_ON_SEND` narrows, such as `on_send`, are not
+# checked.
+#
+# @example
+#   # bad
+#   def on_const(node)
+#     return unless node.const_name == "Foo::Bar"
+#   end
+#
+#   # good
+#   def on_const(node)
+#     return unless node.short_name == :Bar && node.const_name == "Foo::Bar"
+#   end
+#
+#   # bad
+#   FOO_BAR = RuboCop::AST::NodePattern.new("(const (const nil? :Foo) :Bar)")
+#
+#   def on_const(node)
+#     return unless FOO_BAR.match(node)
+#   end
+#
+#   # good
+#   def on_const(node)
+#     return unless node.short_name == :Bar && FOO_BAR.match(node)
+#   end
+#
+# pkg:gem/rubocop-gusto#lib/rubocop/cop/internal_affairs/allocation_first.rb:43
+class RuboCop::Cop::InternalAffairs::AllocationFirst < ::RuboCop::Cop::Base
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/internal_affairs/allocation_first.rb:65
+  def node_pattern_assignment(param0 = T.unsafe(nil)); end
+
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/internal_affairs/allocation_first.rb:74
+  def on_def(node); end
+
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/internal_affairs/allocation_first.rb:69
+  def on_new_investigation; end
+
+  private
+
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/internal_affairs/allocation_first.rb:106
+  def allocating_call(check); end
+
+  # The leftmost operand of the condition of the hook's first statement, when that statement is an `if`.
+  #
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/internal_affairs/allocation_first.rb:93
+  def first_guard(body); end
+
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/internal_affairs/allocation_first.rb:100
+  def leftmost_operand(condition); end
+
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/internal_affairs/allocation_first.rb:88
+  def message(hook, allocation); end
+
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/internal_affairs/allocation_first.rb:118
+  def node_pattern_constants; end
+
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/internal_affairs/allocation_first.rb:112
+  def node_pattern_match?(call); end
+end
+
+# pkg:gem/rubocop-gusto#lib/rubocop/cop/internal_affairs/allocation_first.rb:47
+RuboCop::Cop::InternalAffairs::AllocationFirst::HOOKS = T.let(T.unsafe(nil), Set)
+
+# pkg:gem/rubocop-gusto#lib/rubocop/cop/internal_affairs/allocation_first.rb:44
+RuboCop::Cop::InternalAffairs::AllocationFirst::MSG = T.let(T.unsafe(nil), String)
 
 # Check for assignment as the first action in a cop hook.
 #
@@ -3338,18 +3834,25 @@ RuboCop::Cop::InternalAffairs::AssignmentFirst::MSG = T.let(T.unsafe(nil), Strin
 #
 # pkg:gem/rubocop-gusto#lib/rubocop/cop/internal_affairs/require_restrict_on_send.rb:27
 class RuboCop::Cop::InternalAffairs::RequireRestrictOnSend < ::RuboCop::Cop::Base
-  # pkg:gem/rubocop-gusto#lib/rubocop/cop/internal_affairs/require_restrict_on_send.rb:46
-  def cop_class_def(param0 = T.unsafe(nil)); end
-
   # pkg:gem/rubocop-gusto#lib/rubocop/cop/internal_affairs/require_restrict_on_send.rb:31
   def defined_send_callback?(param0); end
 
-  # pkg:gem/rubocop-gusto#lib/rubocop/cop/internal_affairs/require_restrict_on_send.rb:52
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/internal_affairs/require_restrict_on_send.rb:48
   def on_class(node); end
 
-  # pkg:gem/rubocop-gusto#lib/rubocop/cop/internal_affairs/require_restrict_on_send.rb:40
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/internal_affairs/require_restrict_on_send.rb:42
   def restrict_on_send?(param0); end
+
+  private
+
+  # A bare `Base` or `Cop`, or one under a `Cop` namespace, such as `RuboCop::Cop::RSpec::Base`.
+  #
+  # pkg:gem/rubocop-gusto#lib/rubocop/cop/internal_affairs/require_restrict_on_send.rb:60
+  def cop_class?(node); end
 end
+
+# pkg:gem/rubocop-gusto#lib/rubocop/cop/internal_affairs/require_restrict_on_send.rb:46
+RuboCop::Cop::InternalAffairs::RequireRestrictOnSend::COP_SUPERCLASS_NAMES = T.let(T.unsafe(nil), Array)
 
 # pkg:gem/rubocop-gusto#lib/rubocop/cop/internal_affairs/require_restrict_on_send.rb:28
 RuboCop::Cop::InternalAffairs::RequireRestrictOnSend::MSG = T.let(T.unsafe(nil), String)
