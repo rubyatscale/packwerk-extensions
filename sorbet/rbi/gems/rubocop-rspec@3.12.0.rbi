@@ -220,25 +220,44 @@ end
 # @example
 #   # bad
 #   expect(foo).to be
+#   expect(values).to all be(&:positive?)
 #
 #   # good
 #   expect(foo).to be_truthy
 #   expect(foo).to be 1.0
 #   expect(foo).to be(true)
+#   expect(values).to all satisfy(&:positive?)
 #
-# pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/be.rb:21
+# pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/be.rb:23
 class RuboCop::Cop::RSpec::Be < ::RuboCop::Cop::RSpec::Base
-  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/be.rb:27
-  def be_without_args(param0 = T.unsafe(nil)); end
+  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/be.rb:41
+  def all_matcher?(param0 = T.unsafe(nil)); end
+
+  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/be.rb:36
+  def be_with_block(param0 = T.unsafe(nil)); end
 
   # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/be.rb:31
+  def be_without_args(param0 = T.unsafe(nil)); end
+
+  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/be.rb:44
+  def compound_expectation?(param0 = T.unsafe(nil)); end
+
+  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/be.rb:48
   def on_send(node); end
+
+  private
+
+  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/be.rb:57
+  def check_block(matcher); end
 end
 
-# pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/be.rb:22
+# pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/be.rb:24
 RuboCop::Cop::RSpec::Be::MSG = T.let(T.unsafe(nil), String)
 
-# pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/be.rb:24
+# pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/be.rb:26
+RuboCop::Cop::RSpec::Be::MSG_BLOCK = T.let(T.unsafe(nil), String)
+
+# pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/be.rb:28
 RuboCop::Cop::RSpec::Be::RESTRICT_ON_SEND = T.let(T.unsafe(nil), Array)
 
 # Prefer using `be_empty` when checking for an empty array.
@@ -495,67 +514,57 @@ RuboCop::Cop::RSpec::BeforeAfterAll::RESTRICT_ON_SEND = T.let(T.unsafe(nil), Set
 #
 # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/change_by_zero.rb:60
 class RuboCop::Cop::RSpec::ChangeByZero < ::RuboCop::Cop::RSpec::Base
-  include ::RuboCop::Cop::RangeHelp
   extend ::RuboCop::Cop::AutoCorrector
 
-  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/change_by_zero.rb:88
-  def change_nodes(param0); end
-
-  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/change_by_zero.rb:71
+  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/change_by_zero.rb:70
   def expect_change_with_arguments(param0 = T.unsafe(nil)); end
 
-  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/change_by_zero.rb:78
+  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/change_by_zero.rb:77
   def expect_change_with_block(param0 = T.unsafe(nil)); end
 
-  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/change_by_zero.rb:92
+  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/change_by_zero.rb:86
   def on_send(node); end
 
   private
 
-  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/change_by_zero.rb:133
+  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/change_by_zero.rb:127
   def autocorrect(corrector, node, change_node); end
 
-  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/change_by_zero.rb:140
-  def autocorrect_compound(corrector, node); end
+  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/change_by_zero.rb:133
+  def autocorrect_compound(corrector, node, change_node); end
 
-  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/change_by_zero.rb:120
+  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/change_by_zero.rb:114
   def compound_expectations?(node); end
 
-  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/change_by_zero.rb:150
-  def insert_operator(corrector, node, change_node); end
-
-  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/change_by_zero.rb:124
+  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/change_by_zero.rb:118
   def message(change_node); end
 
-  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/change_by_zero.rb:128
+  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/change_by_zero.rb:122
   def message_compound(change_node); end
 
-  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/change_by_zero.rb:174
+  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/change_by_zero.rb:145
   def negated_matcher; end
 
-  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/change_by_zero.rb:178
+  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/change_by_zero.rb:149
   def preferred_method; end
 
-  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/change_by_zero.rb:104
+  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/change_by_zero.rb:98
   def register_offense(node, change_node); end
 
-  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/change_by_zero.rb:163
-  def remove_by_zero(corrector, node, change_node); end
-
-  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/change_by_zero.rb:159
-  def replace_node(node, change_node); end
+  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/change_by_zero.rb:140
+  def remove_by_zero(corrector, node); end
 end
 
-# pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/change_by_zero.rb:67
+# pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/change_by_zero.rb:66
 RuboCop::Cop::RSpec::ChangeByZero::CHANGE_METHODS = T.let(T.unsafe(nil), Set)
 
-# pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/change_by_zero.rb:64
+# pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/change_by_zero.rb:63
 RuboCop::Cop::RSpec::ChangeByZero::MSG = T.let(T.unsafe(nil), String)
 
-# pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/change_by_zero.rb:65
+# pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/change_by_zero.rb:64
 RuboCop::Cop::RSpec::ChangeByZero::MSG_COMPOUND = T.let(T.unsafe(nil), String)
 
-# pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/change_by_zero.rb:68
+# pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/change_by_zero.rb:67
 RuboCop::Cop::RSpec::ChangeByZero::RESTRICT_ON_SEND = T.let(T.unsafe(nil), Set)
 
 # Enforces consistent use of `be_a` or `be_kind_of`.
@@ -859,7 +868,7 @@ class RuboCop::Cop::RSpec::DescribeClass < ::RuboCop::Cop::RSpec::Base
 
   private
 
-  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/describe_class.rb:79
+  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/describe_class.rb:83
   def ignored_metadata; end
 
   # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/describe_class.rb:68
@@ -1798,8 +1807,11 @@ class RuboCop::Cop::RSpec::Eq < ::RuboCop::Cop::RSpec::Base
 
   private
 
-  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/eq.rb:38
+  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/eq.rb:53
   def offense_range(matcher); end
+
+  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/eq.rb:44
+  def parenthesized_prefix(range, argument); end
 end
 
 # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/eq.rb:19
@@ -2119,7 +2131,7 @@ class RuboCop::Cop::RSpec::ExcessiveDocstringSpacing < ::RuboCop::Cop::RSpec::Ba
   # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/excessive_docstring_spacing.rb:76
   def add_whitespace_offense(node, text); end
 
-  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/excessive_docstring_spacing.rb:85
+  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/excessive_docstring_spacing.rb:87
   def docstring(node); end
 
   # @param text [String]
@@ -2135,7 +2147,7 @@ class RuboCop::Cop::RSpec::ExcessiveDocstringSpacing < ::RuboCop::Cop::RSpec::Ba
   # Recursive processing is required to process nested dstr nodes
   # that is the case for \-separated multiline strings with interpolation.
   #
-  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/excessive_docstring_spacing.rb:91
+  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/excessive_docstring_spacing.rb:93
   def text(node); end
 end
 
@@ -2479,6 +2491,9 @@ end
 module RuboCop::Cop::RSpec::FinalEndLocation
   # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/mixin/final_end_location.rb:8
   def final_end_location(start_node); end
+
+  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/mixin/final_end_location.rb:13
+  def heredoc_endings(start_node); end
 end
 
 # Checks if examples are focused.
@@ -2681,28 +2696,33 @@ class RuboCop::Cop::RSpec::HooksBeforeExamples < ::RuboCop::Cop::RSpec::Base
   # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/hooks_before_examples.rb:31
   def example_or_group?(param0 = T.unsafe(nil)); end
 
-  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/hooks_before_examples.rb:41
+  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/hooks_before_examples.rb:45
   def on_block(node); end
 
-  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/hooks_before_examples.rb:48
+  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/hooks_before_examples.rb:52
   def on_itblock(node); end
 
-  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/hooks_before_examples.rb:47
+  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/hooks_before_examples.rb:51
   def on_numblock(node); end
 
   private
 
-  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/hooks_before_examples.rb:74
+  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/hooks_before_examples.rb:78
   def autocorrect(corrector, node, first_example); end
 
-  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/hooks_before_examples.rb:56
+  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/hooks_before_examples.rb:60
   def check_hooks(node); end
 
-  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/hooks_before_examples.rb:70
+  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/hooks_before_examples.rb:74
   def find_first_example(node); end
 
-  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/hooks_before_examples.rb:52
+  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/hooks_before_examples.rb:56
   def multiline_block?(block); end
+
+  class << self
+    # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/hooks_before_examples.rb:41
+    def autocorrect_incompatible_with; end
+  end
 end
 
 # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/hooks_before_examples.rb:28
@@ -3224,10 +3244,16 @@ RuboCop::Cop::RSpec::InstanceSpy::MSG = T.let(T.unsafe(nil), String)
 
 # Checks for instance variable usage in specs.
 #
+# Only code that runs on the example is checked: examples, hooks,
+# `let` and `subject` blocks, and instance methods defined in an example
+# group.
+# Instance variables elsewhere, such as in an anonymous controller
+# defined with `controller do`, belong to another object.
+#
 # This cop can be configured with the option `AssignmentOnly` which
 # will configure the cop to only register offenses on instance
 # variable usage if the instance variable is also assigned within
-# the spec
+# the spec.
 #
 # @example
 #   # bad
@@ -3240,6 +3266,15 @@ RuboCop::Cop::RSpec::InstanceSpy::MSG = T.let(T.unsafe(nil), String)
 #   describe MyClass do
 #     let(:foo) { [] }
 #     it { expect(foo).to be_empty }
+#   end
+#
+#   # good
+#   describe MyController do
+#     controller do
+#       def index
+#         render json: @resource
+#       end
+#     end
 #   end
 #
 # @example with AssignmentOnly configuration
@@ -3264,38 +3299,56 @@ RuboCop::Cop::RSpec::InstanceSpy::MSG = T.let(T.unsafe(nil), String)
 #     it { expect(foo).to be_empty }
 #   end
 #
-# pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/instance_variable.rb:48
+# pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/instance_variable.rb:63
 class RuboCop::Cop::RSpec::InstanceVariable < ::RuboCop::Cop::RSpec::Base
   include ::RuboCop::Cop::RSpec::TopLevelGroup
 
-  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/instance_variable.rb:65
-  def custom_matcher?(param0 = T.unsafe(nil)); end
+  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/instance_variable.rb:87
+  def class_scope?(param0 = T.unsafe(nil)); end
 
-  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/instance_variable.rb:55
-  def dynamic_class?(param0 = T.unsafe(nil)); end
-
-  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/instance_variable.rb:76
-  def ivar_assigned?(param0, param1); end
-
-  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/instance_variable.rb:73
-  def ivar_usage(param0); end
+  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/instance_variable.rb:70
+  def example_context?(param0 = T.unsafe(nil)); end
 
   # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/instance_variable.rb:78
-  def on_top_level_group(node); end
+  def example_group_block?(param0 = T.unsafe(nil)); end
 
-  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/instance_variable.rb:60
-  def reopened_class?(param0 = T.unsafe(nil)); end
+  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/instance_variable.rb:98
+  def ivar_assigned?(param0, param1); end
+
+  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/instance_variable.rb:95
+  def ivar_usage(param0); end
+
+  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/instance_variable.rb:100
+  def on_top_level_group(node); end
 
   private
 
-  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/instance_variable.rb:96
+  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/instance_variable.rb:139
   def assignment_only?; end
 
-  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/instance_variable.rb:89
-  def valid_usage?(node); end
+  # A block with one statement has that statement as its body. With
+  # several statements, its body is a `begin` node whose parent is the
+  # block.
+  #
+  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/instance_variable.rb:135
+  def enclosing_block(node); end
+
+  # Only methods defined directly in an example group run on the
+  # example. Methods in `controller do`, `Class.new do`, `class Dummy`
+  # etc. belong to another object.
+  #
+  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/instance_variable.rb:127
+  def example_group_method?(def_node); end
+
+  # Whether the ivar is in code that runs in the scope of an example:
+  # examples, hooks, `let` and `subject` blocks, and methods defined in an
+  # example group.
+  #
+  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/instance_variable.rb:114
+  def in_example_scope?(ivar); end
 end
 
-# pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/instance_variable.rb:51
+# pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/instance_variable.rb:66
 RuboCop::Cop::RSpec::InstanceVariable::MSG = T.let(T.unsafe(nil), String)
 
 # Check for `specify` with `is_expected` and one-liner expectations.
@@ -4230,43 +4283,43 @@ class RuboCop::Cop::RSpec::MetadataStyle < ::RuboCop::Cop::RSpec::Base
   # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/metadata_style.rb:66
   def autocorrect_symbol(corrector, node); end
 
-  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/metadata_style.rb:73
+  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/metadata_style.rb:77
   def bad_metadata_pair?(node); end
 
-  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/metadata_style.rb:77
+  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/metadata_style.rb:81
   def bad_metadata_symbol?(_node); end
 
-  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/metadata_style.rb:81
+  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/metadata_style.rb:85
   def format_symbol_to_pair_source(node); end
 
-  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/metadata_style.rb:85
+  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/metadata_style.rb:89
   def insert_pair(corrector, node); end
 
-  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/metadata_style.rb:96
+  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/metadata_style.rb:100
   def insert_pair_as_last_argument(corrector, node); end
 
-  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/metadata_style.rb:105
+  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/metadata_style.rb:107
   def insert_pair_to_empty_hash_metadata(corrector, node, hash_node); end
 
-  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/metadata_style.rb:112
+  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/metadata_style.rb:114
   def insert_pair_to_non_empty_hash_metadata(corrector, node, hash_node); end
 
-  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/metadata_style.rb:119
+  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/metadata_style.rb:121
   def insert_symbol(corrector, node); end
 
-  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/metadata_style.rb:126
+  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/metadata_style.rb:128
   def message_for_style; end
 
-  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/metadata_style.rb:133
+  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/metadata_style.rb:135
   def on_metadata_pair(node); end
 
-  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/metadata_style.rb:141
+  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/metadata_style.rb:143
   def on_metadata_symbol(node); end
 
-  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/metadata_style.rb:149
+  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/metadata_style.rb:151
   def remove_pair(corrector, node); end
 
-  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/metadata_style.rb:159
+  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/metadata_style.rb:161
   def remove_pair_preceding(corrector, node); end
 end
 
@@ -4567,16 +4620,19 @@ class RuboCop::Cop::RSpec::MultipleMemoizedHelpers < ::RuboCop::Cop::RSpec::Base
   # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/multiple_memoized_helpers.rb:109
   def all_helpers(node); end
 
-  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/multiple_memoized_helpers.rb:139
+  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/multiple_memoized_helpers.rb:143
   def allow_subject?; end
 
   # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/multiple_memoized_helpers.rb:114
   def helpers(node); end
 
-  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/multiple_memoized_helpers.rb:135
+  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/multiple_memoized_helpers.rb:139
   def max; end
 
   # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/multiple_memoized_helpers.rb:125
+  def variable_name(node); end
+
+  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/multiple_memoized_helpers.rb:129
   def variable_nodes(node); end
 end
 
@@ -5521,15 +5577,15 @@ class RuboCop::Cop::RSpec::ReceiveNever < ::RuboCop::Cop::RSpec::Base
   # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/receive_never.rb:30
   def method_on_stub?(param0); end
 
-  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/receive_never.rb:43
+  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/receive_never.rb:42
   def on_send(node); end
 
   private
 
-  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/receive_never.rb:60
+  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/receive_never.rb:59
   def autocorrect(corrector, node); end
 
-  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/receive_never.rb:54
+  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/receive_never.rb:53
   def used_with_expect?(node); end
 end
 
@@ -5585,6 +5641,10 @@ RuboCop::Cop::RSpec::RedundantAround::RESTRICT_ON_SEND = T.let(T.unsafe(nil), Ar
 
 # Checks for redundant predicate matcher.
 #
+# The cop reports `be_match` but does not autocorrect it. The predicate
+# calls `match?` on the actual value, whereas `match` can succeed on
+# equality without calling `match?`.
+#
 # @example
 #   # bad
 #   expect(foo).to be_exist(bar)
@@ -5596,29 +5656,29 @@ RuboCop::Cop::RSpec::RedundantAround::RESTRICT_ON_SEND = T.let(T.unsafe(nil), Ar
 #   expect(foo).not_to include(bar)
 #   expect(foo).to all be(bar)
 #
-# pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/redundant_predicate_matcher.rb:19
+# pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/redundant_predicate_matcher.rb:23
 class RuboCop::Cop::RSpec::RedundantPredicateMatcher < ::RuboCop::Cop::RSpec::Base
   extend ::RuboCop::Cop::AutoCorrector
 
-  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/redundant_predicate_matcher.rb:28
+  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/redundant_predicate_matcher.rb:32
   def on_send(node); end
 
   private
 
-  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/redundant_predicate_matcher.rb:44
+  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/redundant_predicate_matcher.rb:48
   def message(bad_method, good_method); end
 
-  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/redundant_predicate_matcher.rb:48
+  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/redundant_predicate_matcher.rb:52
   def replaceable_arguments?(node); end
 
-  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/redundant_predicate_matcher.rb:56
+  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/redundant_predicate_matcher.rb:60
   def replaced_method_name(method_name); end
 end
 
-# pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/redundant_predicate_matcher.rb:22
+# pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/redundant_predicate_matcher.rb:26
 RuboCop::Cop::RSpec::RedundantPredicateMatcher::MSG = T.let(T.unsafe(nil), String)
 
-# pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/redundant_predicate_matcher.rb:23
+# pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/redundant_predicate_matcher.rb:27
 RuboCop::Cop::RSpec::RedundantPredicateMatcher::RESTRICT_ON_SEND = T.let(T.unsafe(nil), Array)
 
 # Checks that `remove_const` is not used in specs.
@@ -5895,6 +5955,9 @@ RuboCop::Cop::RSpec::RepeatedExampleGroupDescription::MSG = T.let(T.unsafe(nil),
 
 # Check for repeated include of shared examples.
 #
+# Shared examples with the same arguments are also compared when they
+# customize the examples with identical blocks.
+#
 # @example
 #   # bad
 #   describe 'foo' do
@@ -5912,6 +5975,12 @@ RuboCop::Cop::RSpec::RepeatedExampleGroupDescription::MSG = T.let(T.unsafe(nil),
 #   context 'foo' do
 #     it_should_behave_like 'a duck'
 #     it_should_behave_like 'a duck'
+#   end
+#
+#   # bad
+#   describe 'foo' do
+#     it_behaves_like('a duck') { let(:color) { :green } }
+#     it_behaves_like('a duck') { let(:color) { :green } }
 #   end
 #
 #   # good
@@ -5935,38 +6004,29 @@ RuboCop::Cop::RSpec::RepeatedExampleGroupDescription::MSG = T.let(T.unsafe(nil),
 #     it_should_behave_like 'a goose'
 #   end
 #
-# pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/repeated_include_example.rb:48
+# pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/repeated_include_example.rb:57
 class RuboCop::Cop::RSpec::RepeatedIncludeExample < ::RuboCop::Cop::RSpec::Base
   include ::RuboCop::Cop::RSpec::RepeatedItems
 
-  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/repeated_include_example.rb:60
-  def include_examples?(param0 = T.unsafe(nil)); end
-
-  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/repeated_include_example.rb:67
-  def on_begin(node); end
-
-  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/repeated_include_example.rb:55
-  def several_include_examples?(param0 = T.unsafe(nil)); end
-
   # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/repeated_include_example.rb:64
-  def shared_examples_name(param0 = T.unsafe(nil)); end
+  def include_call(param0 = T.unsafe(nil)); end
+
+  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/repeated_include_example.rb:68
+  def on_begin(node); end
 
   private
 
-  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/repeated_include_example.rb:87
-  def literal_include_examples?(node); end
-
-  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/repeated_include_example.rb:96
+  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/repeated_include_example.rb:90
   def message(item, repeats); end
 
-  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/repeated_include_example.rb:77
-  def repeated_include_examples(node); end
+  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/repeated_include_example.rb:78
+  def repeated_groups(node); end
 
-  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/repeated_include_example.rb:92
-  def signature_keys(item); end
+  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/repeated_include_example.rb:86
+  def signature(call); end
 end
 
-# pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/repeated_include_example.rb:51
+# pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/repeated_include_example.rb:60
 RuboCop::Cop::RSpec::RepeatedIncludeExample::MSG = T.let(T.unsafe(nil), String)
 
 # Helps find repeated items in a collection
@@ -6064,125 +6124,132 @@ RuboCop::Cop::RSpec::RepeatedSubjectCall::MSG = T.let(T.unsafe(nil), String)
 #
 # This cop can be configured using the `EnforcedStyle` option
 #
+# The cop checks both `allow` and `expect`. When configuring a response,
+# prefer `allow` (see `RSpec/StubbedMock`).
+#
+# `receive_messages` calls are ignored. The hash form of
+# `receive_message_chain`, e.g. `receive_message_chain(:bar, baz: 42)`,
+# is accepted and not reported.
+#
 # @example `EnforcedStyle: and_return` (default)
 #   # bad
 #   allow(Foo).to receive(:bar) { "baz" }
-#   expect(Foo).to receive(:bar) { "baz" }
+#   allow(Foo).to receive_message_chain(:bar, :baz) { "qux" }
 #
 #   # good
 #   allow(Foo).to receive(:bar).and_return("baz")
-#   expect(Foo).to receive(:bar).and_return("baz")
+#   allow(Foo).to receive_message_chain(:bar, :baz).and_return("qux")
 #   # also good as the returned value is dynamic
 #   allow(Foo).to receive(:bar) { bar.baz }
 #
 # @example `EnforcedStyle: block`
 #   # bad
 #   allow(Foo).to receive(:bar).and_return("baz")
-#   expect(Foo).to receive(:bar).and_return("baz")
+#   allow(Foo).to receive_message_chain(:bar, :baz).and_return("qux")
 #
 #   # good
 #   allow(Foo).to receive(:bar) { "baz" }
-#   expect(Foo).to receive(:bar) { "baz" }
+#   allow(Foo).to receive_message_chain(:bar, :baz) { "qux" }
 #   # also good as the returned value is dynamic
 #   allow(Foo).to receive(:bar).and_return(bar.baz)
 #
-# pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/return_from_stub.rb:36
+# pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/return_from_stub.rb:43
 class RuboCop::Cop::RSpec::ReturnFromStub < ::RuboCop::Cop::RSpec::Base
   include ::RuboCop::Cop::ConfigurableEnforcedStyle
   extend ::RuboCop::Cop::AutoCorrector
 
-  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/return_from_stub.rb:51
+  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/return_from_stub.rb:60
   def and_return_value(param0); end
 
-  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/return_from_stub.rb:45
+  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/return_from_stub.rb:52
   def contains_stub?(param0); end
 
-  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/return_from_stub.rb:62
+  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/return_from_stub.rb:71
   def on_block(node); end
 
-  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/return_from_stub.rb:55
+  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/return_from_stub.rb:64
   def on_send(node); end
 
-  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/return_from_stub.rb:48
+  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/return_from_stub.rb:57
   def stub_with_block?(param0 = T.unsafe(nil)); end
 
   private
 
-  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/return_from_stub.rb:71
+  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/return_from_stub.rb:80
   def check_and_return_call(node); end
 
-  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/return_from_stub.rb:81
+  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/return_from_stub.rb:90
   def check_block_body(block); end
 
-  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/return_from_stub.rb:90
+  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/return_from_stub.rb:99
   def dynamic?(node); end
 end
 
-# pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/return_from_stub.rb:95
+# pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/return_from_stub.rb:104
 class RuboCop::Cop::RSpec::ReturnFromStub::AndReturnCallCorrector
-  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/return_from_stub.rb:96
+  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/return_from_stub.rb:105
   def initialize(node); end
 
-  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/return_from_stub.rb:102
+  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/return_from_stub.rb:111
   def call(corrector); end
 
   private
 
-  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/return_from_stub.rb:111
+  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/return_from_stub.rb:120
   def arg; end
 
-  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/return_from_stub.rb:133
+  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/return_from_stub.rb:142
   def hash_without_braces?; end
 
-  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/return_from_stub.rb:113
+  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/return_from_stub.rb:122
   def heredoc?; end
 
-  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/return_from_stub.rb:111
+  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/return_from_stub.rb:120
   def node; end
 
-  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/return_from_stub.rb:117
+  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/return_from_stub.rb:126
   def range; end
 
-  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/return_from_stub.rb:111
+  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/return_from_stub.rb:120
   def receiver; end
 
-  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/return_from_stub.rb:125
+  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/return_from_stub.rb:134
   def replacement; end
 end
 
-# pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/return_from_stub.rb:139
+# pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/return_from_stub.rb:148
 class RuboCop::Cop::RSpec::ReturnFromStub::BlockBodyCorrector
-  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/return_from_stub.rb:140
+  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/return_from_stub.rb:149
   def initialize(block); end
 
-  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/return_from_stub.rb:146
+  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/return_from_stub.rb:155
   def call(corrector); end
 
   private
 
-  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/return_from_stub.rb:158
+  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/return_from_stub.rb:167
   def block; end
 
-  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/return_from_stub.rb:158
+  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/return_from_stub.rb:167
   def body; end
 
-  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/return_from_stub.rb:160
+  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/return_from_stub.rb:169
   def heredoc?; end
 
-  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/return_from_stub.rb:158
+  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/return_from_stub.rb:167
   def node; end
 end
 
-# pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/return_from_stub.rb:164
+# pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/return_from_stub.rb:173
 RuboCop::Cop::RSpec::ReturnFromStub::BlockBodyCorrector::NULL_BLOCK_BODY = T.let(T.unsafe(nil), T.untyped)
 
-# pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/return_from_stub.rb:40
+# pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/return_from_stub.rb:47
 RuboCop::Cop::RSpec::ReturnFromStub::MSG_AND_RETURN = T.let(T.unsafe(nil), String)
 
-# pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/return_from_stub.rb:41
+# pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/return_from_stub.rb:48
 RuboCop::Cop::RSpec::ReturnFromStub::MSG_BLOCK = T.let(T.unsafe(nil), String)
 
-# pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/return_from_stub.rb:42
+# pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/return_from_stub.rb:49
 RuboCop::Cop::RSpec::ReturnFromStub::RESTRICT_ON_SEND = T.let(T.unsafe(nil), Array)
 
 # Checks for let scattered across the example group.
@@ -6241,6 +6308,11 @@ RuboCop::Cop::RSpec::ScatteredLet::MSG = T.let(T.unsafe(nil), String)
 # as unifying them would typically make the code harder to read.
 # Hooks defined in class methods are also ignored.
 #
+# Autocorrection does not merge a hook into an earlier one when `let!`,
+# `subject!`, `include_context` or `include_examples` is used between
+# them, because these can define hooks as well and the merge would
+# change the order in which the setup runs.
+#
 # @example
 #   # bad
 #   describe Foo do
@@ -6270,29 +6342,49 @@ RuboCop::Cop::RSpec::ScatteredLet::MSG = T.let(T.unsafe(nil), String)
 #     end
 #   end
 #
-# pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/scattered_setup.rb:42
+# pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/scattered_setup.rb:47
 class RuboCop::Cop::RSpec::ScatteredSetup < ::RuboCop::Cop::RSpec::Base
   include ::RuboCop::Cop::RSpec::FinalEndLocation
   include ::RuboCop::Cop::RangeHelp
   include ::RuboCop::Cop::RSpec::RepeatedItems
   extend ::RuboCop::Cop::AutoCorrector
 
-  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/scattered_setup.rb:51
+  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/scattered_setup.rb:57
+  def direct_include?(param0 = T.unsafe(nil)); end
+
+  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/scattered_setup.rb:64
   def on_block(node); end
 
   private
 
-  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/scattered_setup.rb:86
+  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/scattered_setup.rb:99
   def autocorrect(corrector, first_occurrence, occurrence); end
 
-  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/scattered_setup.rb:78
+  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/scattered_setup.rb:122
+  def final_body_location(body); end
+
+  # `before { foo(<<~TEXT) }`, where the heredoc ends after the hook.
+  #
+  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/scattered_setup.rb:127
+  def heredoc_after_end?(hook); end
+
+  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/scattered_setup.rb:137
+  def let_bang?(node); end
+
+  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/scattered_setup.rb:91
   def lines_msg(numbers); end
 
-  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/scattered_setup.rb:67
+  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/scattered_setup.rb:113
+  def mergeable?(first_occurrence, occurrence); end
+
+  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/scattered_setup.rb:80
   def repeated_hooks(node); end
+
+  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/scattered_setup.rb:131
+  def setup_between?(first_occurrence, occurrence); end
 end
 
-# pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/scattered_setup.rb:48
+# pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/scattered_setup.rb:53
 RuboCop::Cop::RSpec::ScatteredSetup::MSG = T.let(T.unsafe(nil), String)
 
 # Checks for proper shared_context and shared_examples usage.
@@ -6522,50 +6614,51 @@ RuboCop::Cop::RSpec::SharedExamples::SymbolChecker::MSG = T.let(T.unsafe(nil), S
 #   allow(foo).to receive(:bar).and_return(42)
 #
 #   # also good
-#   allow(foo).to receive(:bar, :baz)
-#   allow(foo).to receive("bar.baz")
+#   allow(foo).to receive_message_chain(:bar, :baz).and_return(42)
 #
-# pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/single_argument_message_chain.rb:19
+# pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/single_argument_message_chain.rb:18
 class RuboCop::Cop::RSpec::SingleArgumentMessageChain < ::RuboCop::Cop::RSpec::Base
   extend ::RuboCop::Cop::AutoCorrector
 
-  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/single_argument_message_chain.rb:27
+  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/single_argument_message_chain.rb:28
   def message_chain(param0 = T.unsafe(nil)); end
 
-  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/single_argument_message_chain.rb:34
+  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/single_argument_message_chain.rb:35
   def on_send(node); end
 
-  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/single_argument_message_chain.rb:32
+  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/single_argument_message_chain.rb:33
   def single_key_hash?(param0 = T.unsafe(nil)); end
 
   private
 
-  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/single_argument_message_chain.rb:49
+  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/single_argument_message_chain.rb:57
   def autocorrect(corrector, node, method, arg); end
 
-  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/single_argument_message_chain.rb:76
-  def autocorrect_array_arg(corrector, arg); end
+  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/single_argument_message_chain.rb:78
+  def autocorrect_hash_arg(corrector, node, arg); end
 
-  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/single_argument_message_chain.rb:69
-  def autocorrect_hash_arg(corrector, arg); end
-
-  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/single_argument_message_chain.rb:82
-  def key_to_arg(node); end
+  # A message that is not a literal may be a chain, too.
+  #
+  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/single_argument_message_chain.rb:74
+  def chain?(message); end
 
   # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/single_argument_message_chain.rb:86
+  def key_to_arg(node); end
+
+  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/single_argument_message_chain.rb:90
   def replacement(method); end
 
-  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/single_argument_message_chain.rb:65
-  def single_element_array?(node); end
-
-  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/single_argument_message_chain.rb:55
+  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/single_argument_message_chain.rb:62
   def valid_usage?(node); end
 end
 
-# pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/single_argument_message_chain.rb:22
+# pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/single_argument_message_chain.rb:23
+RuboCop::Cop::RSpec::SingleArgumentMessageChain::ARRAY_MSG = T.let(T.unsafe(nil), String)
+
+# pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/single_argument_message_chain.rb:21
 RuboCop::Cop::RSpec::SingleArgumentMessageChain::MSG = T.let(T.unsafe(nil), String)
 
-# pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/single_argument_message_chain.rb:24
+# pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/single_argument_message_chain.rb:25
 RuboCop::Cop::RSpec::SingleArgumentMessageChain::RESTRICT_ON_SEND = T.let(T.unsafe(nil), Array)
 
 # Checks for passing a block to `skip` within examples.
@@ -7197,10 +7290,10 @@ class RuboCop::Cop::RSpec::VariableDefinition < ::RuboCop::Cop::RSpec::Base
 
   private
 
-  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/variable_definition.rb:50
+  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/variable_definition.rb:51
   def correct_variable(variable); end
 
-  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/variable_definition.rb:61
+  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/variable_definition.rb:62
   def style_offense?(variable); end
 end
 
@@ -7256,7 +7349,7 @@ class RuboCop::Cop::RSpec::VariableName < ::RuboCop::Cop::RSpec::Base
 
   private
 
-  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/variable_name.rb:61
+  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/variable_name.rb:62
   def message(style); end
 end
 
@@ -7294,20 +7387,23 @@ RuboCop::Cop::RSpec::VariableName::MSG = T.let(T.unsafe(nil), String)
 class RuboCop::Cop::RSpec::VerifiedDoubleReference < ::RuboCop::Cop::RSpec::Base
   extend ::RuboCop::Cop::AutoCorrector
 
-  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/verified_double_reference.rb:66
+  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/verified_double_reference.rb:70
   def autocorrect(corrector, node); end
 
-  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/verified_double_reference.rb:58
+  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/verified_double_reference.rb:60
   def on_send(node); end
 
-  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/verified_double_reference.rb:50
+  # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/verified_double_reference.rb:52
   def verified_double(param0 = T.unsafe(nil)); end
 end
+
+# pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/verified_double_reference.rb:38
+RuboCop::Cop::RSpec::VerifiedDoubleReference::CONSTANT_NAME = T.let(T.unsafe(nil), Regexp)
 
 # pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/verified_double_reference.rb:35
 RuboCop::Cop::RSpec::VerifiedDoubleReference::MSG = T.let(T.unsafe(nil), String)
 
-# pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/verified_double_reference.rb:38
+# pkg:gem/rubocop-rspec#lib/rubocop/cop/rspec/verified_double_reference.rb:40
 RuboCop::Cop::RSpec::VerifiedDoubleReference::RESTRICT_ON_SEND = T.let(T.unsafe(nil), Set)
 
 # Prefer using verifying doubles over normal doubles.

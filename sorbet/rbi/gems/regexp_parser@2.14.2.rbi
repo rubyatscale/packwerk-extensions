@@ -21,7 +21,7 @@ class Regexp::Expression::Alternation < ::Regexp::Expression::SequenceOperation
   # pkg:gem/regexp_parser#lib/regexp_parser/expression/methods/human_name.rb:11
   def human_name; end
 
-  # pkg:gem/regexp_parser#lib/regexp_parser/expression/methods/match_length.rb:132
+  # pkg:gem/regexp_parser#lib/regexp_parser/expression/methods/match_length.rb:135
   def match_length; end
 end
 
@@ -47,7 +47,7 @@ Regexp::Expression::Anchor::BOS = Regexp::Expression::Anchor::BeginningOfString
 
 # pkg:gem/regexp_parser#lib/regexp_parser/expression/classes/anchor.rb:5
 class Regexp::Expression::Anchor::Base < ::Regexp::Expression::Base
-  # pkg:gem/regexp_parser#lib/regexp_parser/expression/methods/match_length.rb:149
+  # pkg:gem/regexp_parser#lib/regexp_parser/expression/methods/match_length.rb:152
   def match_length; end
 end
 
@@ -116,7 +116,7 @@ module Regexp::Expression::Assertion; end
 
 # pkg:gem/regexp_parser#lib/regexp_parser/expression/classes/group.rb:55
 class Regexp::Expression::Assertion::Base < ::Regexp::Expression::Group::Base
-  # pkg:gem/regexp_parser#lib/regexp_parser/expression/methods/match_length.rb:149
+  # pkg:gem/regexp_parser#lib/regexp_parser/expression/methods/match_length.rb:152
   def match_length; end
 end
 
@@ -152,7 +152,7 @@ end
 
 # alias for symmetry between token symbol and Expression class name
 #
-# pkg:gem/regexp_parser#lib/regexp_parser/expression/classes/backreference.rb:57
+# pkg:gem/regexp_parser#lib/regexp_parser/expression/classes/backreference.rb:54
 Regexp::Expression::Backref = Regexp::Expression::Backreference
 
 # pkg:gem/regexp_parser#lib/regexp_parser/expression/classes/backreference.rb:4
@@ -160,7 +160,7 @@ module Regexp::Expression::Backreference; end
 
 # pkg:gem/regexp_parser#lib/regexp_parser/expression/classes/backreference.rb:5
 class Regexp::Expression::Backreference::Base < ::Regexp::Expression::Base
-  # pkg:gem/regexp_parser#lib/regexp_parser/expression/methods/match_length.rb:157
+  # pkg:gem/regexp_parser#lib/regexp_parser/expression/methods/match_length.rb:160
   def match_length; end
 
   class << self
@@ -169,84 +169,84 @@ class Regexp::Expression::Backreference::Base < ::Regexp::Expression::Base
   end
 end
 
-# pkg:gem/regexp_parser#lib/regexp_parser/expression/classes/backreference.rb:17
+# pkg:gem/regexp_parser#lib/regexp_parser/expression/classes/backreference.rb:14
 class Regexp::Expression::Backreference::Name < ::Regexp::Expression::Backreference::Base
-  # pkg:gem/regexp_parser#lib/regexp_parser/expression/classes/backreference.rb:21
-  def initialize(token, options = T.unsafe(nil)); end
-
   # pkg:gem/regexp_parser#lib/regexp_parser/expression/methods/human_name.rb:25
   def human_name; end
 
   # pkg:gem/regexp_parser#lib/regexp_parser/expression/classes/backreference.rb:18
   def name; end
 
-  # pkg:gem/regexp_parser#lib/regexp_parser/expression/classes/backreference.rb:19
+  # pkg:gem/regexp_parser#lib/regexp_parser/expression/classes/backreference.rb:15
   def reference; end
 end
 
-# pkg:gem/regexp_parser#lib/regexp_parser/expression/classes/backreference.rb:33
+# pkg:gem/regexp_parser#lib/regexp_parser/expression/classes/backreference.rb:27
 class Regexp::Expression::Backreference::NameCall < ::Regexp::Expression::Backreference::Name
   # pkg:gem/regexp_parser#lib/regexp_parser/expression/methods/human_name.rb:26
   def human_name; end
 end
 
-# pkg:gem/regexp_parser#lib/regexp_parser/expression/classes/backreference.rb:45
+# pkg:gem/regexp_parser#lib/regexp_parser/expression/classes/backreference.rb:41
 class Regexp::Expression::Backreference::NameRecursionLevel < ::Regexp::Expression::Backreference::Name
-  # pkg:gem/regexp_parser#lib/regexp_parser/expression/classes/backreference.rb:48
-  def initialize(token, options = T.unsafe(nil)); end
+  # pkg:gem/regexp_parser#lib/regexp_parser/expression/classes/backreference.rb:45
+  def name; end
 
-  # pkg:gem/regexp_parser#lib/regexp_parser/expression/classes/backreference.rb:46
+  # pkg:gem/regexp_parser#lib/regexp_parser/expression/classes/backreference.rb:47
   def recursion_level; end
+
+  # pkg:gem/regexp_parser#lib/regexp_parser/expression/classes/backreference.rb:42
+  def reference; end
 end
 
 # pkg:gem/regexp_parser#lib/regexp_parser/expression/classes/backreference.rb:7
 class Regexp::Expression::Backreference::Number < ::Regexp::Expression::Backreference::Base
-  # pkg:gem/regexp_parser#lib/regexp_parser/expression/classes/backreference.rb:11
-  def initialize(token, options = T.unsafe(nil)); end
-
   # pkg:gem/regexp_parser#lib/regexp_parser/expression/methods/human_name.rb:27
   def human_name; end
 
-  # pkg:gem/regexp_parser#lib/regexp_parser/expression/classes/backreference.rb:8
+  # pkg:gem/regexp_parser#lib/regexp_parser/expression/classes/backreference.rb:11
   def number; end
 
-  # pkg:gem/regexp_parser#lib/regexp_parser/expression/classes/backreference.rb:9
+  # pkg:gem/regexp_parser#lib/regexp_parser/expression/classes/backreference.rb:8
   def reference; end
 end
 
-# pkg:gem/regexp_parser#lib/regexp_parser/expression/classes/backreference.rb:32
+# pkg:gem/regexp_parser#lib/regexp_parser/expression/classes/backreference.rb:26
 class Regexp::Expression::Backreference::NumberCall < ::Regexp::Expression::Backreference::Number
   # pkg:gem/regexp_parser#lib/regexp_parser/expression/methods/human_name.rb:29
   def human_name; end
 end
 
-# pkg:gem/regexp_parser#lib/regexp_parser/expression/classes/backreference.rb:34
+# pkg:gem/regexp_parser#lib/regexp_parser/expression/classes/backreference.rb:28
 class Regexp::Expression::Backreference::NumberCallRelative < ::Regexp::Expression::Backreference::NumberRelative
   # pkg:gem/regexp_parser#lib/regexp_parser/expression/methods/human_name.rb:30
   def human_name; end
 end
 
-# pkg:gem/regexp_parser#lib/regexp_parser/expression/classes/backreference.rb:36
+# pkg:gem/regexp_parser#lib/regexp_parser/expression/classes/backreference.rb:30
 class Regexp::Expression::Backreference::NumberRecursionLevel < ::Regexp::Expression::Backreference::NumberRelative
-  # pkg:gem/regexp_parser#lib/regexp_parser/expression/classes/backreference.rb:39
-  def initialize(token, options = T.unsafe(nil)); end
+  # pkg:gem/regexp_parser#lib/regexp_parser/expression/classes/backreference.rb:34
+  def number; end
 
-  # pkg:gem/regexp_parser#lib/regexp_parser/expression/classes/backreference.rb:37
+  # pkg:gem/regexp_parser#lib/regexp_parser/expression/classes/backreference.rb:36
   def recursion_level; end
+
+  # pkg:gem/regexp_parser#lib/regexp_parser/expression/classes/backreference.rb:31
+  def reference; end
 end
 
-# pkg:gem/regexp_parser#lib/regexp_parser/expression/classes/backreference.rb:27
+# pkg:gem/regexp_parser#lib/regexp_parser/expression/classes/backreference.rb:21
 class Regexp::Expression::Backreference::NumberRelative < ::Regexp::Expression::Backreference::Number
-  # pkg:gem/regexp_parser#lib/regexp_parser/expression/classes/backreference.rb:28
+  # pkg:gem/regexp_parser#lib/regexp_parser/expression/classes/backreference.rb:22
   def effective_number; end
 
-  # pkg:gem/regexp_parser#lib/regexp_parser/expression/classes/backreference.rb:28
+  # pkg:gem/regexp_parser#lib/regexp_parser/expression/classes/backreference.rb:22
   def effective_number=(_arg0); end
 
   # pkg:gem/regexp_parser#lib/regexp_parser/expression/methods/human_name.rb:28
   def human_name; end
 
-  # pkg:gem/regexp_parser#lib/regexp_parser/expression/classes/backreference.rb:29
+  # pkg:gem/regexp_parser#lib/regexp_parser/expression/classes/backreference.rb:23
   def reference; end
 end
 
@@ -511,7 +511,7 @@ class Regexp::Expression::CharacterSet < ::Regexp::Expression::Subexpression
   # pkg:gem/regexp_parser#lib/regexp_parser/expression/classes/character_set.rb:6
   def closed?; end
 
-  # pkg:gem/regexp_parser#lib/regexp_parser/expression/methods/match_length.rb:99
+  # pkg:gem/regexp_parser#lib/regexp_parser/expression/methods/match_length.rb:102
   def match_length; end
 
   # pkg:gem/regexp_parser#lib/regexp_parser/expression/classes/character_set.rb:14
@@ -535,7 +535,7 @@ class Regexp::Expression::CharacterSet::IntersectedSequence < ::Regexp::Expressi
   # pkg:gem/regexp_parser#lib/regexp_parser/expression/methods/human_name.rb:31
   def human_name; end
 
-  # pkg:gem/regexp_parser#lib/regexp_parser/expression/methods/match_length.rb:99
+  # pkg:gem/regexp_parser#lib/regexp_parser/expression/methods/match_length.rb:102
   def match_length; end
 end
 
@@ -544,7 +544,7 @@ class Regexp::Expression::CharacterSet::Intersection < ::Regexp::Expression::Seq
   # pkg:gem/regexp_parser#lib/regexp_parser/expression/methods/human_name.rb:32
   def human_name; end
 
-  # pkg:gem/regexp_parser#lib/regexp_parser/expression/methods/match_length.rb:99
+  # pkg:gem/regexp_parser#lib/regexp_parser/expression/methods/match_length.rb:102
   def match_length; end
 end
 
@@ -562,7 +562,7 @@ class Regexp::Expression::CharacterSet::Range < ::Regexp::Expression::Subexpress
   # pkg:gem/regexp_parser#lib/regexp_parser/expression/methods/human_name.rb:33
   def human_name; end
 
-  # pkg:gem/regexp_parser#lib/regexp_parser/expression/methods/match_length.rb:99
+  # pkg:gem/regexp_parser#lib/regexp_parser/expression/methods/match_length.rb:102
   def match_length; end
 
   # pkg:gem/regexp_parser#lib/regexp_parser/expression/methods/parts.rb:18
@@ -583,7 +583,7 @@ end
 
 # pkg:gem/regexp_parser#lib/regexp_parser/expression/classes/character_type.rb:5
 class Regexp::Expression::CharacterType::Base < ::Regexp::Expression::Base
-  # pkg:gem/regexp_parser#lib/regexp_parser/expression/methods/match_length.rb:99
+  # pkg:gem/regexp_parser#lib/regexp_parser/expression/methods/match_length.rb:102
   def match_length; end
 
   # pkg:gem/regexp_parser#lib/regexp_parser/expression/methods/negative.rb:19
@@ -634,7 +634,7 @@ end
 # pkg:gem/regexp_parser#lib/regexp_parser/expression/classes/conditional.rb:4
 module Regexp::Expression::Conditional; end
 
-# pkg:gem/regexp_parser#lib/regexp_parser/expression/classes/conditional.rb:20
+# pkg:gem/regexp_parser#lib/regexp_parser/expression/classes/conditional.rb:31
 class Regexp::Expression::Conditional::Branch < ::Regexp::Expression::Sequence
   # pkg:gem/regexp_parser#lib/regexp_parser/expression/methods/human_name.rb:36
   def human_name; end
@@ -645,8 +645,11 @@ class Regexp::Expression::Conditional::Condition < ::Regexp::Expression::Base
   # pkg:gem/regexp_parser#lib/regexp_parser/expression/methods/human_name.rb:37
   def human_name; end
 
-  # pkg:gem/regexp_parser#lib/regexp_parser/expression/methods/match_length.rb:149
+  # pkg:gem/regexp_parser#lib/regexp_parser/expression/methods/match_length.rb:152
   def match_length; end
+
+  # pkg:gem/regexp_parser#lib/regexp_parser/expression/classes/conditional.rb:19
+  def recursion_level; end
 
   # Name or number of the referenced capturing group that determines state.
   # Returns a String if reference is by name, Integer if by number.
@@ -654,42 +657,47 @@ class Regexp::Expression::Conditional::Condition < ::Regexp::Expression::Base
   # pkg:gem/regexp_parser#lib/regexp_parser/expression/classes/conditional.rb:14
   def reference; end
 
+  private
+
+  # pkg:gem/regexp_parser#lib/regexp_parser/expression/classes/conditional.rb:26
+  def reference_text; end
+
   class << self
     # pkg:gem/regexp_parser#lib/regexp_parser/expression/methods/tests.rb:159
     def referential?; end
   end
 end
 
-# pkg:gem/regexp_parser#lib/regexp_parser/expression/classes/conditional.rb:22
+# pkg:gem/regexp_parser#lib/regexp_parser/expression/classes/conditional.rb:33
 class Regexp::Expression::Conditional::Expression < ::Regexp::Expression::Subexpression
-  # pkg:gem/regexp_parser#lib/regexp_parser/expression/classes/conditional.rb:23
+  # pkg:gem/regexp_parser#lib/regexp_parser/expression/classes/conditional.rb:34
   def <<(exp); end
 
-  # pkg:gem/regexp_parser#lib/regexp_parser/expression/classes/conditional.rb:27
+  # pkg:gem/regexp_parser#lib/regexp_parser/expression/classes/conditional.rb:38
   def add_sequence(active_opts = T.unsafe(nil), params = T.unsafe(nil)); end
 
-  # pkg:gem/regexp_parser#lib/regexp_parser/expression/classes/conditional.rb:32
+  # pkg:gem/regexp_parser#lib/regexp_parser/expression/classes/conditional.rb:43
   def branch(active_opts = T.unsafe(nil), params = T.unsafe(nil)); end
 
-  # pkg:gem/regexp_parser#lib/regexp_parser/expression/classes/conditional.rb:44
+  # pkg:gem/regexp_parser#lib/regexp_parser/expression/classes/conditional.rb:55
   def branches; end
 
-  # pkg:gem/regexp_parser#lib/regexp_parser/expression/classes/conditional.rb:40
+  # pkg:gem/regexp_parser#lib/regexp_parser/expression/classes/conditional.rb:51
   def condition; end
 
-  # pkg:gem/regexp_parser#lib/regexp_parser/expression/classes/conditional.rb:34
+  # pkg:gem/regexp_parser#lib/regexp_parser/expression/classes/conditional.rb:45
   def condition=(exp); end
 
   # pkg:gem/regexp_parser#lib/regexp_parser/expression/methods/human_name.rb:38
   def human_name; end
 
-  # pkg:gem/regexp_parser#lib/regexp_parser/expression/methods/match_length.rb:132
+  # pkg:gem/regexp_parser#lib/regexp_parser/expression/methods/match_length.rb:135
   def match_length; end
 
   # pkg:gem/regexp_parser#lib/regexp_parser/expression/methods/parts.rb:19
   def parts; end
 
-  # pkg:gem/regexp_parser#lib/regexp_parser/expression/classes/conditional.rb:48
+  # pkg:gem/regexp_parser#lib/regexp_parser/expression/classes/conditional.rb:59
   def reference; end
 
   class << self
@@ -744,7 +752,7 @@ class Regexp::Expression::EscapeSequence::Base < ::Regexp::Expression::Base
   # pkg:gem/regexp_parser#lib/regexp_parser/expression/methods/escape_sequence_char.rb:4
   def char; end
 
-  # pkg:gem/regexp_parser#lib/regexp_parser/expression/methods/match_length.rb:99
+  # pkg:gem/regexp_parser#lib/regexp_parser/expression/methods/match_length.rb:102
   def match_length; end
 end
 
@@ -780,7 +788,7 @@ class Regexp::Expression::EscapeSequence::CodepointList < ::Regexp::Expression::
   # pkg:gem/regexp_parser#lib/regexp_parser/expression/methods/escape_sequence_codepoint.rb:40
   def codepoints; end
 
-  # pkg:gem/regexp_parser#lib/regexp_parser/expression/methods/match_length.rb:174
+  # pkg:gem/regexp_parser#lib/regexp_parser/expression/methods/match_length.rb:177
   def match_length; end
 end
 
@@ -880,7 +888,7 @@ end
 
 # pkg:gem/regexp_parser#lib/regexp_parser/expression/classes/free_space.rb:4
 class Regexp::Expression::FreeSpace < ::Regexp::Expression::Base
-  # pkg:gem/regexp_parser#lib/regexp_parser/expression/methods/match_length.rb:149
+  # pkg:gem/regexp_parser#lib/regexp_parser/expression/methods/match_length.rb:152
   def match_length; end
 
   # pkg:gem/regexp_parser#lib/regexp_parser/expression/classes/free_space.rb:5
@@ -900,7 +908,7 @@ module Regexp::Expression::Group; end
 #
 # pkg:gem/regexp_parser#lib/regexp_parser/expression/classes/group.rb:21
 class Regexp::Expression::Group::Absence < ::Regexp::Expression::Group::Base
-  # pkg:gem/regexp_parser#lib/regexp_parser/expression/methods/match_length.rb:182
+  # pkg:gem/regexp_parser#lib/regexp_parser/expression/methods/match_length.rb:185
   def match_length; end
 end
 
@@ -1009,7 +1017,7 @@ class Regexp::Expression::Keep::Mark < ::Regexp::Expression::Base
   # pkg:gem/regexp_parser#lib/regexp_parser/expression/methods/human_name.rb:41
   def human_name; end
 
-  # pkg:gem/regexp_parser#lib/regexp_parser/expression/methods/match_length.rb:149
+  # pkg:gem/regexp_parser#lib/regexp_parser/expression/methods/match_length.rb:152
   def match_length; end
 end
 
@@ -1018,11 +1026,11 @@ class Regexp::Expression::Literal < ::Regexp::Expression::Base
   # pkg:gem/regexp_parser#lib/regexp_parser/expression/methods/human_name.rb:42
   def human_name; end
 
-  # pkg:gem/regexp_parser#lib/regexp_parser/expression/methods/match_length.rb:107
+  # pkg:gem/regexp_parser#lib/regexp_parser/expression/methods/match_length.rb:110
   def match_length; end
 end
 
-# pkg:gem/regexp_parser#lib/regexp_parser/expression/methods/match_length.rb:87
+# pkg:gem/regexp_parser#lib/regexp_parser/expression/methods/match_length.rb:90
 Regexp::Expression::MatchLength = Regexp::MatchLength
 
 # pkg:gem/regexp_parser#lib/regexp_parser/expression/classes/posix_class.rb:12
@@ -1033,7 +1041,7 @@ Regexp::Expression::Nonproperty = Regexp::Expression::UnicodeProperty
 
 # pkg:gem/regexp_parser#lib/regexp_parser/expression/classes/posix_class.rb:4
 class Regexp::Expression::PosixClass < ::Regexp::Expression::Base
-  # pkg:gem/regexp_parser#lib/regexp_parser/expression/methods/match_length.rb:99
+  # pkg:gem/regexp_parser#lib/regexp_parser/expression/methods/match_length.rb:102
   def match_length; end
 
   # pkg:gem/regexp_parser#lib/regexp_parser/expression/classes/posix_class.rb:5
@@ -1560,7 +1568,7 @@ class Regexp::Expression::Subexpression < ::Regexp::Expression::Base
   # pkg:gem/regexp_parser#lib/regexp_parser/expression/subexpression.rb:28
   def index(*args, &block); end
 
-  # pkg:gem/regexp_parser#lib/regexp_parser/expression/methods/match_length.rb:120
+  # pkg:gem/regexp_parser#lib/regexp_parser/expression/methods/match_length.rb:123
   def inner_match_length; end
 
   # pkg:gem/regexp_parser#lib/regexp_parser/expression/subexpression.rb:28
@@ -1572,7 +1580,7 @@ class Regexp::Expression::Subexpression < ::Regexp::Expression::Base
   # pkg:gem/regexp_parser#lib/regexp_parser/expression/subexpression.rb:28
   def length(*args, &block); end
 
-  # pkg:gem/regexp_parser#lib/regexp_parser/expression/methods/match_length.rb:113
+  # pkg:gem/regexp_parser#lib/regexp_parser/expression/methods/match_length.rb:116
   def match_length; end
 
   # pkg:gem/regexp_parser#lib/regexp_parser/expression/methods/parts.rb:23
@@ -1659,7 +1667,7 @@ class Regexp::Expression::UnicodeProperty::Assigned < ::Regexp::Expression::Unic
 
 # pkg:gem/regexp_parser#lib/regexp_parser/expression/classes/unicode_property.rb:5
 class Regexp::Expression::UnicodeProperty::Base < ::Regexp::Expression::Base
-  # pkg:gem/regexp_parser#lib/regexp_parser/expression/methods/match_length.rb:99
+  # pkg:gem/regexp_parser#lib/regexp_parser/expression/methods/match_length.rb:102
   def match_length; end
 
   # pkg:gem/regexp_parser#lib/regexp_parser/expression/classes/unicode_property.rb:6
@@ -1946,7 +1954,7 @@ class Regexp::Lexer
   # pkg:gem/regexp_parser#lib/regexp_parser/lexer.rb:104
   def descend(type, token); end
 
-  # pkg:gem/regexp_parser#lib/regexp_parser/lexer.rb:164
+  # pkg:gem/regexp_parser#lib/regexp_parser/lexer.rb:166
   def merge_condition(current, last); end
 
   # pkg:gem/regexp_parser#lib/regexp_parser/lexer.rb:85
@@ -2019,7 +2027,7 @@ class Regexp::MatchLength
   # pkg:gem/regexp_parser#lib/regexp_parser/expression/methods/match_length.rb:42
   def include?(length); end
 
-  # pkg:gem/regexp_parser#lib/regexp_parser/expression/methods/match_length.rb:62
+  # pkg:gem/regexp_parser#lib/regexp_parser/expression/methods/match_length.rb:65
   def inspect; end
 
   # pkg:gem/regexp_parser#lib/regexp_parser/expression/methods/match_length.rb:54
@@ -2028,53 +2036,53 @@ class Regexp::MatchLength
   # pkg:gem/regexp_parser#lib/regexp_parser/expression/methods/match_length.rb:50
   def min; end
 
-  # pkg:gem/regexp_parser#lib/regexp_parser/expression/methods/match_length.rb:58
+  # pkg:gem/regexp_parser#lib/regexp_parser/expression/methods/match_length.rb:61
   def minmax; end
 
-  # pkg:gem/regexp_parser#lib/regexp_parser/expression/methods/match_length.rb:67
+  # pkg:gem/regexp_parser#lib/regexp_parser/expression/methods/match_length.rb:70
   def to_re; end
 
   private
 
-  # pkg:gem/regexp_parser#lib/regexp_parser/expression/methods/match_length.rb:73
+  # pkg:gem/regexp_parser#lib/regexp_parser/expression/methods/match_length.rb:76
   def base_max; end
 
-  # pkg:gem/regexp_parser#lib/regexp_parser/expression/methods/match_length.rb:73
+  # pkg:gem/regexp_parser#lib/regexp_parser/expression/methods/match_length.rb:76
   def base_max=(_arg0); end
 
-  # pkg:gem/regexp_parser#lib/regexp_parser/expression/methods/match_length.rb:73
+  # pkg:gem/regexp_parser#lib/regexp_parser/expression/methods/match_length.rb:76
   def base_min; end
 
-  # pkg:gem/regexp_parser#lib/regexp_parser/expression/methods/match_length.rb:73
+  # pkg:gem/regexp_parser#lib/regexp_parser/expression/methods/match_length.rb:76
   def base_min=(_arg0); end
 
-  # pkg:gem/regexp_parser#lib/regexp_parser/expression/methods/match_length.rb:73
+  # pkg:gem/regexp_parser#lib/regexp_parser/expression/methods/match_length.rb:76
   def exp_class; end
 
-  # pkg:gem/regexp_parser#lib/regexp_parser/expression/methods/match_length.rb:73
+  # pkg:gem/regexp_parser#lib/regexp_parser/expression/methods/match_length.rb:76
   def exp_class=(_arg0); end
 
-  # pkg:gem/regexp_parser#lib/regexp_parser/expression/methods/match_length.rb:73
+  # pkg:gem/regexp_parser#lib/regexp_parser/expression/methods/match_length.rb:76
   def max_rep; end
 
-  # pkg:gem/regexp_parser#lib/regexp_parser/expression/methods/match_length.rb:73
+  # pkg:gem/regexp_parser#lib/regexp_parser/expression/methods/match_length.rb:76
   def max_rep=(_arg0); end
 
-  # pkg:gem/regexp_parser#lib/regexp_parser/expression/methods/match_length.rb:73
+  # pkg:gem/regexp_parser#lib/regexp_parser/expression/methods/match_length.rb:76
   def min_rep; end
 
-  # pkg:gem/regexp_parser#lib/regexp_parser/expression/methods/match_length.rb:73
+  # pkg:gem/regexp_parser#lib/regexp_parser/expression/methods/match_length.rb:76
   def min_rep=(_arg0); end
 
-  # pkg:gem/regexp_parser#lib/regexp_parser/expression/methods/match_length.rb:73
+  # pkg:gem/regexp_parser#lib/regexp_parser/expression/methods/match_length.rb:76
   def reify; end
 
-  # pkg:gem/regexp_parser#lib/regexp_parser/expression/methods/match_length.rb:73
+  # pkg:gem/regexp_parser#lib/regexp_parser/expression/methods/match_length.rb:76
   def reify=(_arg0); end
 
   # ruby >= 2.4
   #
-  # pkg:gem/regexp_parser#lib/regexp_parser/expression/methods/match_length.rb:76
+  # pkg:gem/regexp_parser#lib/regexp_parser/expression/methods/match_length.rb:79
   def test_regexp; end
 
   class << self
@@ -2092,19 +2100,19 @@ class Regexp::Parser
 
   private
 
-  # pkg:gem/regexp_parser#lib/regexp_parser/parser.rb:579
+  # pkg:gem/regexp_parser#lib/regexp_parser/parser.rb:586
   def active_opts; end
 
   # pkg:gem/regexp_parser#lib/regexp_parser/parser.rb:102
   def anchor(token); end
 
-  # pkg:gem/regexp_parser#lib/regexp_parser/parser.rb:262
+  # pkg:gem/regexp_parser#lib/regexp_parser/parser.rb:267
   def assign_effective_number(exp); end
 
-  # pkg:gem/regexp_parser#lib/regexp_parser/parser.rb:227
+  # pkg:gem/regexp_parser#lib/regexp_parser/parser.rb:232
   def backref(token); end
 
-  # pkg:gem/regexp_parser#lib/regexp_parser/parser.rb:201
+  # pkg:gem/regexp_parser#lib/regexp_parser/parser.rb:206
   def captured_group_count_at_level; end
 
   # pkg:gem/regexp_parser#lib/regexp_parser/parser.rb:56
@@ -2113,16 +2121,16 @@ class Regexp::Parser
   # pkg:gem/regexp_parser#lib/regexp_parser/parser.rb:56
   def captured_group_counts=(_arg0); end
 
-  # pkg:gem/regexp_parser#lib/regexp_parser/parser.rb:575
+  # pkg:gem/regexp_parser#lib/regexp_parser/parser.rb:582
   def close_completed_character_set_range; end
 
-  # pkg:gem/regexp_parser#lib/regexp_parser/parser.rb:210
+  # pkg:gem/regexp_parser#lib/regexp_parser/parser.rb:215
   def close_group; end
 
-  # pkg:gem/regexp_parser#lib/regexp_parser/parser.rb:543
+  # pkg:gem/regexp_parser#lib/regexp_parser/parser.rb:550
   def close_set; end
 
-  # pkg:gem/regexp_parser#lib/regexp_parser/parser.rb:269
+  # pkg:gem/regexp_parser#lib/regexp_parser/parser.rb:274
   def conditional(token); end
 
   # pkg:gem/regexp_parser#lib/regexp_parser/parser.rb:56
@@ -2131,46 +2139,46 @@ class Regexp::Parser
   # pkg:gem/regexp_parser#lib/regexp_parser/parser.rb:56
   def conditional_nesting=(_arg0); end
 
-  # pkg:gem/regexp_parser#lib/regexp_parser/parser.rb:205
+  # pkg:gem/regexp_parser#lib/regexp_parser/parser.rb:210
   def count_captured_group; end
 
-  # pkg:gem/regexp_parser#lib/regexp_parser/parser.rb:216
+  # pkg:gem/regexp_parser#lib/regexp_parser/parser.rb:221
   def decrease_nesting; end
 
-  # pkg:gem/regexp_parser#lib/regexp_parser/parser.rb:305
+  # pkg:gem/regexp_parser#lib/regexp_parser/parser.rb:312
   def escape(token); end
 
   # pkg:gem/regexp_parser#lib/regexp_parser/parser.rb:60
   def extract_options(input, options); end
 
-  # pkg:gem/regexp_parser#lib/regexp_parser/parser.rb:350
+  # pkg:gem/regexp_parser#lib/regexp_parser/parser.rb:357
   def free_space(token); end
 
   # pkg:gem/regexp_parser#lib/regexp_parser/parser.rb:117
   def group(token); end
 
-  # pkg:gem/regexp_parser#lib/regexp_parser/parser.rb:515
+  # pkg:gem/regexp_parser#lib/regexp_parser/parser.rb:522
   def increment_group_level(exp); end
 
-  # pkg:gem/regexp_parser#lib/regexp_parser/parser.rb:554
+  # pkg:gem/regexp_parser#lib/regexp_parser/parser.rb:561
   def intersection(token); end
 
-  # pkg:gem/regexp_parser#lib/regexp_parser/parser.rb:361
+  # pkg:gem/regexp_parser#lib/regexp_parser/parser.rb:368
   def keep(token); end
 
-  # pkg:gem/regexp_parser#lib/regexp_parser/parser.rb:365
+  # pkg:gem/regexp_parser#lib/regexp_parser/parser.rb:372
   def literal(token); end
 
-  # pkg:gem/regexp_parser#lib/regexp_parser/parser.rb:369
+  # pkg:gem/regexp_parser#lib/regexp_parser/parser.rb:376
   def meta(token); end
 
-  # pkg:gem/regexp_parser#lib/regexp_parser/parser.rb:539
+  # pkg:gem/regexp_parser#lib/regexp_parser/parser.rb:546
   def negate_set; end
 
-  # pkg:gem/regexp_parser#lib/regexp_parser/parser.rb:299
+  # pkg:gem/regexp_parser#lib/regexp_parser/parser.rb:306
   def nest(exp); end
 
-  # pkg:gem/regexp_parser#lib/regexp_parser/parser.rb:294
+  # pkg:gem/regexp_parser#lib/regexp_parser/parser.rb:301
   def nest_conditional(exp); end
 
   # pkg:gem/regexp_parser#lib/regexp_parser/parser.rb:56
@@ -2185,10 +2193,10 @@ class Regexp::Parser
   # pkg:gem/regexp_parser#lib/regexp_parser/parser.rb:56
   def node=(_arg0); end
 
-  # pkg:gem/regexp_parser#lib/regexp_parser/parser.rb:168
+  # pkg:gem/regexp_parser#lib/regexp_parser/parser.rb:173
   def open_group(token); end
 
-  # pkg:gem/regexp_parser#lib/regexp_parser/parser.rb:532
+  # pkg:gem/regexp_parser#lib/regexp_parser/parser.rb:539
   def open_set(token); end
 
   # pkg:gem/regexp_parser#lib/regexp_parser/parser.rb:133
@@ -2203,16 +2211,16 @@ class Regexp::Parser
   # pkg:gem/regexp_parser#lib/regexp_parser/parser.rb:79
   def parse_token(token); end
 
-  # pkg:gem/regexp_parser#lib/regexp_parser/parser.rb:391
+  # pkg:gem/regexp_parser#lib/regexp_parser/parser.rb:398
   def posixclass(token); end
 
-  # pkg:gem/regexp_parser#lib/regexp_parser/parser.rb:398
+  # pkg:gem/regexp_parser#lib/regexp_parser/parser.rb:405
   def property(token); end
 
-  # pkg:gem/regexp_parser#lib/regexp_parser/parser.rb:480
+  # pkg:gem/regexp_parser#lib/regexp_parser/parser.rb:487
   def quantifier(token); end
 
-  # pkg:gem/regexp_parser#lib/regexp_parser/parser.rb:547
+  # pkg:gem/regexp_parser#lib/regexp_parser/parser.rb:554
   def range(token); end
 
   # pkg:gem/regexp_parser#lib/regexp_parser/parser.rb:56
@@ -2221,10 +2229,10 @@ class Regexp::Parser
   # pkg:gem/regexp_parser#lib/regexp_parser/parser.rb:56
   def root=(_arg0); end
 
-  # pkg:gem/regexp_parser#lib/regexp_parser/parser.rb:380
+  # pkg:gem/regexp_parser#lib/regexp_parser/parser.rb:387
   def sequence_operation(klass, token); end
 
-  # pkg:gem/regexp_parser#lib/regexp_parser/parser.rb:520
+  # pkg:gem/regexp_parser#lib/regexp_parser/parser.rb:527
   def set(token); end
 
   # pkg:gem/regexp_parser#lib/regexp_parser/parser.rb:56
@@ -2239,7 +2247,7 @@ class Regexp::Parser
   # pkg:gem/regexp_parser#lib/regexp_parser/parser.rb:56
   def total_captured_group_count=(_arg0); end
 
-  # pkg:gem/regexp_parser#lib/regexp_parser/parser.rb:558
+  # pkg:gem/regexp_parser#lib/regexp_parser/parser.rb:565
   def type(token); end
 
   class << self
@@ -2262,10 +2270,10 @@ Regexp::Parser::MOD_FLAGS = T.let(T.unsafe(nil), Array)
 # pkg:gem/regexp_parser#lib/regexp_parser/parser.rb:9
 class Regexp::Parser::ParserError < ::Regexp::Parser::Error; end
 
-# pkg:gem/regexp_parser#lib/regexp_parser/parser.rb:395
+# pkg:gem/regexp_parser#lib/regexp_parser/parser.rb:402
 Regexp::Parser::UP = Regexp::Expression::UnicodeProperty
 
-# pkg:gem/regexp_parser#lib/regexp_parser/parser.rb:396
+# pkg:gem/regexp_parser#lib/regexp_parser/parser.rb:403
 Regexp::Parser::UPTokens = Regexp::Syntax::Token::UnicodeProperty
 
 # pkg:gem/regexp_parser#lib/regexp_parser/parser.rb:17
@@ -2285,24 +2293,24 @@ Regexp::Parser::VERSION = T.let(T.unsafe(nil), String)
 
 # pkg:gem/regexp_parser#lib/regexp_parser/scanner/errors/scanner_error.rb:5
 class Regexp::Scanner
-  # pkg:gem/regexp_parser#lib/regexp_parser/scanner.rb:2500
+  # pkg:gem/regexp_parser#lib/regexp_parser/scanner.rb:2614
   def capturing_group_count; end
 
-  # pkg:gem/regexp_parser#lib/regexp_parser/scanner.rb:2500
+  # pkg:gem/regexp_parser#lib/regexp_parser/scanner.rb:2614
   def capturing_group_count=(_arg0); end
 
   # Emits an array with the details of the scanned pattern
   #
-  # pkg:gem/regexp_parser#lib/regexp_parser/scanner.rb:2475
+  # pkg:gem/regexp_parser#lib/regexp_parser/scanner.rb:2589
   def emit(type, token, text); end
 
-  # pkg:gem/regexp_parser#lib/regexp_parser/scanner.rb:2500
+  # pkg:gem/regexp_parser#lib/regexp_parser/scanner.rb:2614
   def literal_run; end
 
-  # pkg:gem/regexp_parser#lib/regexp_parser/scanner.rb:2500
+  # pkg:gem/regexp_parser#lib/regexp_parser/scanner.rb:2614
   def literal_run=(_arg0); end
 
-  # pkg:gem/regexp_parser#lib/regexp_parser/scanner.rb:965
+  # pkg:gem/regexp_parser#lib/regexp_parser/scanner.rb:1017
   def scan(input_object, options: T.unsafe(nil), collect_tokens: T.unsafe(nil), &block); end
 
   private
@@ -2310,108 +2318,114 @@ class Regexp::Scanner
   # Appends one or more characters to the literal buffer, to be emitted later
   # by a call to emit_literal.
   #
-  # pkg:gem/regexp_parser#lib/regexp_parser/scanner.rb:2559
+  # pkg:gem/regexp_parser#lib/regexp_parser/scanner.rb:2673
   def append_literal(source, ts, te); end
 
-  # pkg:gem/regexp_parser#lib/regexp_parser/scanner.rb:2504
+  # pkg:gem/regexp_parser#lib/regexp_parser/scanner.rb:2618
   def block; end
 
-  # pkg:gem/regexp_parser#lib/regexp_parser/scanner.rb:2504
+  # pkg:gem/regexp_parser#lib/regexp_parser/scanner.rb:2618
   def block=(_arg0); end
 
-  # pkg:gem/regexp_parser#lib/regexp_parser/scanner.rb:2504
+  # pkg:gem/regexp_parser#lib/regexp_parser/scanner.rb:2618
   def char_pos; end
 
-  # pkg:gem/regexp_parser#lib/regexp_parser/scanner.rb:2504
+  # pkg:gem/regexp_parser#lib/regexp_parser/scanner.rb:2618
   def char_pos=(_arg0); end
 
-  # pkg:gem/regexp_parser#lib/regexp_parser/scanner.rb:2504
+  # pkg:gem/regexp_parser#lib/regexp_parser/scanner.rb:2618
   def collect_tokens; end
 
-  # pkg:gem/regexp_parser#lib/regexp_parser/scanner.rb:2504
+  # pkg:gem/regexp_parser#lib/regexp_parser/scanner.rb:2618
   def collect_tokens=(_arg0); end
 
-  # pkg:gem/regexp_parser#lib/regexp_parser/scanner.rb:2504
+  # pkg:gem/regexp_parser#lib/regexp_parser/scanner.rb:2618
   def conditional_stack; end
 
-  # pkg:gem/regexp_parser#lib/regexp_parser/scanner.rb:2504
+  # pkg:gem/regexp_parser#lib/regexp_parser/scanner.rb:2618
   def conditional_stack=(_arg0); end
 
   # Ragel offsets are bytes; emitted token positions are characters.
   #
-  # pkg:gem/regexp_parser#lib/regexp_parser/scanner.rb:2540
+  # pkg:gem/regexp_parser#lib/regexp_parser/scanner.rb:2654
   def copy(source, ts, te); end
 
   # Emits the literal run collected by calls to the append_literal method.
   #
-  # pkg:gem/regexp_parser#lib/regexp_parser/scanner.rb:2564
+  # pkg:gem/regexp_parser#lib/regexp_parser/scanner.rb:2678
   def emit_literal; end
 
-  # pkg:gem/regexp_parser#lib/regexp_parser/scanner.rb:2599
+  # pkg:gem/regexp_parser#lib/regexp_parser/scanner.rb:2718
   def emit_meta_control_sequence(data, source, ts, te, token); end
 
-  # pkg:gem/regexp_parser#lib/regexp_parser/scanner.rb:2570
+  # pkg:gem/regexp_parser#lib/regexp_parser/scanner.rb:2684
   def emit_options(text); end
 
-  # pkg:gem/regexp_parser#lib/regexp_parser/scanner.rb:2544
+  # pkg:gem/regexp_parser#lib/regexp_parser/scanner.rb:2658
   def error_text(source, ts, position); end
 
-  # pkg:gem/regexp_parser#lib/regexp_parser/scanner.rb:2511
+  # pkg:gem/regexp_parser#lib/regexp_parser/scanner.rb:2625
   def extract_encoding(input_object, options); end
 
-  # pkg:gem/regexp_parser#lib/regexp_parser/scanner.rb:2504
+  # pkg:gem/regexp_parser#lib/regexp_parser/scanner.rb:2618
   def free_spacing; end
 
-  # pkg:gem/regexp_parser#lib/regexp_parser/scanner.rb:2504
+  # pkg:gem/regexp_parser#lib/regexp_parser/scanner.rb:2618
   def free_spacing=(_arg0); end
 
-  # pkg:gem/regexp_parser#lib/regexp_parser/scanner.rb:2519
+  # pkg:gem/regexp_parser#lib/regexp_parser/scanner.rb:2633
   def free_spacing?(input_object, options); end
 
-  # pkg:gem/regexp_parser#lib/regexp_parser/scanner.rb:2504
+  # pkg:gem/regexp_parser#lib/regexp_parser/scanner.rb:2618
   def group_depth; end
 
-  # pkg:gem/regexp_parser#lib/regexp_parser/scanner.rb:2504
+  # pkg:gem/regexp_parser#lib/regexp_parser/scanner.rb:2618
   def group_depth=(_arg0); end
 
-  # pkg:gem/regexp_parser#lib/regexp_parser/scanner.rb:2531
+  # pkg:gem/regexp_parser#lib/regexp_parser/scanner.rb:2645
   def in_group?; end
 
-  # pkg:gem/regexp_parser#lib/regexp_parser/scanner.rb:2535
+  # pkg:gem/regexp_parser#lib/regexp_parser/scanner.rb:2649
   def in_set?; end
 
-  # pkg:gem/regexp_parser#lib/regexp_parser/scanner.rb:2504
+  # pkg:gem/regexp_parser#lib/regexp_parser/scanner.rb:2618
   def prev_token; end
 
-  # pkg:gem/regexp_parser#lib/regexp_parser/scanner.rb:2504
+  # pkg:gem/regexp_parser#lib/regexp_parser/scanner.rb:2618
   def prev_token=(_arg0); end
 
-  # pkg:gem/regexp_parser#lib/regexp_parser/scanner.rb:2504
+  # pkg:gem/regexp_parser#lib/regexp_parser/scanner.rb:2618
+  def range_end_pos; end
+
+  # pkg:gem/regexp_parser#lib/regexp_parser/scanner.rb:2618
+  def range_end_pos=(_arg0); end
+
+  # pkg:gem/regexp_parser#lib/regexp_parser/scanner.rb:2618
   def regexp_encoding; end
 
-  # pkg:gem/regexp_parser#lib/regexp_parser/scanner.rb:2504
+  # pkg:gem/regexp_parser#lib/regexp_parser/scanner.rb:2618
   def regexp_encoding=(_arg0); end
 
-  # pkg:gem/regexp_parser#lib/regexp_parser/scanner.rb:2504
+  # pkg:gem/regexp_parser#lib/regexp_parser/scanner.rb:2618
   def set_depth; end
 
-  # pkg:gem/regexp_parser#lib/regexp_parser/scanner.rb:2504
+  # pkg:gem/regexp_parser#lib/regexp_parser/scanner.rb:2618
   def set_depth=(_arg0); end
 
-  # pkg:gem/regexp_parser#lib/regexp_parser/scanner.rb:2504
+  # pkg:gem/regexp_parser#lib/regexp_parser/scanner.rb:2618
   def spacing_stack; end
 
-  # pkg:gem/regexp_parser#lib/regexp_parser/scanner.rb:2504
+  # pkg:gem/regexp_parser#lib/regexp_parser/scanner.rb:2618
   def spacing_stack=(_arg0); end
 
-  # pkg:gem/regexp_parser#lib/regexp_parser/scanner.rb:2504
+  # pkg:gem/regexp_parser#lib/regexp_parser/scanner.rb:2618
   def tokens; end
 
-  # pkg:gem/regexp_parser#lib/regexp_parser/scanner.rb:2504
+  # pkg:gem/regexp_parser#lib/regexp_parser/scanner.rb:2618
   def tokens=(_arg0); end
 
   class << self
-    # pkg:gem/regexp_parser#lib/regexp_parser/scanner.rb:2453
+    # pkg:gem/regexp_parser#lib/regexp_parser/scanner.rb:2567
     def parse_prop_map(name); end
 
     # Scans the given regular expression text, or Regexp object and collects the
@@ -2421,7 +2435,7 @@ class Regexp::Scanner
     # This method may raise errors if a syntax error is encountered.
     # --------------------------------------------------------------------------
     #
-    # pkg:gem/regexp_parser#lib/regexp_parser/scanner.rb:961
+    # pkg:gem/regexp_parser#lib/regexp_parser/scanner.rb:1013
     def scan(input_object, options: T.unsafe(nil), collect_tokens: T.unsafe(nil), &block); end
   end
 end
@@ -2459,12 +2473,12 @@ class Regexp::Scanner::InvalidSequenceError < ::Regexp::Scanner::ValidationError
   def initialize(what = T.unsafe(nil), where = T.unsafe(nil)); end
 end
 
-# pkg:gem/regexp_parser#lib/regexp_parser/scanner.rb:2466
+# pkg:gem/regexp_parser#lib/regexp_parser/scanner.rb:2580
 Regexp::Scanner::LONG_PROP_MAP = T.let(T.unsafe(nil), Hash)
 
 # Use each_with_object for required_ruby_version >= 2.2,or #to_h for >= 2.6
 #
-# pkg:gem/regexp_parser#lib/regexp_parser/scanner.rb:2469
+# pkg:gem/regexp_parser#lib/regexp_parser/scanner.rb:2583
 Regexp::Scanner::POSIX_CLASSES = T.let(T.unsafe(nil), Hash)
 
 # Unexpected end of pattern
@@ -2475,58 +2489,58 @@ class Regexp::Scanner::PrematureEndError < ::Regexp::Scanner::ScannerError
   def initialize(where = T.unsafe(nil)); end
 end
 
-# pkg:gem/regexp_parser#lib/regexp_parser/scanner.rb:949
+# pkg:gem/regexp_parser#lib/regexp_parser/scanner.rb:1001
 Regexp::Scanner::RE_SCANNER_EN_CHARACTER_SET = T.let(T.unsafe(nil), Integer)
 
-# pkg:gem/regexp_parser#lib/regexp_parser/scanner.rb:947
+# pkg:gem/regexp_parser#lib/regexp_parser/scanner.rb:999
 Regexp::Scanner::RE_SCANNER_EN_CHAR_TYPE = T.let(T.unsafe(nil), Integer)
 
-# pkg:gem/regexp_parser#lib/regexp_parser/scanner.rb:952
+# pkg:gem/regexp_parser#lib/regexp_parser/scanner.rb:1004
 Regexp::Scanner::RE_SCANNER_EN_CONDITIONAL_EXPRESSION = T.let(T.unsafe(nil), Integer)
 
-# pkg:gem/regexp_parser#lib/regexp_parser/scanner.rb:951
+# pkg:gem/regexp_parser#lib/regexp_parser/scanner.rb:1003
 Regexp::Scanner::RE_SCANNER_EN_ESCAPE_SEQUENCE = T.let(T.unsafe(nil), Integer)
 
-# pkg:gem/regexp_parser#lib/regexp_parser/scanner.rb:953
+# pkg:gem/regexp_parser#lib/regexp_parser/scanner.rb:1005
 Regexp::Scanner::RE_SCANNER_EN_MAIN = T.let(T.unsafe(nil), Integer)
 
-# pkg:gem/regexp_parser#lib/regexp_parser/scanner.rb:950
+# pkg:gem/regexp_parser#lib/regexp_parser/scanner.rb:1002
 Regexp::Scanner::RE_SCANNER_EN_SET_ESCAPE_SEQUENCE = T.let(T.unsafe(nil), Integer)
 
-# pkg:gem/regexp_parser#lib/regexp_parser/scanner.rb:948
+# pkg:gem/regexp_parser#lib/regexp_parser/scanner.rb:1000
 Regexp::Scanner::RE_SCANNER_EN_UNICODE_PROPERTY = T.let(T.unsafe(nil), Integer)
 
-# pkg:gem/regexp_parser#lib/regexp_parser/scanner.rb:903
+# pkg:gem/regexp_parser#lib/regexp_parser/scanner.rb:953
 Regexp::Scanner::RE_SCANNER_EOF_ACTIONS = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/regexp_parser#lib/regexp_parser/scanner.rb:923
+# pkg:gem/regexp_parser#lib/regexp_parser/scanner.rb:974
 Regexp::Scanner::RE_SCANNER_EOF_TRANS = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/regexp_parser#lib/regexp_parser/scanner.rb:945
+# pkg:gem/regexp_parser#lib/regexp_parser/scanner.rb:997
 Regexp::Scanner::RE_SCANNER_ERROR = T.let(T.unsafe(nil), Integer)
 
-# pkg:gem/regexp_parser#lib/regexp_parser/scanner.rb:944
+# pkg:gem/regexp_parser#lib/regexp_parser/scanner.rb:996
 Regexp::Scanner::RE_SCANNER_FIRST_FINAL = T.let(T.unsafe(nil), Integer)
 
-# pkg:gem/regexp_parser#lib/regexp_parser/scanner.rb:883
+# pkg:gem/regexp_parser#lib/regexp_parser/scanner.rb:932
 Regexp::Scanner::RE_SCANNER_FROM_STATE_ACTIONS = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/regexp_parser#lib/regexp_parser/scanner.rb:90
+# pkg:gem/regexp_parser#lib/regexp_parser/scanner.rb:94
 Regexp::Scanner::RE_SCANNER_INDEX_OFFSETS = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/regexp_parser#lib/regexp_parser/scanner.rb:110
+# pkg:gem/regexp_parser#lib/regexp_parser/scanner.rb:115
 Regexp::Scanner::RE_SCANNER_INDICIES = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/regexp_parser#lib/regexp_parser/scanner.rb:70
+# pkg:gem/regexp_parser#lib/regexp_parser/scanner.rb:73
 Regexp::Scanner::RE_SCANNER_KEY_SPANS = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/regexp_parser#lib/regexp_parser/scanner.rb:943
+# pkg:gem/regexp_parser#lib/regexp_parser/scanner.rb:995
 Regexp::Scanner::RE_SCANNER_START = T.let(T.unsafe(nil), Integer)
 
-# pkg:gem/regexp_parser#lib/regexp_parser/scanner.rb:863
+# pkg:gem/regexp_parser#lib/regexp_parser/scanner.rb:911
 Regexp::Scanner::RE_SCANNER_TO_STATE_ACTIONS = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/regexp_parser#lib/regexp_parser/scanner.rb:832
+# pkg:gem/regexp_parser#lib/regexp_parser/scanner.rb:879
 Regexp::Scanner::RE_SCANNER_TRANS_ACTIONS = T.let(T.unsafe(nil), Array)
 
 # Emit fixed machine data once. The ragel task converts its generated
@@ -2535,12 +2549,12 @@ Regexp::Scanner::RE_SCANNER_TRANS_ACTIONS = T.let(T.unsafe(nil), Array)
 # pkg:gem/regexp_parser#lib/regexp_parser/scanner.rb:17
 Regexp::Scanner::RE_SCANNER_TRANS_KEYS = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/regexp_parser#lib/regexp_parser/scanner.rb:801
+# pkg:gem/regexp_parser#lib/regexp_parser/scanner.rb:847
 Regexp::Scanner::RE_SCANNER_TRANS_TARGS = T.let(T.unsafe(nil), Array)
 
 # eager-load prop maps in case they are first used outside the main Ractor
 #
-# pkg:gem/regexp_parser#lib/regexp_parser/scanner.rb:2465
+# pkg:gem/regexp_parser#lib/regexp_parser/scanner.rb:2579
 Regexp::Scanner::SHORT_PROP_MAP = T.let(T.unsafe(nil), Hash)
 
 # General scanner error (catch all)
@@ -3047,7 +3061,7 @@ Regexp::Syntax::Token::PosixClass::Type = T.let(T.unsafe(nil), Symbol)
 
 # alias for symmetry between token symbol and Token module name
 #
-# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:809
+# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:828
 Regexp::Syntax::Token::Property = Regexp::Syntax::Token::UnicodeProperty
 
 # pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/quantifier.rb:5
@@ -3115,7 +3129,7 @@ module Regexp::Syntax::Token::UnicodeProperty
   end
 end
 
-# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:73
+# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:75
 Regexp::Syntax::Token::UnicodeProperty::Age = T.let(T.unsafe(nil), Array)
 
 # pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:45
@@ -3157,7 +3171,10 @@ Regexp::Syntax::Token::UnicodeProperty::Age_V3_5_0 = T.let(T.unsafe(nil), Array)
 # pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:71
 Regexp::Syntax::Token::UnicodeProperty::Age_V4_0_0 = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:799
+# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:73
+Regexp::Syntax::Token::UnicodeProperty::Age_V4_1_0 = T.let(T.unsafe(nil), Array)
+
+# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:818
 Regexp::Syntax::Token::UnicodeProperty::All = T.let(T.unsafe(nil), Array)
 
 # pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:18
@@ -3193,170 +3210,179 @@ Regexp::Syntax::Token::UnicodeProperty::CharType_V1_9_0 = T.let(T.unsafe(nil), A
 # pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:14
 Regexp::Syntax::Token::UnicodeProperty::CharType_V2_5_0 = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:152
+# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:154
 Regexp::Syntax::Token::UnicodeProperty::Derived = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:75
+# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:77
 Regexp::Syntax::Token::UnicodeProperty::Derived_V1_9_0 = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:129
+# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:131
 Regexp::Syntax::Token::UnicodeProperty::Derived_V2_0_0 = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:134
+# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:136
 Regexp::Syntax::Token::UnicodeProperty::Derived_V2_4_0 = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:138
+# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:140
 Regexp::Syntax::Token::UnicodeProperty::Derived_V2_5_0 = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:142
+# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:144
 Regexp::Syntax::Token::UnicodeProperty::Derived_V3_5_0 = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:148
+# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:150
 Regexp::Syntax::Token::UnicodeProperty::Derived_V4_0_0 = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:782
+# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:800
 Regexp::Syntax::Token::UnicodeProperty::Emoji = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:752
+# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:770
 Regexp::Syntax::Token::UnicodeProperty::Emoji_V2_5_0 = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:760
+# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:778
 Regexp::Syntax::Token::UnicodeProperty::Emoji_V2_6_0 = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:780
+# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:798
 Regexp::Syntax::Token::UnicodeProperty::Enumerated = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:764
+# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:782
 Regexp::Syntax::Token::UnicodeProperty::Enumerated_V2_4_0 = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:802
+# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:821
 Regexp::Syntax::Token::UnicodeProperty::NonType = T.let(T.unsafe(nil), Symbol)
 
 # pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:16
 Regexp::Syntax::Token::UnicodeProperty::POSIX = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:365
+# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:373
 Regexp::Syntax::Token::UnicodeProperty::Script = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:154
+# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:156
 Regexp::Syntax::Token::UnicodeProperty::Script_V1_9_0 = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:250
+# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:252
 Regexp::Syntax::Token::UnicodeProperty::Script_V1_9_3 = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:256
+# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:258
 Regexp::Syntax::Token::UnicodeProperty::Script_V2_0_0 = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:266
+# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:268
 Regexp::Syntax::Token::UnicodeProperty::Script_V2_2_0 = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:292
+# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:294
 Regexp::Syntax::Token::UnicodeProperty::Script_V2_3_0 = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:301
+# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:303
 Regexp::Syntax::Token::UnicodeProperty::Script_V2_4_0 = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:310
+# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:312
 Regexp::Syntax::Token::UnicodeProperty::Script_V2_5_0 = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:317
+# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:319
 Regexp::Syntax::Token::UnicodeProperty::Script_V2_6_0 = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:327
+# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:329
 Regexp::Syntax::Token::UnicodeProperty::Script_V2_6_2 = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:334
+# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:336
 Regexp::Syntax::Token::UnicodeProperty::Script_V3_1_0 = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:341
+# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:343
 Regexp::Syntax::Token::UnicodeProperty::Script_V3_2_0 = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:351
+# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:353
 Regexp::Syntax::Token::UnicodeProperty::Script_V4_0_0 = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:801
+# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:367
+Regexp::Syntax::Token::UnicodeProperty::Script_V4_1_0 = T.let(T.unsafe(nil), Array)
+
+# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:820
 Regexp::Syntax::Token::UnicodeProperty::Type = T.let(T.unsafe(nil), Symbol)
 
-# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:750
+# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:768
 Regexp::Syntax::Token::UnicodeProperty::UnicodeBlock = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:367
+# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:375
 Regexp::Syntax::Token::UnicodeProperty::UnicodeBlock_V1_9_0 = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:466
+# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:474
 Regexp::Syntax::Token::UnicodeProperty::UnicodeBlock_V2_0_0 = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:594
+# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:602
 Regexp::Syntax::Token::UnicodeProperty::UnicodeBlock_V2_2_0 = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:629
+# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:637
 Regexp::Syntax::Token::UnicodeProperty::UnicodeBlock_V2_3_0 = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:642
+# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:650
 Regexp::Syntax::Token::UnicodeProperty::UnicodeBlock_V2_4_0 = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:656
+# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:664
 Regexp::Syntax::Token::UnicodeProperty::UnicodeBlock_V2_5_0 = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:666
+# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:674
 Regexp::Syntax::Token::UnicodeProperty::UnicodeBlock_V2_6_0 = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:680
+# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:688
 Regexp::Syntax::Token::UnicodeProperty::UnicodeBlock_V2_6_2 = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:692
+# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:700
 Regexp::Syntax::Token::UnicodeProperty::UnicodeBlock_V3_1_0 = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:703
+# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:711
 Regexp::Syntax::Token::UnicodeProperty::UnicodeBlock_V3_2_0 = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:725
+# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:733
 Regexp::Syntax::Token::UnicodeProperty::UnicodeBlock_V3_5_0 = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:729
+# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:737
 Regexp::Syntax::Token::UnicodeProperty::UnicodeBlock_V4_0_0 = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:784
+# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:758
+Regexp::Syntax::Token::UnicodeProperty::UnicodeBlock_V4_1_0 = T.let(T.unsafe(nil), Array)
+
+# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:802
 Regexp::Syntax::Token::UnicodeProperty::V1_9_0 = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:785
+# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:803
 Regexp::Syntax::Token::UnicodeProperty::V1_9_3 = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:786
+# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:804
 Regexp::Syntax::Token::UnicodeProperty::V2_0_0 = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:787
+# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:805
 Regexp::Syntax::Token::UnicodeProperty::V2_2_0 = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:788
+# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:806
 Regexp::Syntax::Token::UnicodeProperty::V2_3_0 = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:789
+# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:807
 Regexp::Syntax::Token::UnicodeProperty::V2_4_0 = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:790
+# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:808
 Regexp::Syntax::Token::UnicodeProperty::V2_5_0 = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:791
+# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:809
 Regexp::Syntax::Token::UnicodeProperty::V2_6_0 = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:792
+# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:810
 Regexp::Syntax::Token::UnicodeProperty::V2_6_2 = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:793
+# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:811
 Regexp::Syntax::Token::UnicodeProperty::V2_6_3 = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:794
+# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:812
 Regexp::Syntax::Token::UnicodeProperty::V3_1_0 = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:795
+# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:813
 Regexp::Syntax::Token::UnicodeProperty::V3_2_0 = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:796
+# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:814
 Regexp::Syntax::Token::UnicodeProperty::V3_5_0 = T.let(T.unsafe(nil), Array)
 
-# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:797
+# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:815
 Regexp::Syntax::Token::UnicodeProperty::V4_0_0 = T.let(T.unsafe(nil), Array)
+
+# pkg:gem/regexp_parser#lib/regexp_parser/syntax/token/unicode_property.rb:816
+Regexp::Syntax::Token::UnicodeProperty::V4_1_0 = T.let(T.unsafe(nil), Array)
 
 # pkg:gem/regexp_parser#lib/regexp_parser/syntax/version_lookup.rb:14
 class Regexp::Syntax::UnknownSyntaxNameError < ::Regexp::Syntax::SyntaxError
@@ -3407,13 +3433,16 @@ class Regexp::Syntax::V3_1_0 < ::Regexp::Syntax::V2_6_3; end
 class Regexp::Syntax::V3_2_0 < ::Regexp::Syntax::V3_1_0; end
 
 # pkg:gem/regexp_parser#lib/regexp_parser/syntax/version_lookup.rb:64
-Regexp::Syntax::V3_4_12 = Regexp::Syntax::V3_2_0
+Regexp::Syntax::V3_4_13 = Regexp::Syntax::V3_2_0
 
 # pkg:gem/regexp_parser#lib/regexp_parser/syntax/versions/3.5.0.rb:1
 class Regexp::Syntax::V3_5_0 < ::Regexp::Syntax::V3_2_0; end
 
 # pkg:gem/regexp_parser#lib/regexp_parser/syntax/versions/4.0.0.rb:1
 class Regexp::Syntax::V4_0_0 < ::Regexp::Syntax::V3_5_0; end
+
+# pkg:gem/regexp_parser#lib/regexp_parser/syntax/versions/4.1.0.rb:1
+class Regexp::Syntax::V4_1_0 < ::Regexp::Syntax::V4_0_0; end
 
 # pkg:gem/regexp_parser#lib/regexp_parser/syntax/version_lookup.rb:6
 Regexp::Syntax::VERSION_CONST_REGEXP = T.let(T.unsafe(nil), Regexp)

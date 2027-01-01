@@ -1841,38 +1841,23 @@ end
 # pkg:gem/packwerk#lib/packwerk/parsers.rb:5
 module Packwerk::Parsers; end
 
-# pkg:gem/packwerk#lib/packwerk/parsers/erb.rb:11
+# pkg:gem/packwerk#lib/packwerk/parsers/erb.rb:10
 class Packwerk::Parsers::Erb
   include ::Packwerk::Parsers::ParserInterface
 
-  # pkg:gem/packwerk#lib/packwerk/parsers/erb.rb:15
-  sig { params(parser_class: T.untyped, ruby_parser: ::Packwerk::Parsers::Ruby).void }
-  def initialize(parser_class: T.unsafe(nil), ruby_parser: T.unsafe(nil)); end
+  # pkg:gem/packwerk#lib/packwerk/parsers/erb.rb:14
+  sig { params(ruby_parser: ::Packwerk::Parsers::Ruby).void }
+  def initialize(ruby_parser: T.unsafe(nil)); end
 
   # @override
   #
-  # pkg:gem/packwerk#lib/packwerk/parsers/erb.rb:22
+  # pkg:gem/packwerk#lib/packwerk/parsers/erb.rb:20
   sig { override.params(io: T.any(::IO, ::StringIO), file_path: ::String).returns(T.untyped) }
   def call(io:, file_path: T.unsafe(nil)); end
 
-  # pkg:gem/packwerk#lib/packwerk/parsers/erb.rb:29
+  # pkg:gem/packwerk#lib/packwerk/parsers/erb.rb:27
   sig { params(buffer: ::Parser::Source::Buffer, file_path: ::String).returns(T.nilable(::AST::Node)) }
   def parse_buffer(buffer, file_path:); end
-
-  private
-
-  # pkg:gem/packwerk#lib/packwerk/parsers/erb.rb:60
-  sig do
-    params(
-      node: T.nilable(T.any(::AST::Node, ::String)),
-      block: T.nilable(T.proc.params(arg0: ::AST::Node).void)
-    ).returns(T.nilable(T.any(T::Array[::String], T::Enumerator[::AST::Node])))
-  end
-  def code_nodes(node, &block); end
-
-  # pkg:gem/packwerk#lib/packwerk/parsers/erb.rb:43
-  sig { params(erb_ast: T.all(::AST::Node, ::Object), file_path: ::String).returns(T.nilable(::AST::Node)) }
-  def to_ruby_ast(erb_ast, file_path); end
 end
 
 # pkg:gem/packwerk#lib/packwerk/parsers/factory.rb:8
